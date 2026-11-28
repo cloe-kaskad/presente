@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { enregistrerEntree } from "@/app/carnet/actions";
 import { chargerChemin } from "@/lib/chemin/donnees";
 import { codeMot, codeReponse, etatBuddy } from "@/lib/buddy/etat";
-import { estEquipe } from "@/lib/equipe";
+import { estTesteuse } from "@/lib/equipe";
 import { noter } from "@/lib/mesure/noter";
 import { createClient } from "@/lib/supabase/server";
 
@@ -86,7 +86,7 @@ export async function arreterEchange(): Promise<void> {
 /** Panneau de test : « Recommencer la buddy depuis le début ». La proposition revient tout de suite. */
 export async function proposerBuddyTest(): Promise<void> {
   const { user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   await maj((p) => {
     const reste = Object.fromEntries(Object.entries(p).filter(([k]) => !k.startsWith("buddy") || k === "buddy_max"));
     // Un nouvel échange : ses réponses repartent d'une page blanche (les anciennes restent dans son carnet).
@@ -98,14 +98,14 @@ export async function proposerBuddyTest(): Promise<void> {
 /** Panneau de test : « Trouver ma buddy maintenant », sans attendre le lendemain. */
 export async function trouverMaBuddyTest(): Promise<void> {
   const { user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   await maj((p) => (p.buddy === 3 ? { ...p, buddy_trouvee: Math.floor(Date.now() / 1000) } : p));
 }
 
 /** Panneau de test : « Simuler : pas encore trouvée après 24 h ». La demande date de deux jours, rien ne se trouve tout seul. */
 export async function rechercheLenteTest(): Promise<void> {
   const { user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   await maj((p) => (p.buddy === 3 ? { ...p, buddy_lente: 1, buddy_trouvee: 0, buddy_recherche_le: Math.floor(Date.now() / 1000) - 2 * 86400 } : p));
 }
 
@@ -146,7 +146,7 @@ export async function garderLeLien(oui: boolean): Promise<void> {
 /** Panneau de test : « Aller à la fin du chemin à deux ». */
 export async function allerALaFinTest(): Promise<void> {
   const { user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   await maj((p) => ({
     ...p,
     buddy: 1,

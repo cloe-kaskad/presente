@@ -7,7 +7,7 @@ import { codeReponse, demandeLe, etatBuddy, finDuCheminADeux, plusTard, recherch
 import { INES } from "@/lib/buddy/profil-test";
 import { DeuxBoules } from "@/app/a-deux/Duo";
 import { prenomAffiche } from "@/lib/chemin/textes";
-import { estEquipe } from "@/lib/equipe";
+import { estEquipe, estTesteuse } from "@/lib/equipe";
 import { surpriseArrivee, surpriseOuverte } from "@/lib/surprise/quand";
 import { declencherSurprise, ouvrirLaSuite, revenirAuDebut, revenirAuStadeReel } from "./actions";
 import { noter } from "@/lib/mesure/noter";
@@ -141,6 +141,8 @@ export default async function MonEspace() {
   };
   const arrive = jourArrivee ? enToutesLettres(jourArrivee) : null;
   const equipe = estEquipe(user.email);
+  // Le panneau de test : l'équipe et les testeuses (TESTEUSES_EMAILS), jamais une cliente.
+  const testeuse = estTesteuse(user.email);
   const buddy = etatBuddy(chemin.progression, chemin.semaine);
   const finBuddy =
     buddy === "acceptee" &&
@@ -380,14 +382,14 @@ export default async function MonEspace() {
         </div>
       ) : null}
 
-      {/* Le panneau de test : l'équipe seulement (EQUIPE_EMAILS), invisible pour toute autre personne */}
-      {equipe ? (
+      {/* Le panneau de test : l'équipe et les testeuses, invisible pour toute autre personne */}
+      {testeuse ? (
         <details className={styles.modeTest}>
           <summary>Mode test</summary>
           <div className={styles.modeTestLiens}>
             {n < 12 ? (
               <form action={ouvrirLaSuite}>
-                <button type="submit">Ouvrir la suite maintenant</button>
+                <button type="submit">Passer à la semaine suivante</button>
               </form>
             ) : null}
             <form action={declencherSurprise}>
@@ -415,7 +417,7 @@ export default async function MonEspace() {
             <form action={revenirAuDebut}>
               <button type="submit">Revenir à la première semaine</button>
             </form>
-            <Link href="/equipe">Voir l&apos;engagement</Link>
+            {equipe ? <Link href="/equipe">Voir l&apos;engagement</Link> : null}
           </div>
         </details>
       ) : null}

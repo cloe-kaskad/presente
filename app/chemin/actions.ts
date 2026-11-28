@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import { chargerChemin } from "@/lib/chemin/donnees";
 import { detecterDetresse } from "@/lib/moteur/ecriture";
 import { jourAParis } from "@/lib/rituel/citations";
-import { estEquipe } from "@/lib/equipe";
+import { estTesteuse } from "@/lib/equipe";
 import { stadeReel } from "@/lib/semaines/calendrier";
 import { nouveauDepart, stadeGarde } from "@/lib/semaines/depart";
 import { estHumeur } from "@/lib/rituel/humeurs";
@@ -58,12 +58,12 @@ export async function noterHumeur(brut: string, note: string): Promise<{ ok: boo
 }
 
 /**
- * « Ouvrir la suite maintenant » (démo V0, comptes de la liste d'accès) : la semaine suivante s'ouvre
+ * « Passer à la semaine suivante » (panneau de test, équipe et testeuses) : la semaine suivante s'ouvre
  * sans attendre sa date. Son début sera noté quand elle l'ouvrira.
  */
 export async function ouvrirLaSuite(): Promise<void> {
   const { supabase, user } = await session();
-  if (!estEquipe(user.email)) return; // panneau de test : l'équipe seulement
+  if (!estTesteuse(user.email)) return; // panneau de test : l'équipe et les testeuses
   const chemin = await chargerChemin(supabase);
   if (!chemin) redirect("/questionnaire");
   if (chemin.semaine < 12) {
@@ -91,7 +91,7 @@ export async function choisirNewsletter(oui: boolean): Promise<{ ok: boolean }> 
 /** Panneau de test (équipe seulement) : la surprise arrive tout de suite, sans attendre le dixième jour. */
 export async function declencherSurprise(): Promise<void> {
   const { supabase, user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   const chemin = await chargerChemin(supabase);
   if (!chemin) redirect("/questionnaire");
   // On la rend « pas encore ouverte » pour pouvoir rejouer la découverte.
@@ -110,7 +110,7 @@ export async function declencherSurprise(): Promise<void> {
  */
 export async function revenirAuStadeReel(): Promise<void> {
   const { supabase, user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   const chemin = await chargerChemin(supabase);
   if (!chemin) redirect("/questionnaire");
   // Après « Revenir à la première semaine » : on retrouve d'abord son vrai chemin, gardé de côté.
@@ -132,7 +132,7 @@ export async function revenirAuStadeReel(): Promise<void> {
  */
 export async function revenirAuDebut(): Promise<void> {
   const { supabase, user } = await session();
-  if (!estEquipe(user.email)) return;
+  if (!estTesteuse(user.email)) return;
   const chemin = await chargerChemin(supabase);
   if (!chemin) redirect("/questionnaire");
   const progression = nouveauDepart(chemin.progression, chemin.dateDebut);

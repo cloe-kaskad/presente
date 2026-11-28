@@ -5,7 +5,7 @@
  * buddy_refus : nombre de « Pas maintenant » ;
  * buddy_refus_semaine : la semaine du dernier refus ; buddy_montre : 1 = prénom, 2 = quête (on additionne) ;
  * buddy_test : l'équipe l'a proposée depuis le panneau de test ;
- * buddy_avance : semaines d'avance prises en test (« Ouvrir la suite maintenant » fait aussi avancer la question).
+ * buddy_avance : semaines d'avance prises en test (« Passer à la semaine suivante » fait aussi avancer la question).
  * Sa phrase de présentation et ses réponses sont dans son carnet (codes « buddy:presentation », « buddy:q1 »…).
  */
 export type EtatBuddy = "rien" | "proposee" | "recherche" | "trouvee" | "acceptee" | "arretee";

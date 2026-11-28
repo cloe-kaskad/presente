@@ -1,0 +1,295 @@
+/* Le fil d'Ariane (brief V0.13, point 2) : la structure des maquettes, sans peaufiner le style (la direction artistique va changer). */
+.chemin {
+  margin: 36px var(--gouttiere) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--bordeaux);
+}
+.tete {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.repere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+.repere > span {
+  white-space: nowrap;
+  opacity: 0.8;
+}
+.repere > .repereFin {
+  font-weight: 600;
+  opacity: 1;
+}
+.chevron {
+  opacity: 0.6;
+  margin-left: 8px;
+}
+.titre {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.06;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  color: var(--rouge);
+}
+.allege {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--rose-pale);
+  border-radius: 14px;
+  padding: 10px 14px;
+}
+.etapes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.etape {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.rond {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rondFait {
+  background: var(--rouge);
+  color: var(--blanc);
+}
+.rondIci {
+  background: var(--blanc);
+  border: 2.5px solid var(--rouge);
+  color: var(--rouge);
+  font-size: 15px;
+}
+.rondApres {
+  border: 1.5px dashed var(--rose);
+  color: var(--rouge-profond);
+}
+.trait {
+  flex: 1;
+  width: 2px;
+  background: var(--rose);
+  margin: 4px 0;
+  min-height: 14px;
+}
+.traitFait {
+  background: var(--rouge);
+}
+.ligne {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px 0 18px;
+  color: var(--bordeaux);
+  text-decoration: none;
+  min-height: var(--cible);
+}
+.ligne:hover .nom {
+  text-decoration: underline;
+}
+.ligneFaite .nom {
+  opacity: 0.7;
+}
+.nom {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.detail {
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: 0.75;
+}
+.maintenant {
+  flex: 1;
+  background: var(--rose-pale);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.maintenant .detail {
+  opacity: 1;
+  font-size: 14px;
+}
+.maintenantMot {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rouge);
+}
+.maintenantTitre {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.mois {
+  border-top: 1.5px solid var(--rose);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.segments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.segment {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  color: var(--bordeaux);
+  text-decoration: none;
+}
+.barre {
+  display: block;
+  height: 6px;
+  border-radius: 6px;
+}
+.segNom {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.segIci {
+  color: var(--rouge);
+}
+.segTexte {
+  font-size: 12px;
+  line-height: 1.3;
+  opacity: 0.75;
+}
+.phrase {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.phrase strong {
+  font-weight: 600;
+}
+
+/* Dans une page du chemin */
+.enHaut {
+  padding: 16px var(--gouttiere) 14px;
+  border-bottom: 1.5px solid var(--rose-pale);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--bordeaux);
+}
+.retour {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rouge-profond);
+  text-decoration: none;
+  align-self: flex-start;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+.petitsSegments {
+  display: flex;
+  gap: 5px;
+  max-width: 420px;
+}
+.petitsSegments i {
+  flex: 1;
+  height: 5px;
+  border-radius: 5px;
+}
+.petitFait {
+  background: var(--rouge);
+  opacity: 0.45;
+}
+.petitIci {
+  background: var(--rouge);
+}
+.petitApres {
+  background: var(--rose);
+}
+.enBasCadre {
+  padding: 0 var(--gouttiere) 32px;
+}
+.enBas {
+  border-top: 1.5px solid var(--rose);
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--bordeaux);
+  min-height: var(--cible);
+}
+.enBasTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.enBasPetit {
+  font-size: 13px;
+  opacity: 0.75;
+}
+.enBasNom {
+  font-size: 17px;
+  font-weight: 600;
+}
+.enBas:hover .enBasNom {
+  text-decoration: underline;
+}
+.enBasFleche {
+  font-size: 22px;
+  color: var(--rouge);
+}
+
+@media (min-width: 1024px) {
+  .chemin {
+    margin: 56px 96px 0;
+    max-width: 640px;
+    gap: 24px;
+  }
+  .repere {
+    font-size: 14px;
+  }
+  .titre {
+    font-size: 40px;
+  }
+  .enHaut {
+    padding: 20px 96px 16px;
+  }
+  .enBasCadre {
+    padding: 0 96px 48px;
+    max-width: 860px;
+  }
+}

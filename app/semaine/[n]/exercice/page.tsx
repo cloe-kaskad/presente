@@ -1,8 +1,9 @@
 import { redirect } from "next/navigation";
 import { BarreEspace } from "@/components/BarreEspace";
+import { FilEnBas, FilEnHaut } from "@/components/fil/Fil";
 import { CITATIONS, dateEnLettres, jourAParis, numeroDuJour } from "@/lib/rituel/citations";
 import { codeJour, codeRetiens, estCodeJour, etatExercice, jourDuCode, jourEnCours, joursDuRythme } from "@/lib/semaines/exercice";
-import { contexteSemaine, introDeLaPratique, queteDeLaSemaine } from "../contexte";
+import { contexteSemaine, etapesDuContexte, introDeLaPratique, queteDeLaSemaine } from "../contexte";
 import { AUDIO_PROVISOIRE } from "@/lib/catalogue/guides";
 import { MODE_TEST } from "@/lib/mode-test";
 import { Exercice } from "./Exercice";
@@ -21,7 +22,7 @@ export default async function PageExercice({ params }: { params: Promise<{ n: st
   if (!pratique) redirect(`/semaine/${n}`);
   const etat = etatExercice({ n, progression: chemin.progression, semaineCourante: chemin.semaine, entrees: decetteSemaine });
   if (!etat) redirect(`/semaine/${n}`); // pas encore créé : on passe d'abord par le contenu et le carnet
-  const intro = await introDeLaPratique(ctx, q);
+  const [intro, fil] = await Promise.all([introDeLaPratique(ctx, q), etapesDuContexte(ctx)]);
 
   const aujourdhui = jourAParis();
   const agir = d === 3;
@@ -41,6 +42,7 @@ export default async function PageExercice({ params }: { params: Promise<{ n: st
   return (
     <>
       <BarreEspace courante="chemin" />
+      <FilEnHaut queteNom={fil.queteNom} dansLeMois={ctx.d} etapes={fil.etapes} ici={["exercice"]} />
       <Exercice
         n={n}
         agir={agir}
@@ -64,6 +66,7 @@ export default async function PageExercice({ params }: { params: Promise<{ n: st
         initiales={Object.fromEntries(decetteSemaine.map((e) => [e.code, e.reponse]))}
         citation={citation}
       />
+      <FilEnBas etapes={fil.etapes} ici={["exercice"]} />
     </>
   );
 }

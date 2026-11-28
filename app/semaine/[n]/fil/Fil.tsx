@@ -30,9 +30,6 @@ export function Fil({ n, surtitre, fil, focus, garde, luLe }: { n: number; surti
   return (
     <main className={styles.page}>
       <div className={styles.tete}>
-        <Link href="/chemin" className={styles.retour}>
-          ← Mon chemin
-        </Link>
         <span className={styles.surtitre}>{surtitre}</span>
         <h1 className={styles.titre}>{fil.titre}</h1>
         {fil.chapo ? <p className={styles.chapo}>{fil.chapo}</p> : null}

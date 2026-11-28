@@ -1,4 +1,10 @@
 import "server-only";
+import { chargerCatalogue } from "@/lib/catalogue/airtable";
+import { tirerLeFil } from "@/lib/catalogue/fil";
+import { guideDeLaSemaine } from "@/lib/catalogue/guides";
+import { exercicesDuChemin } from "@/lib/semaines/exercice";
+import { ecouteLe } from "@/lib/semaines/ecoute";
+import { etapesDeLaSemaine, type EtapeSemaine } from "@/lib/semaines/etapes-semaine";
 import { noter } from "@/lib/mesure/noter";
 import { notFound, redirect } from "next/navigation";
 import { racinesAEviter, toucheSujet } from "@/lib/catalogue/filtres";
@@ -149,4 +155,34 @@ export async function introDeLaPratique(ctx: ContexteSemaine, q: Awaited<ReturnT
   });
   if ("detresse" in r) redirect("/quand-ca-ne-va-pas");
   return r.texte;
+}
+
+/**
+ * Les étapes de la semaine, comme sur Mon chemin (même calcul), pour le fil d'Ariane des pages du chemin
+ * (brief V0.13, point 2) : la ligne de repère en haut, « Ensuite, étape … » en bas.
+ */
+export async function etapesDuContexte(ctx: ContexteSemaine): Promise<{ queteNom: string; etapes: EtapeSemaine[] }> {
+  const { n, d, chemin, quete, carnet, decetteSemaine } = ctx;
+  const [{ catalogue }, q] = await Promise.all([chargerCatalogue(), d === 1 || d === 3 ? queteDeLaSemaine(ctx) : Promise.resolve(null)]);
+  const exercices = exercicesDuChemin({
+    semaineCourante: chemin.semaine,
+    progression: chemin.progression,
+    choix: chemin.choix,
+    pratiques: new Map(catalogue.pratiques.map((p) => [p.id, { nom: p.nom, rythme: p.rythme }])),
+    entrees: carnet,
+    aujourdhui: jourAParis(),
+  });
+  const fil = d === 1 || d === 3 ? await tirerLeFil(quete, d, ctx.caps[d === 1 ? 0 : 1]) : null;
+  const etapes = etapesDeLaSemaine({
+    n,
+    progression: chemin.progression,
+    entrees: decetteSemaine,
+    contenu: q?.contenu ? { type: q.contenu.type, format: q.contenu.format, temps: q.contenu.temps } : null,
+    exercice: exercices.find((e) => e.n === n) ?? null,
+    pratique: q?.pratique ? { nom: q.pratique.nom, rythme: q.pratique.rythme } : null,
+    ecoute: ecouteLe(n, chemin.progression, decetteSemaine, d === 2 || d === 4),
+    fil: fil ? { lu: chemin.progression[`fil${n}`] ?? null } : null,
+    pause: guideDeLaSemaine(catalogue.pratiques, quete, n) ? { lu: chemin.progression[`pause${n}`] ?? null } : null,
+  });
+  return { queteNom: QUETE[quete].nom, etapes };
 }

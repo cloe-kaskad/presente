@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { BarreEspace } from "@/components/BarreEspace";
+import { FilEnBas, FilEnHaut } from "@/components/fil/Fil";
 import { apercuDuLien } from "@/lib/catalogue/apercu";
 import { planDuMonde } from "@/lib/moteur/prompts";
 import { MONDE, QUETE } from "@/lib/questionnaire/contenu";
@@ -9,7 +10,7 @@ import { etatExercice, joursDuRythme, jourEnCours, estCodeJour, jourDuCode } fro
 import { ficheDeLEpisode } from "@/lib/semaines/fiche";
 import { texteDeSemaine } from "@/lib/semaines/textes";
 import { CITATIONS, jourAParis, numeroDuJour } from "@/lib/rituel/citations";
-import { contexteSemaine, court, queteDeLaSemaine } from "./contexte";
+import { contexteSemaine, court, etapesDuContexte, queteDeLaSemaine } from "./contexte";
 import { SemaineMonde } from "./SemaineMonde";
 import { SemaineQuete } from "./SemaineQuete";
 
@@ -23,6 +24,8 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
   const ctx = await contexteSemaine(Number((await params).n));
   const { n, supabase, user, chemin, carnet, mois, d, quete, monde, sujets, finie, etape, decetteSemaine, reponsesUtiles, sources, initiales, sesMotsDeLaQuete, sur } = ctx;
 
+  // Le fil d'Ariane : les étapes de la semaine, comme sur Mon chemin.
+  const fil = await etapesDuContexte(ctx);
   const commun = {
     n,
     etape: finie ? 9 : etape,
@@ -103,6 +106,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
     return (
       <>
         <BarreEspace courante="chemin" />
+        <FilEnHaut queteNom={fil.queteNom} dansLeMois={ctx.d} etapes={fil.etapes} ici={["contenu", "carnet"]} />
         <SemaineQuete
           {...commun}
           dansLeMois={d}
@@ -144,6 +148,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
           ecoute={ecouteLe(n, chemin.progression, decetteSemaine)}
           citation={CITATIONS[(numeroDuJour(jourAParis()) + n * 3 + 1) % CITATIONS.length]}
         />
+        <FilEnBas etapes={fil.etapes} ici={["contenu", "carnet"]} />
       </>
     );
   }
@@ -205,6 +210,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
   return (
     <>
       <BarreEspace courante="chemin" />
+      <FilEnHaut queteNom={fil.queteNom} dansLeMois={ctx.d} etapes={fil.etapes} ici={["episode", "questions", "palier"]} />
       <SemaineMonde
         {...commun}
         dansLeMois={d}
@@ -218,6 +224,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
         palier={palier}
         ecoute={ecouteLe(n, chemin.progression, decetteSemaine, true)}
       />
+      <FilEnBas etapes={fil.etapes} ici={["episode", "questions", "palier"]} />
     </>
   );
 }

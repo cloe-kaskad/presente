@@ -34,14 +34,15 @@ import { chargerCarnet } from "@/lib/semaines/carnet";
 import { exercicesDuChemin } from "@/lib/semaines/exercice";
 import { arriveeApres, semaineFaite } from "@/lib/semaines/calendrier";
 import { ecouteLe } from "@/lib/semaines/ecoute";
-import { etapesDeLaSemaine, prochaineEtape } from "@/lib/semaines/etapes-semaine";
+import { etapesDeLaSemaine } from "@/lib/semaines/etapes-semaine";
 import { enLettres, etapesFaitesDuMois } from "@/lib/semaines/etapes";
 import { createClient } from "@/lib/supabase/server";
 import { Article } from "./Article";
 import { Echo } from "./Echo";
 import { QuestionCherie } from "./QuestionCherie";
 import { Humeur } from "./Humeur";
-import { CetteSemaine, type AutreSemaine } from "./CetteSemaine";
+import { FilDuChemin } from "@/components/fil/Fil";
+import { dateCourte, segmentsDuMois } from "@/lib/semaines/fil-ariane";
 import { MesExercices } from "./MesExercices";
 import styles from "./espace.module.css";
 
@@ -139,15 +140,6 @@ export default async function MonEspace() {
     return t.charAt(0).toLowerCase() + t.slice(1);
   };
   const arrive = jourArrivee ? enToutesLettres(jourArrivee) : null;
-  const autres: AutreSemaine[] = [];
-  if (n < 12) {
-    const s2 = infoSemaine(n + 1);
-    autres.push({ n: n + 1, etiquette: s2.etiquette, titre: s2.titre, etat: "avenir", arrive });
-  }
-  for (let k = n - 1; k >= mois * 4 + 1; k--) {
-    const s2 = infoSemaine(k);
-    autres.push({ n: k, etiquette: s2.etiquette, titre: s2.titre, etat: semaineFaite(k, chemin.progression) ? "faite" : "a_reprendre" });
-  }
   const equipe = estEquipe(user.email);
   const buddy = etatBuddy(chemin.progression, chemin.semaine);
   const finBuddy =
@@ -167,7 +159,6 @@ export default async function MonEspace() {
   }
   const phrase = (t: string) => `${t.charAt(0).toUpperCase()}${t.slice(1)}.`;
   const surprise = surpriseOuverte(chemin.progression) ? "ouverte" : surpriseArrivee(chemin.progression, chemin.dateDebut) ? "arrivee" : null;
-  const sousTitre = cette.etiquette.replace(/^Semaine \d · /, "");
   const autresMois = [0, 1, 2].filter((m) => m > mois);
 
   return (
@@ -308,25 +299,30 @@ export default async function MonEspace() {
       {/* Mes exercices en cours, juste sous le bandeau */}
       <MesExercices exercices={exercices} />
 
-      {/* Ton chemin, cette semaine */}
-      <section className={styles.semaines}>
-        <h1 className={styles.titreSection}>Ton chemin, cette semaine.</h1>
-        <CetteSemaine
-          n={n}
-          etiquette={`Cette semaine · semaine ${cette.dansLeMois} · ${sousTitre}`}
-          titre={cette.titre}
-          etapes={etapesSemaine}
-          prochaine={prochaineEtape(etapesSemaine)}
-          arrive={arrive}
-          exerciceEnCours={exercices.some((e) => e.etat === "en_cours")}
-          allege={
-            lourd && (cette.dansLeMois === 1 || cette.dansLeMois === 3)
-              ? `Ces derniers jours ont l'air lourds. Tu peux décaler ${cette.dansLeMois === 3 ? "le geste" : "l'exercice"} de cette semaine : il t'attendra.`
-              : null
-          }
-          autres={autres}
-        />
-      </section>
+      {/* Le fil d'Ariane de la semaine (brief V0.13, point 2) : à la place de la carte rouge et des cartes de semaines */}
+      <FilDuChemin
+        mois={mois + 1}
+        queteNom={QUETE[quete].nom}
+        dansLeMois={cette.dansLeMois}
+        titre={cette.titre}
+        etapes={etapesSemaine}
+        segments={segmentsDuMois({
+          n,
+          faites: (k) => semaineFaite(k, chemin.progression),
+          avancement: etapesSemaine.length ? etapesSemaine.filter((e) => e.etat === "faite").length / etapesSemaine.length : 0,
+          arriveCourt: arrive ? dateCourte(arrive) : null,
+        })}
+        suite={
+          arrive && n < 12
+            ? { avant: cette.dansLeMois === 4 ? `Le mois ${mois + 2} commence` : `La semaine ${cette.dansLeMois + 1} s'ouvre`, date: arrive }
+            : null
+        }
+        allege={
+          lourd && (cette.dansLeMois === 1 || cette.dansLeMois === 3)
+            ? `Ces derniers jours ont l'air lourds. Tu peux décaler ${cette.dansLeMois === 3 ? "le geste" : "l'exercice"} de cette semaine : il t'attendra.`
+            : null
+        }
+      />
 
       {/* Aujourd'hui, deux minutes pour toi */}
       <section className={styles.aujourdhui}>

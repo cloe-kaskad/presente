@@ -140,9 +140,6 @@ export function Exercice({
       {/* « Commencer », « J'ai terminé » : si le serveur tarde, une citation pendant l'attente. */}
       {enCours ? <CitationSiLent delai={400} /> : null}
       <div className={styles.filHaut}>
-        <Link href="/chemin" className={styles.retour}>
-          ← Mon chemin
-        </Link>
         <span className={styles.origine}>
           {origine ? `Après ${origine.type ? `le ${origine.type} ` : ""}« ${origine.titre} » · ` : ""}
           <Link href={`/semaine/${n}`}>revoir le contenu</Link>

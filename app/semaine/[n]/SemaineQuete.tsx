@@ -113,9 +113,6 @@ export function SemaineQuete({
         />
       ) : null}
       <div className={styles.filHaut}>
-        <Link href="/chemin" className={styles.retour}>
-          ← Mon chemin
-        </Link>
         <span className={styles.filQuete}>
           {titreQuete} · semaine {((n - 1) % 4) + 1}
         </span>

@@ -27,9 +27,6 @@ export function Pause({
   return (
     <main className={styles.page}>
       <div className={styles.tete}>
-        <Link href="/chemin" className={styles.retour}>
-          ← Mon chemin
-        </Link>
         <span className={styles.surtitre}>Une pause guidée · 5 minutes</span>
         <h1 className={styles.titre}>{nom}</h1>
         {enBref ? <p className={styles.chapo}>{enBref}</p> : null}

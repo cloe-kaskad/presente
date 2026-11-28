@@ -9,7 +9,7 @@ import styles from "./trace.module.css";
 const ETAPES = [
   "On relit ce que tu as écrit.",
   "On choisit tes trois quêtes.",
-  "On cherche les mondes qui éclairent ton histoire.",
+  "On regarde le paysage autour de tes quêtes.",
   "On prépare tes exercices et tes gestes.",
 ];
 /** Secondes auxquelles chaque étape se termine ; la dernière attend que le moteur ait fini. */

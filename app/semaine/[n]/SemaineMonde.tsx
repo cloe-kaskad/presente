@@ -23,7 +23,6 @@ export function SemaineMonde({
   initiales,
   dansLeMois,
   monde,
-  mondeCourt,
   numeroEpisode,
   avantTexte,
   episode,
@@ -39,7 +38,6 @@ export function SemaineMonde({
   initiales: Initiales;
   dansLeMois: 2 | 4;
   monde: string;
-  mondeCourt: string;
   numeroEpisode: 1 | 2;
   avantTexte: string;
   episode: Episode;
@@ -65,7 +63,7 @@ export function SemaineMonde({
         <EcritureEnCours surtitre="Palier · fin du mois" titre="On relit ton mois." />
       ) : null}
       <p className={styles.fil}>
-        <span className={styles.slash}>/</span> {mondeCourt} · épisode {numeroEpisode}
+        <span className={styles.slash}>/</span> {monde} · épisode {numeroEpisode}
       </p>
 
       {/* 1. Avant d'écouter */}
@@ -164,7 +162,7 @@ export function SemaineMonde({
             {palier.prochain ? (
               <>
                 <span className={`titre-nom ${styles.prochainNom}`}>{palier.prochain.quete}</span>
-                <span>avec le monde {palier.prochain.monde}. Le reste se dévoilera en chemin.</span>
+                <span>avec une halte pour regarder le paysage : {palier.prochain.monde}. Le reste se dévoilera en chemin.</span>
               </>
             ) : (
               <span>Ton chemin de trois mois se termine ici. Bientôt, tu repasseras le questionnaire pour voir ce qui a bougé.</span>

@@ -42,9 +42,10 @@ export function Lecteur({ cle, titre, monde, onFin }: { cle: string; titre: stri
   return (
     <div className={styles.lecteur}>
       <span className={styles.lecteurMonde}>
-        <span aria-hidden="true">/</span> Monde · {monde}
+        <span aria-hidden="true">/</span> Une halte pour regarder le paysage
       </span>
       <h2 className={styles.lecteurTitre}>{titre}</h2>
+      <span className={styles.lecteurPaysage}>{monde} · Créé par Présente !</span>
       <audio
         ref={audio}
         src={FICHIER}
@@ -107,7 +108,7 @@ export function Lecteur({ cle, titre, monde, onFin }: { cle: string; titre: stri
           +15
         </button>
       </div>
-      <span className={styles.lecteurNote}>Podcast original Présente! · enregistrement provisoire</span>
+      <span className={styles.lecteurNote}>Épisode créé par Présente ! · enregistrement provisoire</span>
     </div>
   );
 }

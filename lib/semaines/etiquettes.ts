@@ -1,5 +1,5 @@
-/** Les noms des semaines, partout pareils : « Semaine 3 · L'Argent », « Mois 2 · semaine 2 · monde Philosophie pratique ». */
-import { MONDE, QUETE, type MondeId, type QueteId } from "@/lib/questionnaire/contenu";
+/** Les noms des semaines, partout pareils : « Semaine 3 · L'Argent », « Mois 2 · semaine 2 · halte, le paysage : la philosophie ». */
+import { QUETE, lePaysage, type MondeId, type QueteId } from "@/lib/questionnaire/contenu";
 
 export type CheminPourEtiquette = { quetes: QueteId[]; mondes: MondeId[] };
 
@@ -14,7 +14,7 @@ export function dansLeMois(n: number): 1 | 2 | 3 | 4 {
 export function etiquetteSemaine(chemin: CheminPourEtiquette, n: number): string {
   const m = moisDe(n);
   const d = dansLeMois(n);
-  const quoi = d === 1 || d === 3 ? QUETE[chemin.quetes[m]].nom : `monde ${MONDE[chemin.mondes[m]].nom}`;
+  const quoi = d === 1 || d === 3 ? QUETE[chemin.quetes[m]].nom : `halte, ${lePaysage(chemin.mondes[m])}`;
   return m === 0 ? `Semaine ${d} · ${quoi}` : `Mois ${m + 1} · semaine ${d} · ${quoi}`;
 }
 

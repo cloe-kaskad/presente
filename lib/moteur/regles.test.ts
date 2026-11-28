@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { signauxDeDetresse } from "./detresse";
-import { capaciteALaPremierePersonne, citations, garderMotsExacts, verifierRegles } from "./regles";
+import { capaciteALaPremierePersonne, citations, garderMotsExacts, parleDeMonde, verifierRegles } from "./regles";
 
 const sources = ["j'ai honte de ne rien comprendre à mes comptes", "Ma sœur fait les comptes, porte fermée."];
 
@@ -30,6 +30,13 @@ describe("les règles du moteur", () => {
     expect(verifierRegles("carte_pourquoi", ["Un chemin bienveillant."], sources, null)).toMatchObject({ ok: false, regle: 6 });
     expect(verifierRegles("carte_pourquoi", ["L'argent — enfin."], sources, null)).toMatchObject({ ok: false, regle: 6 });
     expect(verifierRegles("carte_pourquoi", ["Une vraie transformation."], sources, null)).toMatchObject({ ok: false, regle: 6 });
+  });
+
+  it("refuse « monde » pour le parcours, garde le sens courant", () => {
+    expect(verifierRegles("monde_pourquoi", ["Ce monde éclaire ton premier mois."], sources, null)).toMatchObject({ ok: false, regle: 6 });
+    expect(verifierRegles("monde_accroche", ["Six mondes, un chemin."], sources, null)).toMatchObject({ ok: false, regle: 6 });
+    expect(verifierRegles("monde_pourquoi", ["Parce que tout le monde n'a pas appris à compter, et que le paysage le montre."], sources, null)).toEqual({ ok: true });
+    expect(parleDeMonde("des femmes du monde entier")).toBe(false);
   });
 
   it("refuse un texte qui touche un sujet à éviter", () => {

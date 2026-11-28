@@ -361,8 +361,8 @@ export default async function MonEspace() {
         {autresMois.length ? (
           <div className={styles.ensuite}>
             <span>
-              <strong>Ensuite : {autresMois.map((m) => QUETE[chemin.quetes[m]].nom).join(", puis ")}.</strong> Avec{" "}
-              {autresMois.length === 2 ? "les mondes" : "le monde"} {autresMois.map((m) => MONDE[chemin.mondes[m]].nom).join(", puis ")}.
+              <strong>Ensuite : {autresMois.map((m) => QUETE[chemin.quetes[m]].nom).join(", puis ")}.</strong> Et des haltes pour regarder{" "}
+              le paysage : {autresMois.map((m) => MONDE[chemin.mondes[m]].nom).join(", puis ")}.
             </span>
             <Link href="/carte">Revoir ma carte</Link>
           </div>

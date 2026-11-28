@@ -215,7 +215,6 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
         {...commun}
         dansLeMois={d}
         monde={MONDE[monde].nomComplet}
-        mondeCourt={MONDE[monde].nom}
         numeroEpisode={d === 2 ? 1 : 2}
         avantTexte={avantTexte.texte}
         episode={ep}

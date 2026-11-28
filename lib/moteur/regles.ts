@@ -52,6 +52,15 @@ export const LONGUEUR_ATTENDUE: Record<Emplacement, string> = {
 const MOTS_INTERDITS = [/empowerment/i, /bienveillant/i, /transformation/i];
 
 /**
+ * « monde », « mondes » : on dit « le paysage » (specs/vocabulaire.md). Le mot au sens courant reste permis :
+ * « tout le monde », « le monde entier », « du monde entier ».
+ */
+export function parleDeMonde(t: string): boolean {
+  const sansCourant = t.replace(/tout le monde/gi, "").replace(/\bmondes? entiers?/gi, "");
+  return /\bmondes?\b/i.test(sansCourant);
+}
+
+/**
  * Pour comparer une citation à ses réponses : sans majuscules, sans ponctuation, espaces réduits.
  * « J’ai honte, de mes comptes. » et « j'ai honte de mes comptes » sont la même citation ;
  * un mot changé, ajouté ou retiré ne l'est pas.
@@ -87,6 +96,7 @@ export function verifierRegles(
   if (!textes.length || textes.some((t) => !t || !t.trim())) return { ok: false, regle: 7, raison: "texte vide" };
 
   for (const re of MOTS_INTERDITS) if (re.test(tout)) return { ok: false, regle: 6, raison: "mot interdit" };
+  if (parleDeMonde(tout)) return { ok: false, regle: 6, raison: "« monde » : on dit « le paysage »" };
   if (/[—–]/.test(tout)) return { ok: false, regle: 6, raison: "tiret cadratin" };
 
   const cites = citations(tout);

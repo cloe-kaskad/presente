@@ -287,6 +287,10 @@
   font-size: 14px;
   font-weight: 600;
 }
+.lecteurPaysage {
+  font-size: 14px;
+  margin-top: -4px;
+}
 .lecteurTitre {
   margin: 0;
   font-size: 28px;

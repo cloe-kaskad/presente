@@ -70,7 +70,7 @@ export function semainesDuMois(
     {
       numero: base + 2,
       dansLeMois: 2,
-      etiquette: `Semaine 2 · monde ${m.nom}`,
+      etiquette: `Semaine 2 · halte, le paysage : ${m.nom}`,
       titre: m.episodes[0],
       description: "Un épisode de 25 minutes, puis trois questions pour toi.",
     },
@@ -84,7 +84,7 @@ export function semainesDuMois(
     {
       numero: base + 4,
       dansLeMois: 4,
-      etiquette: `Semaine 4 · monde ${m.nom}, puis le palier`,
+      etiquette: `Semaine 4 · halte, le paysage : ${m.nom}, puis le palier`,
       titre: m.episodes[1],
       description: "Le second épisode, puis le palier : le point sur ton mois.",
     },

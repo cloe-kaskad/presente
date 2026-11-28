@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CheminEnregistre } from "@/lib/chemin/donnees";
 import { cleDeTexte, tachesDeLaCarte } from "./ecriture";
+import { parleDeMonde } from "./regles";
 import type { Synthese } from "./secours";
 
 export type TextesCarte = Map<string, { texte: string; statut: string }>;
@@ -35,7 +36,9 @@ export function lireSynthese(textes: TextesCarte): Synthese | null {
 }
 
 export function texte(textes: TextesCarte, emplacement: string, cle: string): string | null {
-  return textes.get(cleDeTexte(emplacement, cle))?.texte ?? null;
+  const t = textes.get(cleDeTexte(emplacement, cle))?.texte ?? null;
+  // Écrit avant le vocabulaire du 28 novembre (« monde ») : on montre le texte de secours à la place.
+  return t && parleDeMonde(t) ? null : t;
 }
 
 /** Efface les textes d'un chemin : ils seront réécrits au prochain passage par « On trace ton chemin ». */

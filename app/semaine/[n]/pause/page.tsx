@@ -10,7 +10,7 @@ import { Pause } from "./Pause";
 export const metadata = { title: "Une pause guidée · Présente !" };
 
 /**
- * La pause guidée des semaines 2 et 4 (celles du monde) : une visualisation ou une respiration à la voix de Cloé,
+ * La pause guidée des semaines 2 et 4 (celles des haltes) : une visualisation ou une respiration à la voix de Cloé,
  * à la place de « Tirer le fil ». Elle ne remplace jamais l'exercice.
  */
 export default async function PagePause({ params }: { params: Promise<{ n: string }> }) {

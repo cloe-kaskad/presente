@@ -1,7 +1,7 @@
 import "server-only";
 import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Emplacement } from "@/lib/moteur/regles";
+import { parleDeMonde, type Emplacement } from "@/lib/moteur/regles";
 import { ecrireTexte } from "@/lib/moteur/ecrire";
 
 /**
@@ -39,7 +39,7 @@ export async function texteDeSemaine(
     .maybeSingle();
 
   // Déjà écrit pour ces mêmes réponses : on le garde.
-  if (existant?.statut === "ok" && existant.empreinte_sources === empreinte) return { texte: existant.texte, secours: false };
+  if (existant?.statut === "ok" && existant.empreinte_sources === empreinte && !parleDeMonde(existant.texte)) return { texte: existant.texte, secours: false };
 
   const r = await ecrireTexte({
     emplacement: options.emplacement,

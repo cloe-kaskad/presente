@@ -112,7 +112,7 @@ export default async function Carte({ searchParams }: { searchParams: Promise<{ 
   const mondeMois1 = MONDE[chemin.mondes[0]].nom;
   const semaines = [
     { verbe: "Ouvrir", texte: "Un contenu choisi pour toi, ton carnet, puis un exercice pour ouvrir la question." },
-    { verbe: "Écouter", texte: `Le premier épisode de ton monde ${mondeMois1}. 25 minutes, à écouter où tu veux.` },
+    { verbe: "Écouter", texte: `Une première halte pour regarder le paysage : ${mondeMois1}. 25 minutes, à écouter où tu veux.` },
     { verbe: "Agir", texte: "Un deuxième contenu, puis un geste à poser dans ta vraie vie, à ta mesure." },
     { verbe: "Faire le point", texte: "Le deuxième épisode, puis le palier : on regarde ensemble ce qui a bougé." },
   ];
@@ -121,15 +121,15 @@ export default async function Carte({ searchParams }: { searchParams: Promise<{ 
   const Monde = ({ i }: { i: number }) => (
     <div className={styles.monde}>
       <div className={styles.mondeHaut}>
-        <span className={styles.mondeEtiquette}>Ton monde du mois</span>
+        <span className={styles.mondeEtiquette}>Le paysage du mois</span>
         <span className={styles.badgePodcast}>
-          <Casque /> Podcast original Présente!
+          <Casque /> Créé par Présente !
         </span>
       </div>
       <h4 className={styles.mondeNom}>{MONDE[chemin.mondes[i]].nomComplet}</h4>
       <p className={styles.mondeAccroche}>{accroche(i)}</p>
       <p className={styles.mondePourquoi}>
-        <strong>Choisi pour toi parmi 6 mondes.</strong> <AvecSesMots texte={pourquoiMonde(i)} />
+        <strong>Choisi pour toi parmi six paysages.</strong> <AvecSesMots texte={pourquoiMonde(i)} />
       </p>
     </div>
   );
@@ -202,7 +202,7 @@ export default async function Carte({ searchParams }: { searchParams: Promise<{ 
 
       {/* 2. Ton chemin, mois par mois */}
       <section className={styles.chemin} id="chemin">
-        <h2 className={styles.titreSection}>Ton chemin : trois quêtes, trois mondes.</h2>
+        <h2 className={styles.titreSection}>Ton chemin : trois quêtes, et le paysage autour.</h2>
         <div className={styles.explication}>
           <div>
             <span className={styles.badgeQuete}>Quête</span>
@@ -213,9 +213,9 @@ export default async function Carte({ searchParams }: { searchParams: Promise<{ 
           </div>
           <div className={styles.explicationMonde}>
             <span className={styles.badgePodcast}>
-              <Casque /> Podcast original Présente!
+              <Casque /> Paysage
             </span>
-            <p className={styles.explicationTitre}>Un monde, c&apos;est un podcast pour comprendre d&apos;où ça vient.</p>
+            <p className={styles.explicationTitre}>Le paysage, c&apos;est un épisode créé par Présente ! pour comprendre d&apos;où ça vient.</p>
             <p className={styles.explicationTexte}>
               Écrit et enregistré par l&apos;équipe de Présente!. Il en existe six : on a choisi les trois qui éclairent ton histoire.
             </p>
@@ -305,7 +305,7 @@ export default async function Carte({ searchParams }: { searchParams: Promise<{ 
         <h3 className={styles.sousTitre}>Sur les trois mois</h3>
         <dl className={styles.chiffres}>
           {[
-            ["6", "épisodes de podcast"],
+            ["6", "épisodes créés par Présente !"],
             ["6", "contenus choisis pour toi"],
             ["3", "exercices"],
             ["3", "gestes dans ta vraie vie"],
@@ -373,7 +373,7 @@ export default async function Carte({ searchParams }: { searchParams: Promise<{ 
           <ul className={styles.inclus}>
             {[
               "Tes 3 quêtes : contenus choisis pour toi, exercices, gestes, paliers",
-              "Tes 3 mondes : 6 épisodes de podcast originaux",
+              "Six haltes pour regarder le paysage : six épisodes créés par Présente !",
               "Ton carnet, qui garde tout ce que tu écris",
               "Une carte postale à offrir à une femme de ton choix",
             ].map((l) => (

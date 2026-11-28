@@ -21,6 +21,7 @@ describe("trouver l'audio", () => {
   it("dans la page : og:audio, balise audio, lien mp3 dans les données", () => {
     const html = `<meta property="og:audio" content="https://a.fr/1.mp3"><audio src="https://a.fr/2.m4a"></audio><script>{"u":"https:\\/\\/cdn.fr\\/3.mp3?x=1"}</script>`;
     expect(audiosDeLaPage(html)).toEqual(["https://a.fr/1.mp3", "https://a.fr/2.m4a", "https://cdn.fr/3.mp3?x=1"]);
+    expect(audiosDeLaPage(`<audio src="https://p.scdn.co/mp3-preview/abc"></audio>`)).toEqual([]);
   });
   it("dans le flux RSS : l'épisode au titre le plus proche", () => {
     expect(fluxDeLaPage(`<link rel="alternate" type="application/rss+xml" href="https://feed.fr/rss">`)).toBe("https://feed.fr/rss");

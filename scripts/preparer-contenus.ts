@@ -223,7 +223,11 @@ async function preparer(f: Fiche) {
   if (!transcription) {
     const audio = await trouverAudio(f, html);
     if (!audio) return compteRendu.push({ titre, resultat: "échec : audio introuvable (remplis « P! Lien audio » dans Airtable)" });
-    if (ESSAI) return compteRendu.push({ titre, resultat: `essai : audio trouvé (${new URL(audio).host}), pas transcrit` });
+    if (ESSAI) {
+      // Pour comprendre pourquoi le texte n'a pas été trouvé sur la page : y a-t-il des « Speaker » dans ce qu'on reçoit ?
+      const indices = html ? (html.match(/Speaker\s*#?\s*\d/gi) ?? []).length : 0;
+      return compteRendu.push({ titre, resultat: `essai : audio trouvé (${new URL(audio).host}), pas transcrit${html ? ` ; page lue, ${indices} mention(s) « Speaker »` : " ; page illisible"}` });
+    }
     const t = await transcrire(audio, langue);
     if ("erreur" in t) return compteRendu.push({ titre, resultat: `échec : ${t.erreur}` });
     transcription = t.texte;

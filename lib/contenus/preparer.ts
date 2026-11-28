@@ -62,7 +62,8 @@ export function audiosDeLaPage(html: string): string[] {
   const ajouter = (u: string | undefined) => {
     if (!u) return;
     const propre = u.replace(/&amp;/g, "&").replace(/\\u002F/g, "/").replace(/\\\//g, "/");
-    if (/^https?:\/\//.test(propre) && !liens.includes(propre)) liens.push(propre);
+    // Les extraits de Spotify (p.scdn.co) ne durent que 30 secondes : ce n'est pas l'épisode.
+    if (/^https?:\/\//.test(propre) && !/\/\/p\.scdn\.co\//.test(propre) && !liens.includes(propre)) liens.push(propre);
   };
   for (const m of html.matchAll(/<meta[^>]+property=["']og:audio(?::secure_url|:url)?["'][^>]+content=["']([^"']+)["']/gi)) ajouter(m[1]);
   for (const m of html.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:audio(?::secure_url|:url)?["']/gi)) ajouter(m[1]);

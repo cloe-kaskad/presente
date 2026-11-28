@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   title: "Présente !",
   description: "Le parcours de Liberté, Chérie !",
   robots: { index: false, follow: false },
+  // Ajouté à l'écran d'accueil de l'iPhone : plein écran, et ce nom sous l'icône (app/manifest.ts pour Android).
+  appleWebApp: { capable: true, title: "Présente !", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {

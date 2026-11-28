@@ -166,7 +166,9 @@ async function transcrire(audio: string, langue: string): Promise<{ texte: strin
 }
 
 async function ranger(id: string, source: "page" | "openai", t: string, secondes: number | null) {
-  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").replace(/\/$/, "");
+  const brute = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+  // Seulement le début de l'adresse (https://xxxx.supabase.co), même si « /rest/v1/ » a été collé après.
+  const url = brute ? new URL(brute.startsWith("http") ? brute : `https://${brute}`).origin : "";
   if (!url) throw new Error("La clé SUPABASE_URL manque dans les Secrets du dépôt GitHub.");
   const r = await fetch(`${url}/rest/v1/transcriptions?on_conflict=contenu_id`, {
     method: "POST",
@@ -250,9 +252,15 @@ async function preparer(f: Fiche) {
   }
   if (ESSAI) return compteRendu.push({ titre, resultat: `essai : ${resultat}, ${transcription.split(/\s+/).length} mots, rien écrit` });
 
-  await ranger(f.id, source, transcription, secondes);
+  // Une transcription payée n'est jamais perdue : si Supabase refuse, on écrit quand même les questions.
+  let rangee = "";
+  try {
+    await ranger(f.id, source, transcription, secondes);
+  } catch (err) {
+    rangee = ` (texte non rangé dans Supabase : ${err instanceof Error ? err.message.slice(0, 120) : "erreur"})`;
+  }
   const e = await ecrire(f, transcription, langue);
-  if ("erreur" in e) return compteRendu.push({ titre, resultat: `${resultat}, mais échec de l'écriture : ${e.erreur}` });
+  if ("erreur" in e) return compteRendu.push({ titre, resultat: `${resultat}, mais échec de l'écriture : ${e.erreur}${rangee}` });
 
   const champs: Record<string, unknown> = {
     [F.ceQuOnYEntend]: e.ecrit.ce_qu_on_y_entend,
@@ -265,7 +273,7 @@ async function preparer(f: Fiche) {
   if (e.ecrit.guides && !texte(f.fields[F.guides])) champs[F.guides] = e.ecrit.guides;
   for (const k of Object.keys(champs)) if (!ECRITS.has(k)) throw new Error("champ non autorisé");
   await airtable(TABLE, { method: "PATCH", body: JSON.stringify({ records: [{ id: f.id, fields: champs }], typecast: false }) });
-  compteRendu.push({ titre, resultat: `${resultat}, questions écrites${champs[F.guides] ? `, guides : ${e.ecrit.guides}` : ""}` });
+  compteRendu.push({ titre, resultat: `${resultat}, questions écrites${champs[F.guides] ? `, guides : ${e.ecrit.guides}` : ""}${rangee}` });
 }
 
 async function main() {

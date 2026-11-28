@@ -13,7 +13,7 @@ Un chemin, qu'on fait à pied. Sur ce chemin : des quêtes, des guides, des halt
 | **le chemin** | Les trois mois de l'utilisatrice | « ton chemin », « Mon chemin » |
 | **une quête** | Le sujet d'un mois. Il y en a trois par chemin, sept au total | « ta quête », « La Voix », « L'Argent » |
 | **une guide, des guides** | Celles (parfois ceux) qu'on écoute ou qu'on regarde dans un podcast ou une vidéo qui existe déjà, et qu'on a choisi pour elle | « En guide cette semaine : Carole Muller », puis le nom du podcast en dessous. La formule « En guide » marche pour une ou plusieurs personnes, femmes ou hommes |
-| **le paysage** | Un épisode créé par Présente ! pour comprendre ce qu'il y a autour de sa quête : d'où ça vient, comment c'est fabriqué | « Le paysage : l'Histoire ». Toujours avec « Créé par Présente ! » |
+| **le paysage** | Un épisode créé par Présente ! pour comprendre ce qu'il y a autour de sa quête : d'où ça vient, comment c'est fabriqué | « Le paysage : Histoire, au prisme du féminisme ». Toujours avec « Créé par Présente ! » |
 | **une halte** | Le moment où l'on s'arrête pour regarder le paysage (semaines 2 et 4) | « Cette semaine, une halte pour regarder le paysage. » |
 | **une copine de voyage** | L'autre femme avec qui elle échange une question par semaine | « ta copine de voyage » à la première mention, puis son prénom. Jamais « ta copine » seul, jamais « buddy » |
 | **Tirer le fil** | La lecture courte des semaines 1 et 3 | Tel quel. Jamais « dossier » |
@@ -25,14 +25,14 @@ Un chemin, qu'on fait à pied. Sur ce chemin : des quêtes, des guides, des halt
 
 | Ancien nom (« monde ») | Nouveau nom |
 |---|---|
-| Histoire | Le paysage : l'Histoire |
-| Philosophie pratique | Le paysage : la philosophie |
-| Attention et réseaux | Le paysage : nos écrans |
+| Histoire | Le paysage : Histoire, au prisme du féminisme |
+| Philosophie pratique | Le paysage : Philosophie pratique |
+| Attention et réseaux | Le paysage : Attention et réseaux |
 | Sociologie et droits | Le paysage : les chiffres et les droits |
 | Le vertige de l'IA | Le paysage : l'IA |
 | Femmes et spiritualité | Le paysage : le sacré |
 
-Les six noms sont une proposition de Claude, à confirmer par Cloé.
+Cloé a choisi (28 novembre) de garder les titres d'origine : seul « monde » change. Les trois autres noms restent une proposition, à confirmer quand ces paysages existeront.
 
 ## Les mots qui disparaissent
 

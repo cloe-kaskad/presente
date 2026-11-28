@@ -30,6 +30,8 @@ export type Contenu = {
   ceQuOnYEntend?: string | null;
   questionAvant?: string | null;
   questionsApres?: string[];
+  /** « P! Guides » (brief V0.14) : celles (parfois ceux) qu'on écoute ou qu'on regarde. Vide : pas de ligne « En guide ». */
+  guides?: string | null;
 };
 
 /** Une pratique validée de la table P! Pratiques. */

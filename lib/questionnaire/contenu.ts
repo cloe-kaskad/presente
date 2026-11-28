@@ -213,29 +213,29 @@ export type MondeId = (typeof MONDES)[number];
 
 /**
  * Le paysage (specs/vocabulaire.md) : on ne dit plus « monde » à l'utilisatrice. `nom` est la forme courte
- * (« l'Histoire », après « le paysage : »), `nomComplet` la forme complète (« Le paysage : l'Histoire »),
+ * (le titre, après « le paysage : »), `nomComplet` la forme complète (« Le paysage : Histoire, au prisme du féminisme »),
  * `sujet` l'intitulé de travail (donné au moteur d'écriture, jamais affiché tel quel).
  */
 export const MONDE: Record<MondeId, { nom: string; nomComplet: string; sujet: string; episodes: [string, string] }> = {
   histoire: {
-    nom: "l'Histoire",
-    nomComplet: "Le paysage : l'Histoire",
+    nom: "Histoire, au prisme du féminisme",
+    nomComplet: "Le paysage : Histoire, au prisme du féminisme",
     sujet: "Histoire, au prisme du féminisme",
     episodes: ["Elle avait un compte, pas la main", "Celles qu'on a effacées"],
   },
   philosophie_pratique: {
-    nom: "la philosophie",
-    nomComplet: "Le paysage : la philosophie",
+    nom: "Philosophie pratique",
+    nomComplet: "Le paysage : Philosophie pratique",
     sujet: "Philosophie pratique",
     episodes: ["Qu'est-ce qu'une vie choisie ?", "Vivre avec les autres sans se perdre"],
   },
   attention_reseaux: {
-    nom: "nos écrans",
-    nomComplet: "Le paysage : nos écrans",
+    nom: "Attention et réseaux",
+    nomComplet: "Le paysage : Attention et réseaux",
     sujet: "Attention et réseaux",
     episodes: ["Qui décide de ce que je regarde ?", "Se comparer sans fin"],
   },
 };
 
-/** « le paysage : l'Histoire », au milieu d'une phrase. */
+/** « le paysage : Histoire, au prisme du féminisme », au milieu d'une phrase. */
 export const lePaysage = (m: MondeId) => `le paysage : ${MONDE[m].nom}`;

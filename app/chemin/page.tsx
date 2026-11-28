@@ -127,7 +127,7 @@ export default async function MonEspace() {
     n,
     progression: chemin.progression,
     entrees: entreesDeLaSemaine,
-    contenu: cette.contenu ? { type: cette.contenu.type, format: cette.contenu.format, temps: cette.contenu.temps } : null,
+    contenu: cette.contenu ? { type: cette.contenu.type, format: cette.contenu.format, temps: cette.contenu.temps, guides: cette.contenu.guides } : null,
     exercice: exercices.find((e) => e.n === n) ?? null,
     pratique: pratiqueDeLaSemaine ? { nom: pratiqueDeLaSemaine.nom, rythme: pratiqueDeLaSemaine.rythme } : null,
     ecoute: ecouteLe(n, chemin.progression, entreesDeLaSemaine, cette.dansLeMois === 2 || cette.dansLeMois === 4),

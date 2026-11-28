@@ -84,7 +84,7 @@ export function Exercice({
   const consigne = (
     <>
       {/* Le guidage audio, au-dessus de la consigne ; la consigne écrite reste visible pour celles qui ne peuvent pas écouter */}
-      {pratique.guidage ? <Guidage n={n} cle={pratique.guidage.cle} fichier={pratique.guidage.fichier} provisoire={pratique.guidage.provisoire} /> : null}
+      {pratique.guidage ? <Guidage n={n} cle={pratique.guidage.cle} fichier={pratique.guidage.fichier} provisoire={pratique.guidage.provisoire} titre="Écouter l'exercice" /> : null}
       <section className={styles.consigne} aria-labelledby="consigne">
         <h2 id="consigne" className={styles.etiquette}>
           La consigne

@@ -55,6 +55,7 @@ const HORS_MEDIATHEQUE = {
   ceQuOnYEntend: "fldLLq2FIdntJpZMB",
   questionAvant: "fld0ojHPfDdSKQpQX",
   questionsApres: "flddxGcbsV5eKrRHi",
+  guides: "fld1sMI31O8NlgF5y",
 } as const;
 
 const PRATIQUES = {
@@ -222,6 +223,7 @@ async function lireHorsMediatheque(): Promise<Contenu[]> {
       ceQuOnYEntend: texteOuNull(r.fields[f.ceQuOnYEntend]),
       questionAvant: texteOuNull(r.fields[f.questionAvant]),
       questionsApres: uneParLigne(r.fields[f.questionsApres]),
+      guides: texteOuNull(r.fields[f.guides]),
     }))
     .filter(assezLong);
 }

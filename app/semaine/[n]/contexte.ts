@@ -177,7 +177,7 @@ export async function etapesDuContexte(ctx: ContexteSemaine): Promise<{ queteNom
     n,
     progression: chemin.progression,
     entrees: decetteSemaine,
-    contenu: q?.contenu ? { type: q.contenu.type, format: q.contenu.format, temps: q.contenu.temps } : null,
+    contenu: q?.contenu ? { type: q.contenu.type, format: q.contenu.format, temps: q.contenu.temps, guides: q.contenu.guides } : null,
     exercice: exercices.find((e) => e.n === n) ?? null,
     pratique: q?.pratique ? { nom: q.pratique.nom, rythme: q.pratique.rythme } : null,
     ecoute: ecouteLe(n, chemin.progression, decetteSemaine, d === 2 || d === 4),

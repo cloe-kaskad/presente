@@ -1,4 +1,4 @@
-/** Les noms des semaines, partout pareils : « Semaine 3 · L'Argent », « Mois 2 · semaine 2 · halte, le paysage : la philosophie ». */
+/** Les noms des semaines, partout pareils : « Semaine 3 · L'Argent », « Mois 2 · semaine 2 · halte, le paysage : Philosophie pratique ». */
 import { QUETE, lePaysage, type MondeId, type QueteId } from "@/lib/questionnaire/contenu";
 
 export type CheminPourEtiquette = { quetes: QueteId[]; mondes: MondeId[] };

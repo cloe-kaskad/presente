@@ -10,12 +10,25 @@ const temps = (s: number) => {
 };
 
 /**
- * « Écouter le guidage » (brief V0.10, partie 5) : au-dessus de la consigne, dans la charte. Lecture et pause,
+ * « Écouter la pause » (brief V0.10, partie 5) : au-dessus de la consigne, dans la charte. Lecture et pause,
  * une barre qu'on peut déplacer, « Revenir de 15 secondes ». La lecture ne démarre jamais seule et continue écran
  * verrouillé (un simple élément audio). Tant que le vrai fichier n'est pas dans public/audio/, le navigateur passe
  * à l'enregistrement provisoire (seconde source), et la mention le dit, comme pour le podcast.
  */
-export function Guidage({ n, cle, fichier, provisoire }: { n: number; cle: string; fichier: string; provisoire: string | null }) {
+export function Guidage({
+  n,
+  cle,
+  fichier,
+  provisoire,
+  titre = "Écouter la pause",
+}: {
+  n: number;
+  cle: string;
+  fichier: string;
+  provisoire: string | null;
+  /** « Écouter la pause » ; dans un exercice : « Écouter l'exercice ». Jamais « guidage » (specs/vocabulaire.md). */
+  titre?: string;
+}) {
   const audio = useRef<HTMLAudioElement>(null);
   const [lecture, setLecture] = useState(false);
   const [position, setPosition] = useState(0);
@@ -38,7 +51,7 @@ export function Guidage({ n, cle, fichier, provisoire }: { n: number; cle: strin
     <section className={styles.guidage} aria-labelledby="guidage-titre">
       <div className={styles.haut}>
         <h2 id="guidage-titre" className={styles.titre}>
-          Écouter le guidage
+          {titre}
         </h2>
         <span className={styles.duree}>{duree ? temps(duree) : ""}</span>
       </div>
@@ -70,7 +83,7 @@ export function Guidage({ n, cle, fichier, provisoire }: { n: number; cle: strin
           type="button"
           className={styles.lire}
           onClick={() => (audio.current?.paused ? audio.current?.play().catch(() => {}) : audio.current?.pause())}
-          aria-label={lecture ? "Mettre en pause le guidage" : "Écouter le guidage"}
+          aria-label={lecture ? "Mettre en pause l'audio" : titre}
         >
           {lecture ? (
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
@@ -91,7 +104,7 @@ export function Guidage({ n, cle, fichier, provisoire }: { n: number; cle: strin
             max={duree || 1}
             step={1}
             value={Math.min(position, duree || 1)}
-            aria-label="Avancer dans le guidage"
+            aria-label="Avancer dans l'audio"
             aria-valuetext={`${temps(position)} sur ${temps(duree)}`}
             onChange={(e) => {
               if (audio.current) audio.current.currentTime = Number(e.target.value);
@@ -113,7 +126,7 @@ export function Guidage({ n, cle, fichier, provisoire }: { n: number; cle: strin
         </button>
       </div>
       <p className={styles.note} aria-live="polite">
-        Guidé par Cloé{estProvisoire ? " · enregistrement provisoire" : ""}
+        À la voix de Cloé{estProvisoire ? " · enregistrement provisoire" : ""}
         <span className="sr-only">{lecture ? ". Lecture en cours." : position > 0 ? ". En pause." : ""}</span>
       </p>
     </section>

@@ -19,7 +19,7 @@ describe("les étapes de la semaine", () => {
       ecoute: lundi,
     });
     expect(e.map((x) => [x.libelle, x.etat, x.droite])).toEqual([
-      ["Podcast écouté", "faite", "lundi"],
+      ["Écouter", "faite", "lundi"],
       ["Ton carnet", "faite", "2 notes"],
       ["Ton geste", "en_cours", "en cours"],
     ]);

@@ -16,6 +16,8 @@ export type EtapeSemaine = {
   href: string;
   /** Le libellé du bouton quand c'est la prochaine chose à faire. */
   action: string;
+  /** Sous le libellé : le nom des guides du contenu (brief V0.14). */
+  sous?: string;
   /** Rien à faire aujourd'hui sur cette étape (exercice sur plusieurs jours, jour déjà noté). */
   aJour?: boolean;
 };
@@ -27,23 +29,24 @@ const jourDeLaSemaine = (secondes: number) => {
 };
 const notes = (k: number) => `${k} note${k > 1 ? "s" : ""}`;
 
-const NATURE: Record<string, { nom: string; fait: string; verbe: string }> = {
-  podcast: { nom: "Le podcast", fait: "Podcast écouté", verbe: "Écouter le podcast" },
-  livre: { nom: "Le livre", fait: "Livre lu", verbe: "Lire le livre" },
-  roman: { nom: "Le roman", fait: "Roman lu", verbe: "Lire le roman" },
-  bd: { nom: "La BD", fait: "BD lue", verbe: "Lire la BD" },
-  texte: { nom: "Le texte", fait: "Texte lu", verbe: "Lire le texte" },
-  video: { nom: "La vidéo", fait: "Vidéo regardée", verbe: "Regarder la vidéo" },
-  film: { nom: "Le film", fait: "Film regardé", verbe: "Regarder le film" },
-  documentaire: { nom: "Le documentaire", fait: "Documentaire regardé", verbe: "Regarder le documentaire" },
+/** L'étape s'appelle « Écouter », « Regarder » ou « Lire » (brief V0.14), le nom des guides en dessous. */
+const NATURE: Record<string, { nom: string; verbe: string }> = {
+  podcast: { nom: "Écouter", verbe: "Écouter le podcast" },
+  livre: { nom: "Lire", verbe: "Lire le livre" },
+  roman: { nom: "Lire", verbe: "Lire le roman" },
+  bd: { nom: "Lire", verbe: "Lire la BD" },
+  texte: { nom: "Lire", verbe: "Lire le texte" },
+  video: { nom: "Regarder", verbe: "Regarder la vidéo" },
+  film: { nom: "Regarder", verbe: "Regarder le film" },
+  documentaire: { nom: "Regarder", verbe: "Regarder le documentaire" },
 };
 const sans = (t: string) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 function nature(c: { type: string; format: string | null } | null) {
   const n = c ? NATURE[sans(c.type)] : undefined;
   if (n) return n;
-  if (c?.format === "lire") return { nom: "La lecture", fait: "Lecture faite", verbe: "Lire" };
-  if (c?.format === "regarder") return { nom: "La vidéo", fait: "Vidéo regardée", verbe: "Regarder" };
-  return { nom: "Le contenu", fait: "Contenu écouté", verbe: "Écouter le contenu" };
+  if (c?.format === "lire") return { nom: "Lire", verbe: "Lire" };
+  if (c?.format === "regarder") return { nom: "Regarder", verbe: "Regarder" };
+  return { nom: "Écouter", verbe: "Écouter le contenu" };
 }
 const DUREE: Record<string, string> = { court: "20 à 30 min", moyen: "30 min à 1 h", long: "plus d'une heure" };
 
@@ -51,7 +54,7 @@ export function etapesDeLaSemaine(args: {
   n: number;
   progression: Record<string, number>;
   entrees: { code: string; reponse: string; retour?: string | null }[];
-  contenu: { type: string; format: string | null; temps: string | null } | null;
+  contenu: { type: string; format: string | null; temps: string | null; guides?: string | null } | null;
   exercice: ExerciceDuChemin | null;
   /** Le nom et le rythme de la pratique, quand l'exercice n'est pas encore créé. */
   pratique: { nom: string; rythme: string | null } | null;
@@ -108,7 +111,8 @@ export function etapesDeLaSemaine(args: {
   const etapes: EtapeSemaine[] = [
     {
       cle: "contenu",
-      libelle: ecoute ? nat.fait : nat.nom,
+      libelle: nat.nom,
+      ...(contenu?.guides ? { sous: contenu.guides } : {}),
       etat: ecoute ? "faite" : "a_faire",
       droite: ecoute ? jourDeLaSemaine(ecoute) : DUREE[contenu?.temps ?? ""] ?? "",
       href: `${page}#contenu`,

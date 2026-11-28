@@ -121,6 +121,10 @@
   gap: 8px;
   align-items: flex-start;
 }
+.contenuGuides {
+  font-size: 15px;
+  font-weight: 600;
+}
 .contenuType {
   font-size: 14px;
   font-weight: 600;

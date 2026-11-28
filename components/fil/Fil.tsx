@@ -82,6 +82,7 @@ export function FilDuChemin({
                 <div className={`${styles.maintenant} ${m.monte}`}>
                   <span className={styles.maintenantMot}>Maintenant</span>
                   <span className={styles.maintenantTitre}>{e.libelle}</span>
+                  {e.sous ? <span className={styles.sous}>En guide cette semaine : {e.sous}</span> : null}
                   {e.droite ? <span className={styles.detail}>{e.droite}</span> : null}
                   <Link href={e.href} className="bouton">
                     {e.action}
@@ -93,6 +94,7 @@ export function FilDuChemin({
                     {e.libelle}
                     <span className="sr-only"> ({faite ? "fait" : "ensuite"})</span>
                   </span>
+                  {e.sous ? <span className={styles.sous}>En guide cette semaine : {e.sous}</span> : null}
                   {e.droite || !faite ? <span className={styles.detail}>{faite ? e.droite : `Ensuite${e.droite ? ` · ${e.droite}` : ""}`}</span> : null}
                 </Link>
               )}

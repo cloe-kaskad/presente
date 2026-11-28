@@ -127,6 +127,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
                   image: contenu.image,
                   // « Ce qu'on y entend », quand il est écrit, à la place du résumé.
                   description: contenu.ceQuOnYEntend ?? contenu.description,
+                  guides: contenu.guides ?? null,
                 }
               : null
           }

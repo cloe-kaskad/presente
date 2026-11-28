@@ -124,7 +124,7 @@ Ces mots sont ceux du parcours (référence : `specs/vocabulaire.md`). Tu t'y ti
 | le chemin | ses trois mois (« ton chemin ») |
 | une quête | le sujet d'un mois (« ta quête », « La Voix ») |
 | une guide, des guides | celles (parfois ceux) qu'on écoute ou qu'on regarde dans un contenu choisi pour elle (« En guide cette semaine : … ») |
-| le paysage | un épisode créé par Présente ! pour comprendre ce qu'il y a autour de sa quête (« Le paysage : l'Histoire ») |
+| le paysage | un épisode créé par Présente ! pour comprendre ce qu'il y a autour de sa quête (« Le paysage : Histoire, au prisme du féminisme ») |
 | une halte | le moment où l'on s'arrête pour regarder le paysage (semaines 2 et 4) |
 | une copine de voyage | l'autre femme avec qui elle échange une question par semaine |
 | Tirer le fil | la lecture courte des semaines 1 et 3 |

@@ -27,6 +27,7 @@ type Contenu = {
   lien: string | null;
   image: string | null;
   description: string | null;
+  guides?: string | null;
 };
 
 type Pratique = {
@@ -155,6 +156,7 @@ export function SemaineQuete({
               <img src={contenu.image} alt="" className={styles.contenuImage} />
             ) : null}
             <div className={styles.contenuTexte}>
+              {contenu.guides ? <span className={styles.contenuGuides}>En guide cette semaine : {contenu.guides}</span> : null}
               <span className={styles.contenuType}>
                 {decrireContenu(contenu)}
                 {contenu.auteur ? ` · ${contenu.auteur}` : ""}

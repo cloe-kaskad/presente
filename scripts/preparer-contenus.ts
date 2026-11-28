@@ -97,6 +97,9 @@ async function page(url: string): Promise<string | null> {
 async function trouverAudio(f: Fiche, html: string | null): Promise<string | null> {
   const direct = texte(f.fields[F.lienAudio]);
   if (direct) return direct;
+  // Une vidéo YouTube : l'audio est récupéré avec yt-dlp (voir transcrire).
+  const lien = texte(f.fields[F.lien]);
+  if (estYouTube(lien)) return lien;
   if (!html) return null;
   const surLaPage = audiosDeLaPage(html);
   if (surLaPage.length) return surLaPage[0];
@@ -105,6 +108,8 @@ async function trouverAudio(f: Fiche, html: string | null): Promise<string | nul
   const rss = await page(new URL(flux, texte(f.fields[F.lien])).toString());
   return rss ? audioDuFlux(rss, texte(f.fields[F.titre])) : null;
 }
+
+const estYouTube = (u: string) => /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(u);
 
 let modeleChoisi: string | null = null;
 /** Le premier modèle de transcription qu'OpenAI propose aujourd'hui, dans l'ordre de préférence. */
@@ -121,10 +126,18 @@ async function modeleTranscription(): Promise<string> {
 async function transcrire(audio: string, langue: string): Promise<{ texte: string; secondes: number } | { erreur: string }> {
   const dossier = mkdtempSync(join(tmpdir(), "presente-"));
   try {
-    const r = await fetch(audio, { headers: { "User-Agent": NAVIGATEUR }, redirect: "follow", signal: AbortSignal.timeout(300_000) });
-    if (!r.ok) return { erreur: `audio introuvable (${r.status})` };
     const source = join(dossier, "source");
-    writeFileSync(source, Buffer.from(await r.arrayBuffer()));
+    if (estYouTube(audio)) {
+      try {
+        execFileSync("yt-dlp", ["-q", "--no-playlist", "-f", "bestaudio", "-o", source, audio], { timeout: 600_000 });
+      } catch {
+        return { erreur: "YouTube a refusé le téléchargement (mets un lien audio dans « P! Lien audio » si l'épisode existe en podcast)" };
+      }
+    } else {
+      const r = await fetch(audio, { headers: { "User-Agent": NAVIGATEUR }, redirect: "follow", signal: AbortSignal.timeout(300_000) });
+      if (!r.ok) return { erreur: `audio introuvable (${r.status})` };
+      writeFileSync(source, Buffer.from(await r.arrayBuffer()));
+    }
     const secondes = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", source]).toString().trim()) || 0;
     if (secondes < 60) return { erreur: "audio trop court ou illisible" };
     const cout = coutEstime(secondes, PRIX_MINUTE);

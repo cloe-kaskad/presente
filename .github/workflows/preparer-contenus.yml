@@ -1,0 +1,41 @@
+name: Préparer les contenus
+
+# Écrit les questions des nouveaux podcasts d'Airtable (brief V0.13, point 3).
+# Se lance chaque nuit, et à la main : onglet « Actions », « Préparer les contenus », « Run workflow ».
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai sans rien écrire ni payer"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 2 * * *"
+
+concurrency:
+  group: preparer-contenus
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  preparer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Préparer
+        run: node --no-warnings scripts/preparer-contenus.ts
+        env:
+          ESSAI: ${{ inputs.essai && '1' || '0' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AIRTABLE_TOKEN_ECRITURE: ${{ secrets.AIRTABLE_TOKEN_ECRITURE }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

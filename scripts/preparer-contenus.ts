@@ -159,7 +159,8 @@ async function ranger(id: string, source: "page" | "openai", t: string, secondes
     method: "POST",
     headers: {
       apikey: cle("SUPABASE_SERVICE_ROLE_KEY"),
-      Authorization: `Bearer ${cle("SUPABASE_SERVICE_ROLE_KEY")}`,
+      // L'ancienne clé service_role (eyJ…) va aussi dans Authorization ; la nouvelle clé secrète (sb_secret_…) suffit dans apikey.
+      ...(cle("SUPABASE_SERVICE_ROLE_KEY").startsWith("eyJ") ? { Authorization: `Bearer ${cle("SUPABASE_SERVICE_ROLE_KEY")}` } : {}),
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     },

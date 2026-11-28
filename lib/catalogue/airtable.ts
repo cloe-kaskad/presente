@@ -52,6 +52,9 @@ const HORS_MEDIATHEQUE = {
   aEviterSi: "fldvsKvluyhzLQ3Lf",
   pourquoi: "fldWrugOWdMmHnDum",
   validation: "fldnimdC2eZ3ixICg",
+  ceQuOnYEntend: "fldLLq2FIdntJpZMB",
+  questionAvant: "fld0ojHPfDdSKQpQX",
+  questionsApres: "flddxGcbsV5eKrRHi",
 } as const;
 
 const PRATIQUES = {
@@ -216,8 +219,20 @@ async function lireHorsMediatheque(): Promise<Contenu[]> {
       supposeQue: "",
       entreeCourte: null,
       pourquoi: texteOuNull(r.fields[f.pourquoi]),
+      ceQuOnYEntend: texteOuNull(r.fields[f.ceQuOnYEntend]),
+      questionAvant: texteOuNull(r.fields[f.questionAvant]),
+      questionsApres: uneParLigne(r.fields[f.questionsApres]),
     }))
     .filter(assezLong);
+}
+
+/** « P! Questions après » : une question par ligne, deux au plus ; vides ignorées. */
+function uneParLigne(v: unknown): string[] {
+  return texte(v)
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .slice(0, 2);
 }
 
 async function lirePratiques(): Promise<Pratique[]> {

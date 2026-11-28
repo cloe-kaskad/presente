@@ -10,21 +10,25 @@ import type { MondeId, QueteId } from "@/lib/questionnaire/contenu";
 // Les carnets de quête (semaines 1 et 3)
 // ---------------------------------------------------------------------------
 
-export type QuestionCarnet = { texte: string; adapter?: boolean; ligne?: boolean; placeholder?: string };
+export type QuestionCarnet = { texte: string; adapter?: boolean; ligne?: boolean; placeholder?: string; code?: string };
 
 /**
  * Les questions après un contenu (brief V0.6, point 3). Version courte pour tous les contenus ;
  * version longue (le corps) pour un contenu marqué « bousculante » dans Airtable, ou à partir du mois 3.
- * Codes : carnet:1 la phrase, carnet:2 la personne, carnet:3 le corps. Aucune n'est obligatoire.
+ * Codes : carnet:1 la phrase, carnet:2 la personne, carnet:3 le corps, carnet:4 et carnet:5 les questions propres
+ * au contenu (brief V0.13). Aucune n'est obligatoire.
  */
-export function questionsApres(format: string | null | undefined, longue: boolean): QuestionCarnet[] {
+export function questionsApres(format: string | null | undefined, longue: boolean, propres: string[] = []): QuestionCarnet[] {
   const verbe = format === "lire" ? "en lisant" : format === "regarder" ? "en regardant" : "en écoutant";
-  const q: QuestionCarnet[] = [
-    { texte: "La phrase que tu as envie de noter.", placeholder: "Recopie-la, ou dis-la avec tes mots." },
-    { texte: `À qui as-tu pensé ${verbe} ?`, adapter: true, ligne: true, placeholder: "Un prénom suffit." },
-  ];
-  if (longue) q.push({ texte: "Dans ton corps, où est-ce que ça a réagi ?", placeholder: "La gorge, le ventre, les épaules… ou nulle part." });
-  return q;
+  const personne: QuestionCarnet = { texte: `À qui as-tu pensé ${verbe} ?`, adapter: true, ligne: true, placeholder: "Un prénom suffit.", code: "carnet:2" };
+  const corps: QuestionCarnet = { texte: "Dans ton corps, où est-ce que ça a réagi ?", placeholder: "La gorge, le ventre, les épaules… ou nulle part.", code: "carnet:3" };
+  // Brief V0.13 : les deux questions propres au contenu remplacent « La phrase que tu as envie de noter ».
+  // « À qui as-tu pensé ? » reste toujours, en dernier, sous son code (carnet:2), parce qu'elle sert à adapter la suite.
+  const debut: QuestionCarnet[] =
+    propres.length >= 2
+      ? propres.slice(0, 2).map((texte, i) => ({ texte, placeholder: "Quelques mots suffisent.", code: `carnet:${4 + i}` }))
+      : [{ texte: "La phrase que tu as envie de noter.", placeholder: "Recopie-la, ou dis-la avec tes mots.", code: "carnet:1" }];
+  return [...debut, ...(longue ? [corps] : []), personne];
 }
 
 /** La version longue : contenu « bousculante », ou mois 3 du chemin (mois = 0, 1, 2). */

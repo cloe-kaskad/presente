@@ -47,11 +47,15 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
     const carnetQ = CARNETS[quete][d === 1 ? "s1" : "s3"];
     const s1 = Object.fromEntries(carnet.filter((e) => e.semaine === n - 2).map((e) => [e.code, e.reponse]));
     const source = (c?: "avant" | "apres2") => (c === "avant" ? s1[`s${n - 2}:avant`] : c === "apres2" ? s1[`s${n - 2}:carnet:2`] : undefined);
-    const questionAvant = remplir(carnetQ, {
-      scene: sur(court(source(CARNETS[quete].sources.scene), 90)),
-      personne: sur(court(source(CARNETS[quete].sources.personne), 40)),
-      capacite,
-    });
+    // Semaine 1 : la question propre au contenu remplace celle de la quête (même code). Semaine 3 : on garde le retour en arrière.
+    const questionAvant =
+      d === 1 && brut?.questionAvant
+        ? brut.questionAvant
+        : remplir(carnetQ, {
+            scene: sur(court(source(CARNETS[quete].sources.scene), 90)),
+            personne: sur(court(source(CARNETS[quete].sources.personne), 40)),
+            capacite,
+          });
 
     const avantTexte = await texteDeSemaine(supabase, {
       userId: user.id,
@@ -62,7 +66,9 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
         semaine: n,
         quete: QUETE[quete].nom,
         capacite,
-        contenu: contenu ? { titre: contenu.titre, auteur: contenu.auteur, type: contenu.type, resume: contenu.description, pourquoi: contenu.pourquoi } : null,
+        contenu: contenu
+          ? { titre: contenu.titre, auteur: contenu.auteur, type: contenu.type, resume: contenu.ceQuOnYEntend ?? contenu.description, pourquoi: contenu.pourquoi }
+          : null,
         reponses_utiles: reponsesUtiles,
       },
       sources,
@@ -102,8 +108,8 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
           dansLeMois={d}
           avantTexte={avantTexte.texte}
           questionAvant={questionAvant}
-          questionAvantLigne={Boolean(carnetQ.avantLigne)}
-          apres={questionsApres(contenu?.format, versionLongue(contenu?.intensite, mois))}
+          questionAvantLigne={d === 1 && brut?.questionAvant ? false : Boolean(carnetQ.avantLigne)}
+          apres={questionsApres(contenu?.format, versionLongue(contenu?.intensite, mois), contenu?.questionsApres ?? [])}
           contenu={
             contenu
               ? {
@@ -115,7 +121,8 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
                   format: contenu.format,
                   lien: contenu.lien,
                   image: contenu.image,
-                  description: contenu.description,
+                  // « Ce qu'on y entend », quand il est écrit, à la place du résumé.
+                  description: contenu.ceQuOnYEntend ?? contenu.description,
                 }
               : null
           }

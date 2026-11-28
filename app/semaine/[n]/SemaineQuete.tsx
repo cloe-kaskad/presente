@@ -187,12 +187,12 @@ export function SemaineQuete({
         <p className={styles.rienObligatoire}>Rien n&apos;est obligatoire. Écris ce qui vient, laisse le reste vide.</p>
         {apres.map((q, i) => (
           <ChampCarnet
-            key={i}
+            key={q.code ?? i}
             semaine={n}
             type="carnet"
-            code={`s${n}:carnet:${i + 1}`}
+            code={`s${n}:${q.code ?? `carnet:${i + 1}`}`}
             question={q.texte}
-            initial={val(`s${n}:carnet:${i + 1}`)}
+            initial={val(`s${n}:${q.code ?? `carnet:${i + 1}`}`)}
             ligne={q.ligne}
             placeholder={q.placeholder}
             surFond="rose"

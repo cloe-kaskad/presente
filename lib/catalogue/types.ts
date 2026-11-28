@@ -26,6 +26,10 @@ export type Contenu = {
   supposeQue: string; // texte libre, vide = toutes
   entreeCourte: string | null;
   pourquoi: string | null;
+  /** Brief V0.13, point 1 : écrits à partir de la transcription (jamais la transcription elle-même). */
+  ceQuOnYEntend?: string | null;
+  questionAvant?: string | null;
+  questionsApres?: string[];
 };
 
 /** Une pratique validée de la table P! Pratiques. */

@@ -10,11 +10,17 @@ Un objet JSON, et rien d'autre :
 
 ```json
 {
+  "guides": "…",
   "ce_qu_on_y_entend": "…",
   "question_avant": "…",
   "questions_apres": ["…", "…"]
 }
 ```
+
+## Les guides
+
+- Le prénom et le nom de la personne qu'on écoute surtout : l'invitée s'il y en a une, sinon celle qui parle. Deux personnes à égalité : « Pauline et Charlotte ».
+- Seulement ce qui est dit dans la transcription ou le titre. Si tu n'as que le prénom, tu donnes le prénom. Si tu ne sais pas, tu rends une chaîne vide.
 
 ## « Ce qu'on y entend »
 

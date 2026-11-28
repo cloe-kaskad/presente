@@ -62,3 +62,19 @@ describe("les 49 lectures du site", () => {
     expect(lectureMaison(null)).toBeNull();
   });
 });
+
+import { aLireDuSite } from "./fil";
+import A_LIRE from "./fil-a-lire.json";
+describe("« À lire ensuite »", () => {
+  it("un livre d'autrice pour chaque capacité, avec un lien, jamais deux fois le même", () => {
+    for (const code of Object.keys(CAPACITES)) {
+      const l = aLireDuSite(code);
+      expect(l, code).not.toBeNull();
+      expect(l!.titre && l!.autrice && l!.descriptif, code).toBeTruthy();
+      expect(l!.lien, code).toMatch(/^https:\/\//);
+      expect(JSON.stringify(l)).not.toMatch(/—/);
+    }
+    const titres = (A_LIRE as { titre: string }[]).map((x) => x.titre.toLowerCase());
+    expect(new Set(titres).size).toBe(titres.length);
+  });
+});

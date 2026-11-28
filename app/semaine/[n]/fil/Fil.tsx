@@ -68,6 +68,25 @@ export function Fil({ n, surtitre, fil, focus, garde, luLe }: { n: number; surti
         ))}
       </div>
 
+      {/* « À lire ensuite » : un livre d'autrice qui prolonge la semaine (idée de Stéphanie, 28 novembre) */}
+      {fil.aLire ? (
+        <section className={styles.aLire} aria-labelledby="a-lire">
+          <span className={styles.etiquette}>À lire ensuite</span>
+          <h2 id="a-lire" className={styles.aLireTitre}>
+            {fil.aLire.titre}
+          </h2>
+          <span className={styles.aLireAutrice}>
+            {[fil.aLire.type, fil.aLire.autrice].filter(Boolean).join(" · ")}
+          </span>
+          {fil.aLire.descriptif ? <p className={styles.texte}>{fil.aLire.descriptif}</p> : null}
+          {fil.aLire.lien ? (
+            <a href={fil.aLire.lien} target="_blank" rel="noopener noreferrer" className={`bouton ${styles.aLireBouton}`}>
+              Où le trouver<span className="sr-only"> (s&apos;ouvre dans un nouvel onglet)</span>
+            </a>
+          ) : null}
+        </section>
+      ) : null}
+
       <section className={styles.fin} aria-label="Ce que tu en gardes">
         <ChampCarnet
           semaine={n}

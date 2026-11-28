@@ -1,0 +1,443 @@
+[
+ {
+  "capacite": "AR1",
+  "titre": "Aux thunes, citoyennes ! Spécial entrepreneuses",
+  "autrice": "Insaff El Hassini et Héloïse Bolle",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=aux+thunes+citoyennes+entrepreneuses",
+  "descriptif": "Un guide concret pour créer, structurer et faire grandir une activité qui paie vraiment. Pour apprendre à mettre un chiffre sur ce que tu vaux, et à ne plus le baisser par réflexe.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "AR2",
+  "titre": "Aux thunes, citoyennes !",
+  "autrice": "Insaff El Hassini et Héloïse Bolle",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782379353147-aux-thunes-citoyennes-insaff-el-hassini-heloise-bolle/",
+  "descriptif": "Le manuel de deux spécialistes de la liberté financière des femmes, au travail comme à la maison. Des mots et des méthodes pour demander une augmentation ou fixer un tarif sans t'excuser.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "AR3",
+  "titre": "L'Argent et nous",
+  "autrice": "Janine Mossuz-Lavau",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=L%27Argent+et+nous+Janine+Mossuz-Lavau",
+  "descriptif": "Une politologue a interrogé une centaine de personnes de 18 à 85 ans sur la place de l'argent dans leur vie, leurs secrets et leurs gênes. Tu y verras que le malaise est collectif, ce qui aide à regarder tes comptes sans t'accuser.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "AR4",
+  "titre": "Le prix à payer",
+  "autrice": "Lucile Quillet et Tiffany Cooper",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=le+prix+a+payer+quillet+cooper",
+  "descriptif": "L'adaptation en BD de l'enquête de Lucile Quillet : ce que le couple hétérosexuel coûte concrètement aux femmes, de l'emménagement à la retraite. De quoi ouvrir la conversation sur l'argent à deux, chiffres à l'appui.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "AR5",
+  "titre": "Le Genre du capital",
+  "autrice": "Céline Bessière, Sibylle Gollac et Jeanne Puchol",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/livre/9782413046073-le-genre-du-capital-celine-bessiere-sibylle-gollac/",
+  "descriptif": "Une enquête de sociologues, mise en images, sur la façon dont les familles transmettent leur patrimoine, et à qui. Pour comprendre pourquoi l'épargne et l'héritage ne se partagent pas à égalité, et préparer ta propre indépendance.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "AR6",
+  "titre": "L'argent, miroir de soi",
+  "autrice": "Laurence Luyé-Tanet",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=argent+miroir+de+soi+luye-tanet",
+  "descriptif": "Un livre pour explorer son rapport à l'argent et ce qu'il dit de nous : l'histoire familiale, le couple, le mérite, la petite voix intérieure. Pour repérer ce qu'on t'a transmis et choisir ce que tu gardes.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "AR7",
+  "titre": "Trois guinées",
+  "autrice": "Virginia Woolf",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Trois+guin%C3%A9es+Virginia+Woolf",
+  "descriptif": "À la question « comment empêcher la guerre ? », Virginia Woolf répond en défendant le droit des femmes à exercer un métier, à gagner leur vie et à disposer de leur argent. Elle rappelle que l'indépendance financière est une condition de la liberté.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "VO1",
+  "titre": "Un jour sans femme",
+  "autrice": "Laetitia Colombani",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=9782378804978",
+  "descriptif": "Inspiré de la grève des Islandaises de 1975, un roman qui suit quatre femmes sur quatre continents. Elles ne se connaissent pas, mais toutes décident un jour de dire non.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "VO2",
+  "titre": "La Femme gelée",
+  "autrice": "Annie Ernaux",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=La+Femme+gel%C3%A9e+Annie+Ernaux",
+  "descriptif": "Ernaux raconte comment une jeune femme libre et studieuse se fige peu à peu dans le rôle d'épouse et de mère qu'on attend d'elle. Un miroir précis de la suradaptation, pour repérer à quel moment on a cessé de s'écouter.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "VO3",
+  "titre": "Non, c'est non. Petit manuel d'autodéfense à l'usage de toutes les femmes qui en ont marre de se faire emmerder sans rien dire",
+  "autrice": "Irene Zeilinger",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Non%2C+c%27est+non+Irene+Zeilinger",
+  "descriptif": "Une formatrice en autodéfense féministe montre, situations concrètes à l'appui, comment dire non et le faire entendre au quotidien, par les mots, l'attitude et, en dernier recours, le corps. Elle rappelle qu'un refus n'a pas besoin d'excuse pour être légitime.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "VO4",
+  "titre": "L'art de demander",
+  "autrice": "Amanda Palmer",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=L%27art+de+demander+Amanda+Palmer",
+  "descriptif": "La musicienne Amanda Palmer raconte son parcours, de statue vivante dans la rue au financement participatif de sa musique, et ce qu'elle a appris en osant solliciter les autres. Elle montre que demander n'est pas mendier, mais créer un lien.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "VO5",
+  "titre": "Résister",
+  "autrice": "Salomé Saqué",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782228937597-resister-salome-saque/",
+  "descriptif": "Un court texte de la journaliste Salomé Saqué, qui appelle à prendre part au débat public plutôt que de le regarder. Une invitation à faire entendre ta voix, au-delà de la salle de réunion.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "VO6",
+  "titre": "Les Fauves",
+  "autrice": "Aurélie Gaillard et Francesca Marinelli",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/livre/9782344062135-les-fauves-aurelle-gaillard/",
+  "descriptif": "Trois colocataires décident de répondre au sexisme ordinaire, et leur combat prend de l'ampleur. Une BD sur le prix et la force d'un désaccord assumé à voix haute.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "VO7",
+  "titre": "Les Culottées",
+  "autrice": "Pénélope Bagieu",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/livre/9782070601387-culottees-des-femmes-qui-ne-font-que-ce-qu-elles-veulent-tome-1-penelope-bagieu/",
+  "descriptif": "Quinze portraits de femmes qui ont vécu comme elles l'entendaient, malgré leur époque. Pleins d'humour, ils montrent ce qu'on gagne à dire ce qu'on pense, même quand ça déplaît.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "TR1",
+  "titre": "Les Petites Vertus",
+  "autrice": "Natalia Ginzburg",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Les+Petites+Vertus+Natalia+Ginzburg",
+  "descriptif": "Des textes courts où Natalia Ginzburg parle de sa vocation d'écrire et de ce qu'il faut pour la garder. Une invitation à reconnaître ce qui t'appelle vraiment, sans le minimiser.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "TR2",
+  "titre": "Sorcières",
+  "autrice": "Mona Chollet",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782355221224-sorcieres-la-puissance-invaincue-des-femmes-mona-chollet/",
+  "descriptif": "Mona Chollet part des chasses aux sorcières pour parler des femmes d'aujourd'hui qui vivent hors des cases : célibataires, sans enfants, vieillissantes, indépendantes. Elle aide à questionner les modèles de réussite qu'on t'a transmis et à inventer les tiens.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "TR3",
+  "titre": "Devenir",
+  "autrice": "Michelle Obama",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Devenir+Michelle+Obama",
+  "descriptif": "Michelle Obama retrace son chemin, du South Side de Chicago à la Maison-Blanche, et la question qui l'a suivie partout : suis-je assez bien ? Voir ce doute chez elle aide à comprendre que la légitimité ne se mérite pas, elle se prend.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "TR4",
+  "titre": "Les Heures souterraines",
+  "autrice": "Delphine de Vigan",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Les+Heures+souterraines+Delphine+de+Vigan",
+  "descriptif": "Mathilde, cadre dans une grande entreprise, est mise à l'écart après avoir contredit son supérieur, et son travail devient un lent épuisement. Ce roman rend visible la mécanique de l'usure et rappelle que tenir à tout prix n'est pas une vertu.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "TR5",
+  "titre": "La Tresse",
+  "autrice": "Laetitia Colombani",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=La+Tresse+Laetitia+Colombani",
+  "descriptif": "Trois femmes, en Inde, en Sicile et au Canada, se retrouvent face à un bouleversement qui les oblige à choisir une autre vie, et elles avancent malgré la peur. Leur courage ordinaire donne envie de franchir ton propre pas.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "TR6",
+  "titre": "Les grandes oubliées",
+  "autrice": "Titiou Lecoq",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782378802424-les-grandes-oubliees-pourquoi-l-histoire-a-efface-les-femmes-titiou-lecoq/",
+  "descriptif": "Titiou Lecoq raconte, de la Préhistoire à nos jours, comment le travail et les accomplissements des femmes ont été effacés des récits historiques. Comprendre ce mécanisme aide à ne plus laisser ton propre travail disparaître en silence.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "TR7",
+  "titre": "Un autre regard",
+  "autrice": "Emma",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Un+autre+regard+Emma",
+  "descriptif": "Dans ces planches devenues célèbres, Emma dessine la charge mentale : penser à tout, tout organiser, pendant que l'autre attend qu'on lui demande. De quoi mettre des mots et des images sur ce que tu portes, et ouvrir la discussion à la maison.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "EM1",
+  "titre": "Normal People",
+  "autrice": "Sally Rooney",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Normal+People+Sally+Rooney",
+  "descriptif": "Marianne et Connell s'aiment de l'adolescence à l'âge adulte, en Irlande, sans jamais parvenir à dire vraiment ce qu'ils ressentent. Leur histoire montre combien les sentiments non nommés pèsent, et donne envie de trouver enfin tes propres mots.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "EM2",
+  "titre": "Une si longue lettre",
+  "autrice": "Mariama Bâ",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Une+si+longue+lettre+Mariama+B%C3%A2",
+  "descriptif": "Ramatoulaye, veuve sénégalaise, écrit à son amie d'enfance une longue lettre où elle confie sa colère, sa peine et ses espoirs après la trahison de son mari. Un modèle de parole sincère, adressée à quelqu'un qui peut l'entendre.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "EM3",
+  "titre": "King Kong théorie",
+  "autrice": "Virginie Despentes",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782253122111-king-kong-theorie-virginie-despentes/",
+  "descriptif": "Le texte de colère de Virginie Despentes, devenu un classique du féminisme. Une lecture qui donne le droit d'être en colère, et des idées pour en faire quelque chose.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "EM4",
+  "titre": "L'Amour en plus. Histoire de l'amour maternel (XVIIe-XXe siècle)",
+  "autrice": "Élisabeth Badinter",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=L%27Amour+en+plus+%C3%89lisabeth+Badinter",
+  "descriptif": "Élisabeth Badinter retrace l'histoire de l'amour maternel du XVIIe au XXe siècle et montre qu'il varie selon les époques, loin d'un instinct universel. Une lecture qui desserre l'étau de la culpabilité de ne pas être une mère « parfaite ».",
+  "mediatheque": false
+ },
+ {
+  "capacite": "EM5",
+  "titre": "Mémoires d'une jeune fille rangée",
+  "autrice": "Simone de Beauvoir",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=M%C3%A9moires+d%27une+jeune+fille+rang%C3%A9e+Simone+de+Beauvoir",
+  "descriptif": "Simone de Beauvoir raconte son enfance bourgeoise et comment, jeune fille, elle a choisi les études et la liberté contre les attentes de sa famille. On y voit qu'on peut décevoir ceux qu'on aime et rester fidèle à soi.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "EM6",
+  "titre": "L'Année de la pensée magique",
+  "autrice": "Joan Didion",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=L%27Ann%C3%A9e+de+la+pens%C3%A9e+magique+Joan+Didion",
+  "descriptif": "Après la mort brutale de son mari, Joan Didion raconte l'année qui suit avec une précision bouleversante, sans rien maquiller de son chagrin. Elle montre que la tristesse se traverse en la regardant en face, pas en la cachant.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "EM7",
+  "titre": "Une révolution intérieure",
+  "autrice": "Gloria Steinem",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9791033908968-une-revolution-interieure-renforcer-l-estime-de-soi-gloria-steinem/",
+  "descriptif": "La féministe américaine raconte comment les injustices sociales abîment l'estime de soi, en partant de sa propre histoire. Pour comprendre d'où vient la critique intérieure, et commencer à lui répondre.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "EM8",
+  "titre": "L'Art de la joie",
+  "autrice": "Goliarda Sapienza",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=L%27Art+de+la+joie+Goliarda+Sapienza",
+  "descriptif": "Modesta, née pauvre en Sicile en 1900, traverse le siècle en s'autorisant ce qu'on refusait aux femmes : le plaisir, le savoir, la liberté d'aimer. Un roman ample qui fait de la joie un choix et un droit.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CO1",
+  "titre": "Un corps à soi",
+  "autrice": "Camille Froidevaux-Metterie",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Un+corps+%C3%A0+soi+Camille+Froidevaux-Metterie",
+  "descriptif": "La philosophe Camille Froidevaux-Metterie relit Beauvoir pour penser le corps des femmes, lieu de domination mais aussi d'émancipation, à partir de témoignages et d'expériences vécues. Une façon de réhabiter ton corps et de prendre ses signaux au sérieux.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CO2",
+  "titre": "Sister Outsider. Essais et propos sur la poésie, l'érotisme, le racisme, le sexisme",
+  "autrice": "Audre Lorde",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Sister+Outsider+Audre+Lorde",
+  "descriptif": "Recueil d'essais et de discours de la poétesse afro-américaine Audre Lorde sur la poésie, l'érotisme, le racisme et le sexisme. Son texte sur l'érotique comme puissance invite à exiger pour soi une vraie satisfaction, sans s'en excuser.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CO3",
+  "titre": "Pour une résistance oisive. Ne rien faire au XXIe siècle",
+  "autrice": "Jenny Odell",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Pour+une+r%C3%A9sistance+oisive+Jenny+Odell",
+  "descriptif": "L'artiste Jenny Odell défend le droit de ne rien faire face à l'économie de l'attention, en apprenant à observer les oiseaux, les lieux et les gens autour d'elle. Elle fait du ralentissement un geste politique plutôt qu'un luxe à mériter.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CO4",
+  "titre": "Dans le palais des miroirs",
+  "autrice": "Liv Strömquist",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/livre/9782878272505-dans-le-palais-des-miroirs-liv-stromquist/",
+  "descriptif": "Liv Strömquist décortique avec humour les idéaux de beauté d'aujourd'hui, des réseaux sociaux à la philosophie. Une BD qui aide à regarder son reflet avec un peu plus de distance.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "CO5",
+  "titre": "À nos désirs",
+  "autrice": "Élodie Font",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782487162037-a-nos-desirs-dans-l-intimite-des-lesbiennes-elodie-font/",
+  "descriptif": "À partir des témoignages de 1 200 femmes, Élodie Font raconte des désirs longtemps tus ou caricaturés. Une lecture qui montre qu'on peut mettre des mots simples sur ce qu'on veut.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "CO6",
+  "titre": "L'Origine du monde",
+  "autrice": "Liv Strömquist",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=L%27Origine+du+monde+Liv+Str%C3%B6mquist",
+  "descriptif": "Avec humour et érudition, Liv Strömquist raconte comment le sexe des femmes et les règles ont été cachés, mal nommés ou méprisés au fil de l'histoire. Une BD qui donne envie de connaître ton corps sans honte ni tabou.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CO7",
+  "titre": "Flâneuse",
+  "autrice": "Lauren Elkin",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Fl%C3%A2neuse+Lauren+Elkin",
+  "descriptif": "Lauren Elkin marche dans Paris, New York, Tokyo, Venise et Londres sur les pas d'écrivaines et d'artistes qui ont arpenté la ville. Elle fait de la marche un plaisir libre, une façon d'occuper l'espace, sans aucun objectif de performance.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "LI1",
+  "titre": "Rupture(s)",
+  "autrice": "Claire Marin",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9791032903360-rupture-s-claire-marin/",
+  "descriptif": "La philosophe Claire Marin explore comment les ruptures, choisies ou subies, nous transforment. Pour penser autrement le fait de s'éloigner de quelqu'un : pas comme un échec, comme un passage.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "LI2",
+  "titre": "Nos puissantes amitiés",
+  "autrice": "Alice Raybaud",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782348079702-nos-puissantes-amities-alice-raybaud/",
+  "descriptif": "Une enquête sur l'amitié comme lien intime et politique, à partir d'entretiens et de lectures. Pour redonner aux amitiés la place qu'on réserve souvent au couple.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "LI3",
+  "titre": "À propos d'amour",
+  "autrice": "bell hooks",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9791097088514-a-propos-d-amour-bell-hooks/",
+  "descriptif": "bell hooks définit l'amour comme un acte plutôt qu'un sentiment, et montre ce qui l'empêche. Un livre pour aimer sans disparaître dans la relation.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "LI4",
+  "titre": "De l'autre côté de la mère",
+  "autrice": "Pauline Harmange",
+  "type": "Roman",
+  "lien": "https://www.babelio.com/livres/Harmange-De-lautre-cote-de-la-mere/1887048",
+  "descriptif": "Sur le point d'avoir un enfant, Nine part sur les traces de la mère qui l'a quittée petite. Un roman sur ce qu'on hérite de sa famille, et la place qu'on peut s'y faire.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "LI5",
+  "titre": "Enfin seule",
+  "autrice": "Lauren Bastide",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782370735638-enfin-seule-lauren-bastide/",
+  "descriptif": "Lauren Bastide réfléchit à la solitude choisie et à l'indépendance des femmes. Une lecture pour que le temps seule devienne un endroit où l'on se retrouve.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "LI6",
+  "titre": "Un monde vulnérable. Pour une politique du care",
+  "autrice": "Joan Tronto",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Un+monde+vuln%C3%A9rable+Joan+Tronto",
+  "descriptif": "La politologue Joan Tronto montre que nous dépendons tous du soin des autres et que le « care » devrait être une question politique, pas une affaire privée de femmes. De quoi voir l'aide reçue comme une part normale de la vie.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "LI7",
+  "titre": "Faire famille autrement",
+  "autrice": "Gabrielle Richard",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782491260132-faire-famille-autrement-gabrielle-richard/",
+  "descriptif": "La sociologue Gabrielle Richard questionne les normes de la famille et de la parentalité. Des modèles différents, racontés sans jugement, pour inventer le tien.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "CR1",
+  "titre": "Just Kids",
+  "autrice": "Patti Smith",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Just+Kids+Patti+Smith",
+  "descriptif": "Patti Smith raconte ses années de jeunesse à New York avec le photographe Robert Mapplethorpe, quand ils n'avaient rien sauf l'envie farouche de créer. Un récit qui rappelle que la créativité se nourrit d'audace, d'amitié et de travail quotidien.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CR2",
+  "titre": "Une chambre à soi",
+  "autrice": "Virginia Woolf",
+  "type": "Livre",
+  "lien": "https://www.placedeslibraires.fr/livre/9782253102007-une-chambre-a-soi-virginia-woolf/",
+  "descriptif": "Le texte fondateur de Virginia Woolf sur ce qu'il faut à une femme pour créer : de l'argent et une pièce à soi. Un classique pour défendre ton temps de création sans t'en excuser.",
+  "mediatheque": true
+ },
+ {
+  "capacite": "CR3",
+  "titre": "Mes cent démons !",
+  "autrice": "Lynda Barry",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Mes+cent+d%C3%A9mons+%21+Lynda+Barry",
+  "descriptif": "Lynda Barry dessine ses souvenirs d'enfance et d'adolescence à travers les « démons » qui l'ont marquée, dans un trait libre et volontairement imparfait. De quoi te donner envie de prendre un pinceau à ton tour, sans talent requis.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CR4",
+  "titre": "Le Festin de Babette",
+  "autrice": "Karen Blixen",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Le+Festin+de+Babette+Karen+Blixen",
+  "descriptif": "Dans un village norvégien austère, Babette, réfugiée française, dépense tout ce qu'elle a gagné pour offrir un festin à ceux qui l'ont accueillie. Une nouvelle sur l'artiste qui va au bout de son œuvre et ose la donner à voir.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CR5",
+  "titre": "Les Grands Espaces",
+  "autrice": "Catherine Meurisse",
+  "type": "BD",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=Les+Grands+Espaces+Catherine+Meurisse",
+  "descriptif": "Catherine Meurisse raconte son enfance à la campagne, dans une ferme que ses parents retapent, où elle collectionne les trouvailles, invente des jeux et découvre le dessin. Une BD qui redonne l'envie d'explorer et de s'émerveiller.",
+  "mediatheque": false
+ },
+ {
+  "capacite": "CR6",
+  "titre": "La Brodeuse de Winchester",
+  "autrice": "Tracy Chevalier",
+  "type": "Roman",
+  "lien": "https://www.placedeslibraires.fr/listeliv.php?base=allbooks&mots_recherche=La+Brodeuse+de+Winchester+Tracy+Chevalier",
+  "descriptif": "En 1932, Violet, dactylo célibataire, rejoint un cercle de brodeuses qui créent les coussins de la cathédrale de Winchester, et y trouve sa place. Un roman sur la fierté discrète de faire de ses mains quelque chose qui dure.",
+  "mediatheque": false
+ }
+]

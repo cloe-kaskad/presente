@@ -2,6 +2,7 @@ import "server-only";
 import { QUETE, type QueteId } from "@/lib/questionnaire/contenu";
 import { lireTable } from "./airtable";
 import MAISON from "./fil-maison.json";
+import A_LIRE from "./fil-a-lire.json";
 
 /**
  * « Tirer le fil » (brief V0.9) : une lecture maison de cinq minutes par semaine de quête, écrite et validée
@@ -14,6 +15,7 @@ const TIRER_LE_FIL = {
   quete: "fldutMohptLseWc16",
   semaine: "fldjX2nzN0c8aoBSi",
   capacite: "fldPllU7v41V4infS",
+  aLire: { titre: "fldz2pdkAJxZ4qQV6", autrice: "fldQ5nTS4CKLAic5L", type: "fldhrxwNz2jqQi5tH", descriptif: "fldEeMIsCy30h0mGa", lien: "fld0xTbnT6MryxApE" },
   statut: "fldND05M8avF6yDp1",
   chapo: "fldcXvHvA0P1UrMKF",
   idee: { titre: "fldISknFzL6AG8rMn", texte: "fldm8XFxQnpBNBtH8", source: "fld0BxpfeXVfyGf3z", lien: "fldWv5zYdhyPhaEjM" },
@@ -23,7 +25,9 @@ const TIRER_LE_FIL = {
 } as const;
 
 export type BlocDuFil = { cle: "idee" | "chiffre" | "regard" | "echo"; etiquette: string; titre: string; texte: string; source: string; lien: string | null };
-export type Fil = { titre: string; chapo: string; blocs: BlocDuFil[] };
+/** « À lire ensuite » : un livre d'autrice qui prolonge la capacité (médiathèque Liberté, Chérie ! si possible). */
+export type ALire = { titre: string; autrice: string; type: string; descriptif: string; lien: string | null };
+export type Fil = { titre: string; chapo: string; blocs: BlocDuFil[]; aLire?: ALire | null };
 
 const ETIQUETTES = { idee: "Une idée", chiffre: "Un chiffre", regard: "Un regard", echo: "Un écho" } as const;
 
@@ -63,7 +67,14 @@ export function lectureMaison(capacite: string | null): Fil | null {
   const blocs = (["idee", "chiffre", "regard", "echo"] as const)
     .map((cle) => ({ cle, etiquette: ETIQUETTES[cle], titre: l[cle].titre.trim(), texte: l[cle].texte.trim(), source: l[cle].source.trim(), lien: lienSur(l[cle].lien) }))
     .filter((b) => b.titre || b.texte);
-  return { titre: l.titre, chapo: l.chapo, blocs };
+  return { titre: l.titre, chapo: l.chapo, blocs, aLire: aLireDuSite(capacite) };
+}
+
+/** Le livre « À lire ensuite » rangé dans le site pour cette capacité (si Airtable n'en a pas), ou null. */
+export function aLireDuSite(capacite: string | null): ALire | null {
+  if (!capacite) return null;
+  const l = (A_LIRE as (ALire & { capacite: string })[]).find((x) => x.capacite.toUpperCase() === capacite.toUpperCase());
+  return l ? { titre: l.titre, autrice: l.autrice, type: l.type, descriptif: l.descriptif, lien: lienSur(l.lien) } : null;
 }
 
 /**
@@ -72,7 +83,7 @@ export function lectureMaison(capacite: string | null): Fil | null {
  */
 export async function tirerLeFil(quete: QueteId, semaine: 1 | 3, capacite: string | null = null): Promise<Fil | null> {
   const f = TIRER_LE_FIL;
-  const champs = [f.titre, f.quete, f.semaine, f.capacite, f.statut, f.chapo, ...(["idee", "chiffre", "regard", "echo"] as const).flatMap((b) => Object.values(f[b]))];
+  const champs = [f.titre, f.quete, f.semaine, f.capacite, f.statut, f.chapo, ...Object.values(f.aLire), ...(["idee", "chiffre", "regard", "echo"] as const).flatMap((b) => Object.values(f[b]))];
   try {
     const lignes = (await lireTable(f.table, champs)).map((l) => ({
       ligne: l,
@@ -97,7 +108,11 @@ export async function tirerLeFil(quete: QueteId, semaine: 1 | 3, capacite: strin
       .filter((b) => b.titre || b.texte); // un bloc vide ne s'affiche pas
     const titre = texte(r.fields[f.titre]);
     if (!titre && !blocs.length) return lectureMaison(capacite);
-    return { titre, chapo: texte(r.fields[f.chapo]), blocs };
+    const a = f.aLire;
+    const aLire: ALire | null = texte(r.fields[a.titre])
+      ? { titre: texte(r.fields[a.titre]), autrice: texte(r.fields[a.autrice]), type: choix(r.fields[a.type]), descriptif: texte(r.fields[a.descriptif]), lien: lienSur(r.fields[a.lien]) }
+      : aLireDuSite(capacite);
+    return { titre, chapo: texte(r.fields[f.chapo]), blocs, aLire };
   } catch (e) {
     console.error("[tirer le fil] lecture impossible :", e instanceof Error ? e.message : "inconnue");
     return lectureMaison(capacite);

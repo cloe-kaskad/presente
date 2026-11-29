@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./vivre.module.css";
 
-const FICHIER = "/audio/provisoire.mp3";
+const PROVISOIRE = "/audio/provisoire.mp3";
 
 function temps(s: number) {
   if (!Number.isFinite(s)) return "0:00";
@@ -12,12 +12,25 @@ function temps(s: number) {
 }
 
 /** Le lecteur d'un épisode : lecture, pause, plus et moins 15 secondes, reprise là où elle s'est arrêtée. */
-export function Lecteur({ cle, titre, monde, onFin }: { cle: string; titre: string; monde: string; onFin: () => void }) {
+export function Lecteur({
+  cle,
+  titre,
+  monde,
+  audio: source,
+  onFin,
+}: {
+  cle: string;
+  titre: string;
+  monde: string;
+  /** Le vrai audio de l'épisode, s'il existe ; sinon l'enregistrement provisoire. */
+  audio: { fichier: string; voix: "synthese" | "cloe" } | null;
+  onFin: () => void;
+}) {
   const audio = useRef<HTMLAudioElement>(null);
   const [lecture, setLecture] = useState(false);
   const [position, setPosition] = useState(0);
   const [duree, setDuree] = useState(0);
-  const memo = `presente:episode:${cle}`;
+  const memo = `presente:episode:${cle}:${source?.fichier ?? "provisoire"}`;
 
   // Reprendre là où elle s'était arrêtée (mémorisé sur cet appareil seulement).
   useEffect(() => {
@@ -48,7 +61,7 @@ export function Lecteur({ cle, titre, monde, onFin }: { cle: string; titre: stri
       <span className={styles.lecteurPaysage}>{monde} · Créé par Présente !</span>
       <audio
         ref={audio}
-        src={FICHIER}
+        src={source?.fichier ?? PROVISOIRE}
         preload="metadata"
         onPlay={() => setLecture(true)}
         onPause={() => setLecture(false)}
@@ -108,7 +121,10 @@ export function Lecteur({ cle, titre, monde, onFin }: { cle: string; titre: stri
           +15
         </button>
       </div>
-      <span className={styles.lecteurNote}>Épisode créé par Présente ! · enregistrement provisoire</span>
+      <span className={styles.lecteurNote}>
+        Épisode créé par Présente ! ·{" "}
+        {!source ? "enregistrement provisoire" : source.voix === "synthese" ? "voix de synthèse, version courte du test" : "à la voix de Cloé"}
+      </span>
     </div>
   );
 }

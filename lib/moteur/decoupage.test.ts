@@ -22,7 +22,7 @@ describe("le découpage des prompts", () => {
   it("chaque monde a son plan", () => {
     const m = decouperMondes(fs.readFileSync("specs/mondes-v0.md", "utf8"));
     expect(m.histoire).toContain("1965");
-    expect(m.philosophie_pratique).toContain("Qu'est-ce qu'une vie choisie");
+    expect(m.philosophie_pratique).toContain("Ce qui dépend de moi");
     expect(m.attention_reseaux).toContain("Se comparer sans fin");
     expect(m.histoire).not.toContain("Philosophie pratique\n");
   });

@@ -13,49 +13,25 @@ Plan de travail pour les 6 premiers épisodes : Histoire, Philosophie pratique, 
 
 ## Monde 1 : Histoire, au prisme du féminisme
 
-Version 2, du 17 novembre : moins de dates connues, plus de faits pointus, et un lien explicite avec les quêtes.
-
 **Intention.** Montrer que ce qu'elle vit comme un trait de caractère (« je ne suis pas douée avec l'argent », « je ne me sens pas légitime ») est une place qui a été fabriquée, par la loi puis par l'habitude. Les grandes dates servent de repère, l'épisode va chercher ce qu'elles cachent.
 
 **Elle en sort avec** deux ou trois faits qu'elle ne connaissait pas et qu'elle aura envie de raconter, et une lecture nouvelle de sa propre famille.
 
 **Quêtes nourries.** Épisode 1 : L'Argent (regarder ses comptes, parler d'argent en couple, ce qu'on m'a transmis, construire son indépendance) et Le Travail (partager la charge). Épisode 2 : Le Travail (se sentir légitime, rendre son travail visible), La Voix et La Création (finir et montrer).
 
-### Épisode 1 : Elle avait un compte, pas la main
+Version 3, du 29 novembre : les épisodes ne parlent plus seulement d'argent, ils valent pour toutes les quêtes. Version courte du test (cinq minutes, voix de synthèse) ; la version finale fera trois épisodes de quinze minutes. Les textes complets sont dans le document « Présente! : proposition produit V1 », onglet « Paysages : 9 épisodes du test ».
 
-Titre de travail. L'ancien titre, « Ce qu'on a le droit de faire, et depuis quand », devient celui de la frise dans la fiche.
-
-**Question d'ouverture.** Chez toi, quand tu étais enfant, qui signait la déclaration d'impôts ?
-
-**Déroulé**
-
-1. **0 à 3 min, la scène.** Un guichet de banque, en 1966. Une femme mariée ouvre son premier compte sans demander l'autorisation de personne. On croit que l'histoire s'arrête là.
-2. **3 à 6 min, la frise, vite.** Les dates qu'on connaît, en deux minutes : 1907, 1944, 1965, 1975. Puis l'annonce de l'épisode : ces dates en cachent d'autres, et ce sont elles qui expliquent notre rapport à l'argent.
-3. **6 à 15 min, ce que 1965 n'a pas réglé.** Quatre faits peu connus.
-   - **Vingt ans avec un compte, sans la main.** En 1965, elle peut ouvrir un compte et gérer ses biens propres. Mais les biens communs du couple restent gérés par le mari seul. La gestion à deux n'arrive qu'en 1985.
-   - **Treize ans de débats pour un salaire.** La loi de 1907 qui laisse aux femmes mariées la libre disposition de leur salaire a demandé treize ans de discussions au Parlement.
-   - **Travailler sans exister.** Jusqu'en 1982, les femmes d'artisans et de commerçants travaillent dans l'affaire familiale sans statut. Le statut de conjoint collaborateur date de cette année-là.
-   - **Solidaire de ce qu'on ne gère pas.** Les époux sont solidaires des dettes fiscales du couple, y compris celles qu'un seul a créées. Des femmes divorcées ont ainsi dû payer les dettes d'un ex-mari dont elles ignoraient tout. La loi du 31 mai 2024 a ouvert une voie pour les en décharger. L'origine de cette règle, telle que la raconte le documentaire *Mon Capital* (des maris fraudeurs qui mettaient tout au nom de leur femme), est à reprendre directement dans le film.
-4. **15 à 21 min, ce que ça a fabriqué.** « La femme ne s'occupe pas de l'argent du foyer » n'est pas un goût : c'était la loi jusqu'en 1985, et les mères des participantes ont grandi dedans. Les effets se mesurent encore. L'écart de patrimoine entre hommes et femmes est passé de 9 % en 1998 à 16 % en 2015. Les hommes détiennent davantage de placements financiers, les femmes surtout leur part du logement. À l'héritage, le droit est égal, mais fils et filles ne reçoivent pas les mêmes biens.
-5. **21 à 25 min, ce que ça change pour elle et la question qui reste.** Ne pas regarder ses comptes, laisser l'autre gérer, ne pas savoir ce qui est à son nom : ce sont des gestes hérités, pas des défauts. Dans ton couple ou dans ta famille, qui a la main sur l'argent, et depuis quand ?
-
-**Mini-questionnaire, forme : la frise de ma lignée**
-
-- Place sur la frise l'année de naissance de ta mère et de ta grand-mère. À ton âge, qui gérait leur argent ?
-- Lequel des quatre faits t'a le plus surprise, et à qui aurais-tu envie de le raconter ?
-- Aujourd'hui, dans ta vie, qu'est-ce qui est à ton nom, et qu'est-ce que tu ne sais pas ? (Sert à adapter.)
-
-### Épisode 2 : Celles qu'on a effacées
+### Épisode 1 : Elles étaient là
 
 **Question d'ouverture.** Cite cinq femmes qui ont compté dans l'histoire avant 1900. Combien de temps ça t'a pris ?
 
 **Déroulé**
 
-1. **0 à 3 min, l'expérience.** On la laisse chercher. Puis la même question avec cinq hommes.
-2. **3 à 10 min, elles étaient là.** L'idée de départ de Titiou Lecoq dans *Les Grandes Oubliées* : les femmes n'étaient pas absentes de l'histoire, on les en a retirées. Au Moyen Âge, elles sont présentes dans presque toutes les activités, et les métiers ont leur nom au féminin : miresse pour médecin, chevalieresse, autrice. Elles sont ensuite écartées, peu à peu, des activités les plus prestigieuses, les plus intellectuelles et les mieux payées.
-3. **10 à 16 min, on a effacé jusqu'aux mots.** À la fin du Moyen Âge, le ton change : les femmes ne peuvent plus diriger une affaire ni exercer un métier qualifié sans la tutelle d'un mari, et les noms de métiers au féminin disparaissent avec elles. Quand le mot manque, la chose devient impensable : on finit par croire qu'aucune femme ne l'a jamais fait. Le même mécanisme existe en science, où il porte un nom depuis 1993 : l'effet Matilda.
-4. **16 à 21 min, le progrès n'est pas une ligne droite.** Les Parisiennes vont chercher le roi à Versailles en octobre 1789. Quatre ans plus tard, à l'automne 1793, les femmes sont exclues des clubs et des assemblées, et Olympe de Gouges est guillotinée. Le Code civil de 1804 achève le recul : Titiou Lecoq parle d'une « grande régression bourgeoise ». Une formule résume l'effacement : « Il y a plus inconnu que le Soldat inconnu : sa femme. » Ce qu'on en retient : les droits et la mémoire peuvent se perdre.
-5. **21 à 25 min, ce que ça change pour elle et la question qui reste.** Se sentir illégitime, c'est souvent croire qu'on est la première. On ne l'est presque jamais. Et l'effacement continue en petit : l'idée reprise en réunion, le travail qui ne se voit pas. Qu'est-ce que tu as fait, et dont personne ne sait que c'est toi ?
+1. L'idée de Titiou Lecoq dans *Les Grandes Oubliées* : les femmes n'étaient pas absentes de l'histoire, on les en a retirées.
+2. Au Moyen Âge, elles sont partout, et les métiers ont leur féminin : autrice, miresse. En 1405, Christine de Pizan écrit *La Cité des dames*.
+3. On a effacé jusqu'aux mots : au dix-septième siècle, des grammairiens déclarent « autrice » incorrect. Quand le mot manque, la chose devient impensable.
+4. Le même mécanisme a un nom en science depuis 1993, l'effet Matilda : Rosalind Franklin et l'ADN, Alice Guy et le cinéma.
+5. Se sentir illégitime, c'est souvent croire qu'on est la première. On ne l'est presque jamais. Et l'effacement continue en petit : l'idée reprise en réunion, le travail qu'on ne compte pas.
 
 **Mini-questionnaire, forme : la lettre courte**
 
@@ -63,9 +39,31 @@ Titre de travail. L'ancien titre, « Ce qu'on a le droit de faire, et depuis qua
 - Dans ta famille, de quelle femme a-t-on peu parlé ? Que sais-tu d'elle ?
 - Une chose que tu as faite et qui porte le nom de quelqu'un d'autre. (Sert à adapter.)
 
+### Épisode 2 : Le droit de, et depuis quand
+
+**Question d'ouverture.** En quelle année ta mère est-elle née ? Et ta grand-mère ?
+
+**Déroulé**
+
+1. Le progrès n'est pas une ligne droite : les Parisiennes marchent sur Versailles en 1789, Olympe de Gouges écrit sa Déclaration en 1791, les clubs de femmes sont interdits à l'automne 1793 et elle est guillotinée.
+2. Le Code civil de 1804 met les femmes mariées sous tutelle : « la femme doit obéissance à son mari ». C'est une loi moderne, et elle dure.
+3. La frise : 1907 le salaire, 1938 la fin de l'incapacité, 1944 le vote, 1965 le compte en banque et le métier, 1967 la contraception, 1970 l'autorité parentale, 1975 la loi Veil, 1985 la gestion à égalité des biens du couple.
+4. Ce n'est pas de l'histoire ancienne : c'est la vie de nos mères et de nos grands-mères. Une loi abrogée laisse des gestes : « demande à ton père », laisser l'autre s'occuper des papiers, s'excuser avant de donner son avis.
+5. Un droit peut reculer, et chaque droit a été gagné par des femmes qui ont insisté. Connaître les dates, c'est s'en servir.
+
+**Mini-questionnaire, forme : la frise de ma lignée**
+
+- Place sur la frise l'année de naissance de ta mère et de ta grand-mère. À ton âge, qui gérait leur argent ?
+- Laquelle des dates t'a le plus surprise, et à qui aurais-tu envie de la raconter ?
+- Aujourd'hui, dans ta vie, qu'est-ce qui est à ton nom, et qu'est-ce que tu ne sais pas ? (Sert à adapter.)
+
 **Sources à exploiter pour l'écriture.** Le documentaire *Mon Capital* (on.suzane, réalisé par Sarah Tahlaiti, coproduit par Eve Simonet). Titiou Lecoq, *Les Grandes Oubliées*, et son passage chez Charles Pépin dans Sous le soleil de Platon (France Inter, août 2026, 50 min). Céline Bessière et Sibylle Gollac, *Le Genre du capital*. Michelle Perrot, *Les Femmes ou les silences de l'histoire*.
 
 **À vérifier avant d'écrire.** L'histoire de la solidarité fiscale (dans le film), les noms de métiers féminins disparus et leur époque (dans le livre de Titiou Lecoq), et deux pistes non confirmées à creuser : la date à laquelle les deux époux signent la déclaration de revenus, et celle de l'entrée des femmes à la Bourse de Paris.
+
+### Épisode 3 (pas encore sur le site) : Ce que l'histoire a déposé en nous
+
+La voix (Mary Beard, Télémaque qui fait taire Pénélope), le corps (l'ordonnance de 1800 sur le pantalon, sans effet seulement en 2013), le travail (« plus inconnu que le soldat inconnu, sa femme », le statut de conjoint collaborateur en 1982). Trois plis qu'on prend pour sa personnalité et qui sont un héritage.
 
 ## Monde 2 : Philosophie pratique
 
@@ -73,23 +71,25 @@ Titre de travail. L'ancien titre, « Ce qu'on a le droit de faire, et depuis qua
 
 **Elle en sort avec** un critère simple pour décider, et une question à se poser devant les autres.
 
-### Épisode 1 : Qu'est-ce qu'une vie choisie ?
+### Épisode 1 : Ce qui dépend de moi
 
-**Question d'ouverture.** Si tu refaisais ta semaine dernière, qu'est-ce que tu garderais ?
+Version courte du test, du 29 novembre (cinq minutes, voix de synthèse). Spinoza passe dans un épisode à lui, « La joie comme boussole », pas encore sur le site.
+
+**Question d'ouverture.** Cette semaine, qu'est-ce qui t'a le plus occupé l'esprit, et quelle prise avais-tu dessus ?
 
 **Déroulé**
 
-1. **0 à 3 min, la semaine.** On part d'une semaine ordinaire : ce qui a été décidé, ce qui s'est fait tout seul.
-2. **3 à 9 min, Épictète.** Ce qui dépend de nous et ce qui n'en dépend pas. Une idée qui soulage, et sa limite : elle peut servir à tout accepter.
-3. **9 à 15 min, Simone de Beauvoir.** On est libre, mais toujours dans une situation. Tout ne dépend pas de la volonté : il y a ce qu'on a reçu, ce qu'on attend d'une femme, ce qui est possible là où l'on est. Choisir, c'est d'abord voir sa situation.
-4. **15 à 21 min, Spinoza.** Un critère pratique : ce qui augmente ma puissance d'agir, ce qui la diminue. La joie comme boussole, pas comme récompense.
-5. **21 à 25 min, ce que ça change et la question qui reste.** Distinguer le devoir, l'envie et l'habitude. Qu'est-ce que tu fais par choix, et qu'est-ce que tu fais par élan pris il y a dix ans ?
+1. Épictète, né esclave vers l'an 50 : il y a ce qui dépend de nous (ce qu'on pense, ce qu'on décide, ce qu'on fait) et ce qui n'en dépend pas. La plupart de nos tourments viennent d'une erreur de tri.
+2. Le piège : poussée au bout, l'idée sert à tout accepter. « Prends sur toi » est une phrase qu'on a beaucoup dite aux femmes.
+3. Simone de Beauvoir, 1949 : on est libre, mais toujours dans une situation. Avant de se demander ce qui dépend de soi, regarder d'où l'on part.
+4. L'outil : trois colonnes. Ce qui dépend de moi ; ce qui ne dépend de personne ; ce qui ne dépend pas de moi seule, mais peut changer à plusieurs.
+5. Choisir sa vie ne commence pas par un grand saut, mais par un tri refait souvent, sur des choses petites.
 
 **Mini-questionnaire, forme : le tri**
 
-- Prends trois choses importantes de ta vie actuelle. Classe chacune : choisie, héritée, subie.
-- Laquelle des trois idées (Épictète, Beauvoir, Spinoza) te sert le plus aujourd'hui, et pour quelle situation ?
-- Cette semaine, une chose qui a augmenté ta puissance d'agir, une qui l'a diminuée. (Sert à adapter.)
+- Prends trois choses qui te pèsent en ce moment. Range chacune dans sa colonne.
+- Laquelle des deux idées (Épictète, Beauvoir) te sert le plus aujourd'hui, et pour quelle situation ?
+- Ce qui te pèse le plus : dans quelle colonne l'avais-tu rangé, et où est-il vraiment ? (Sert à adapter.)
 
 ### Épisode 2 : Vivre avec les autres sans se perdre
 

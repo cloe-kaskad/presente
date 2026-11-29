@@ -154,49 +154,7 @@ const curseurChoisie: ChampMini = { type: "curseur", label: "Aujourd'hui, ma vie
 export const EPISODES: Record<MondeId, [Episode, Episode]> = {
   histoire: [
     {
-      titre: "Elle avait un compte, pas la main",
-      avant: {
-        code: "avant",
-        texte: "À ton avis, depuis quand une femme mariée gère-t-elle à égalité avec son mari les biens du couple ?",
-        champs: [{ type: "choix", label: "Ton intuition", options: ["1907", "1944", "1965", "1985"] }],
-      },
-      avantTexte: {
-        argent: "Tu as écrit : « [ses mots] ». Cet épisode raconte d'où vient cette phrase. Elle est plus vieille que toi.",
-        voix: "Pendant longtemps, une femme mariée n'avait pas à donner son avis sur l'argent du foyer : la loi le donnait pour elle. Écoute en pensant aux endroits où tu attends encore qu'on te demande.",
-        liens: "Cet épisode parle d'argent, mais surtout de ce que la loi a fait aux couples et aux familles. Écoute-le en pensant à [personne].",
-        defaut: "Ce que tu vas entendre s'est passé du vivant de ta mère ou de ta grand-mère.",
-      },
-      formeApres: "la frise de ta lignée",
-      apres: [
-        {
-          code: "frise",
-          texte: "Place l'année de naissance de ta mère et de ta grand-mère. À ton âge, qui gérait leur argent ?",
-          champs: [
-            { type: "annee", label: "Ta grand-mère est née en" },
-            { type: "annee", label: "Ta mère est née en" },
-            { type: "texte", label: "À ton âge, qui gérait leur argent ?" },
-          ],
-        },
-        {
-          code: "fait",
-          texte: "Lequel des quatre faits t'a le plus surprise, et à qui aurais-tu envie de le raconter ?",
-          champs: [{ type: "texte", label: "Ta réponse" }],
-        },
-        {
-          code: "adapter",
-          texte: "Aujourd'hui, dans ta vie, qu'est-ce qui est à ton nom, et qu'est-ce que tu ne sais pas ?",
-          champs: [{ type: "texte", label: "Ta réponse" }],
-          adapter: true,
-        },
-      ],
-      questionQuete: {
-        argent: "Dans ce que tu as entendu, qu'est-ce qui ressemble à la façon dont l'argent se passe chez toi aujourd'hui ?",
-        voix: "Sur quel sujet attends-tu encore qu'on te donne la parole, alors que tu as le droit de la prendre ?",
-        liens: "Dans ta famille, qui avait la main sur l'argent, et qui l'a aujourd'hui ?",
-      },
-    },
-    {
-      titre: "Celles qu'on a effacées",
+      titre: "Elles étaient là",
       avant: {
         code: "avant",
         texte: "Sans chercher : cite une femme qui a fait ton métier, ou ce que tu aimes faire, avant toi. « Aucune ne me vient » est une réponse.",
@@ -230,48 +188,87 @@ export const EPISODES: Record<MondeId, [Episode, Episode]> = {
         liens: "Qu'aimerais-tu demander à la femme de ta famille dont on parle peu ?",
       },
     },
+    {
+      titre: "Le droit de, et depuis quand",
+      avant: {
+        code: "avant",
+        texte: "À ton avis, depuis quand une femme mariée peut-elle ouvrir un compte en banque sans l'accord de son mari ?",
+        champs: [{ type: "choix", label: "Ton intuition", options: ["1907", "1938", "1965", "1985"] }],
+      },
+      avantTexte: {
+        argent: "Tu as écrit : « [ses mots] ». Cet épisode raconte d'où vient cette phrase. Elle est plus vieille que toi.",
+        voix: "Pendant longtemps, une femme mariée n'avait pas à donner son avis : la loi décidait pour elle. Écoute en pensant aux endroits où tu attends encore qu'on te demande.",
+        liens: "Cet épisode parle de lois, et surtout de ce qu'elles ont fait aux couples et aux familles. Écoute-le en pensant à [personne].",
+        defaut: "Ce que tu vas entendre s'est passé du vivant de ta mère ou de ta grand-mère.",
+      },
+      formeApres: "la frise de ta lignée",
+      apres: [
+        {
+          code: "frise",
+          texte: "Place l'année de naissance de ta mère et de ta grand-mère. À ton âge, qui gérait leur argent ?",
+          champs: [
+            { type: "annee", label: "Ta grand-mère est née en" },
+            { type: "annee", label: "Ta mère est née en" },
+            { type: "texte", label: "À ton âge, qui gérait leur argent ?" },
+          ],
+        },
+        {
+          code: "fait",
+          texte: "Laquelle des dates de la frise t'a le plus surprise, et à qui aurais-tu envie de la raconter ?",
+          champs: [{ type: "texte", label: "Ta réponse" }],
+        },
+        {
+          code: "adapter",
+          texte: "Aujourd'hui, dans ta vie, qu'est-ce qui est à ton nom, et qu'est-ce que tu ne sais pas ?",
+          champs: [{ type: "texte", label: "Ta réponse" }],
+          adapter: true,
+        },
+      ],
+      questionQuete: {
+        argent: "Dans ce que tu as entendu, qu'est-ce qui ressemble à la façon dont l'argent se passe chez toi aujourd'hui ?",
+        voix: "Sur quel sujet attends-tu encore qu'on te donne la parole, alors que tu as le droit de la prendre ?",
+        liens: "Dans ta famille, qui avait la main sur l'argent, et qui l'a aujourd'hui ?",
+      },
+    },
   ],
   philosophie_pratique: [
     {
-      titre: "Qu'est-ce qu'une vie choisie ?",
+      titre: "Ce qui dépend de moi",
       avant: { code: "avant", texte: "Aujourd'hui, ma vie me semble plutôt choisie, ou plutôt arrivée ?", champs: [curseurChoisie] },
       avantTexte: {
         argent:
           "On dit souvent qu'on n'a pas le choix « à cause de l'argent ». Parfois c'est vrai, parfois c'est une phrase. Cet épisode aide à faire la différence.",
         voix: "Dire non, demander, donner son avis : tout cela suppose de savoir ce qu'on veut. C'est le sujet de cet épisode.",
         liens: "Tu as écrit : « [ses mots] ». Cet épisode pose une question simple : dans tes liens, qu'est-ce que tu as choisi ?",
-        defaut: "Trois idées anciennes, pour regarder ta semaine autrement.",
+        defaut: "Deux idées, l'une très ancienne, l'autre de 1949, pour trier ce qui te pèse.",
       },
       formeApres: "le tri",
       apres: [
         { code: "curseur", texte: "Le même curseur, après l'écoute.", champs: [curseurChoisie] },
         {
           code: "tri",
-          texte: "Prends trois choses importantes de ta vie actuelle. Classe chacune : choisie, héritée, subie.",
+          texte: "Prends trois choses qui te pèsent en ce moment. Range chacune dans sa colonne.",
           champs: [
             { type: "texte", label: "Première chose", ligne: true },
-            { type: "choix", label: "Elle est", options: ["choisie", "héritée", "subie"] },
+            { type: "choix", label: "Elle dépend", options: ["de moi", "de personne", "de nous, à plusieurs"] },
             { type: "texte", label: "Deuxième chose", ligne: true },
-            { type: "choix", label: "Elle est", options: ["choisie", "héritée", "subie"] },
+            { type: "choix", label: "Elle dépend", options: ["de moi", "de personne", "de nous, à plusieurs"] },
             { type: "texte", label: "Troisième chose", ligne: true },
-            { type: "choix", label: "Elle est", options: ["choisie", "héritée", "subie"] },
+            { type: "choix", label: "Elle dépend", options: ["de moi", "de personne", "de nous, à plusieurs"] },
           ],
         },
         {
           code: "idee",
-          texte: "Laquelle des trois idées (Épictète, Beauvoir, Spinoza) te sert le plus aujourd'hui, et pour quelle situation ?",
+          texte: "Laquelle des deux idées te sert le plus aujourd'hui, et pour quelle situation ?",
           champs: [
-            { type: "choix", label: "L'idée", options: ["Épictète", "Beauvoir", "Spinoza"] },
+            { type: "choix", label: "L'idée", options: ["Épictète : ce qui dépend de moi", "Beauvoir : d'où je pars"] },
             { type: "texte", label: "Pour quelle situation ?" },
           ],
         },
         {
           code: "adapter",
-          texte: "Cette semaine, une chose qui a augmenté ta puissance d'agir, une qui l'a diminuée.",
-          champs: [
-            { type: "texte", label: "Ce qui l'a augmentée", ligne: true },
-            { type: "texte", label: "Ce qui l'a diminuée", ligne: true },
-          ],
+          texte: "Ce qui te pèse le plus en ce moment : dans quelle colonne l'avais-tu rangé, et dans quelle colonne est-il vraiment ?",
+          champs: [{ type: "texte", label: "Ta réponse" }],
           adapter: true,
         },
       ],

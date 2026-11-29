@@ -23,7 +23,7 @@ describe("les semaines", () => {
     const s = semainesDuMois(1, ["Savoir dire non", "Oser demander"], "philosophie_pratique");
     expect(s.map((x) => x.numero)).toEqual([5, 6, 7, 8]);
     expect(s[0].titre).toBe("Savoir dire non");
-    expect(s[1].titre).toBe("Qu'est-ce qu'une vie choisie ?");
+    expect(s[1].titre).toBe("Ce qui dépend de moi");
     expect(s[3].etiquette).toContain("palier");
   });
 });

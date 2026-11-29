@@ -221,13 +221,13 @@ export const MONDE: Record<MondeId, { nom: string; nomComplet: string; sujet: st
     nom: "Histoire, au prisme du féminisme",
     nomComplet: "Le paysage : Histoire, au prisme du féminisme",
     sujet: "Histoire, au prisme du féminisme",
-    episodes: ["Elle avait un compte, pas la main", "Celles qu'on a effacées"],
+    episodes: ["Elles étaient là", "Le droit de, et depuis quand"],
   },
   philosophie_pratique: {
     nom: "Philosophie pratique",
     nomComplet: "Le paysage : Philosophie pratique",
     sujet: "Philosophie pratique",
-    episodes: ["Qu'est-ce qu'une vie choisie ?", "Vivre avec les autres sans se perdre"],
+    episodes: ["Ce qui dépend de moi", "Vivre avec les autres sans se perdre"],
   },
   attention_reseaux: {
     nom: "Attention et réseaux",

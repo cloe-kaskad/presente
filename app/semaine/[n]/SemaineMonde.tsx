@@ -30,6 +30,7 @@ export function SemaineMonde({
   fiche,
   palier,
   ecoute,
+  audio,
 }: {
   n: number;
   etape: number;
@@ -45,6 +46,7 @@ export function SemaineMonde({
   fiche: { idees: string[]; lectures: string | null };
   palier: { texte: string; mots: string[]; prochain: { quete: string; monde: string } | null } | null;
   ecoute: number | null;
+  audio: { fichier: string; voix: "synthese" | "cloe" } | null;
 }) {
   const router = useRouter();
   const [etape, setEtape] = useState(etapeInitiale);
@@ -85,7 +87,7 @@ export function SemaineMonde({
       {/* 2. L'épisode */}
       {etape >= 1 ? (
         <section className={styles.section} aria-label="L'épisode">
-          <Lecteur cle={`s${n}`} titre={episode.titre} monde={monde} onFin={() => etape < 2 && ouvrir(2)} />
+          <Lecteur cle={`s${n}`} titre={episode.titre} monde={monde} audio={audio} onFin={() => etape < 2 && ouvrir(2)} />
           <details className={styles.depliant}>
             <summary>La fiche de l&apos;épisode</summary>
             <ul className={styles.fiche}>

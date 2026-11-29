@@ -10,8 +10,9 @@ describe("la fiche d'un épisode", () => {
   it("reprend le déroulé, sans le minutage", () => {
     const f = ficheDeLEpisode(mondes.histoire, 1);
     expect(f.idees.length).toBeGreaterThanOrEqual(4);
-    expect(f.idees[0]).toMatch(/^Un guichet de banque/);
-    expect(f.idees.join(" ")).not.toMatch(/\d+ à \d+ min/);
+    expect(f.idees[0]).toMatch(/^L'idée de Titiou Lecoq/);
+    const g = ficheDeLEpisode(mondes.attention_reseaux, 1);
+    expect(g.idees.join(" ")).not.toMatch(/\d+ à \d+ min/);
   });
   it("trouve un épisode de chaque monde", () => {
     for (const m of ["histoire", "philosophie_pratique", "attention_reseaux"] as const) {
@@ -30,7 +31,7 @@ describe("les questions fixes", () => {
     expect(remplir(CARNETS.liens.s1, {})).toBe("Le prénom qui te vient quand tu lis le mot « lien ».");
   });
   it("le texte d'avant d'un épisode tombe sur « par défaut » s'il manque ses mots", () => {
-    const ep = EPISODES.histoire[0];
+    const ep = EPISODES.histoire[1];
     expect(avantEpisodeDeSecours(ep, "argent", {})).toBe(ep.avantTexte.defaut);
     expect(avantEpisodeDeSecours(ep, "argent", { sesMots: "j'ai honte" })).toContain("« j'ai honte »");
     expect(avantEpisodeDeSecours(ep, "creation", {})).toBe(ep.avantTexte.defaut);

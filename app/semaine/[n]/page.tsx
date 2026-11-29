@@ -226,7 +226,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
         palier={palier}
         ecoute={ecouteLe(n, chemin.progression, decetteSemaine, true)}
         audio={audioDuPaysage(monde, d === 2 ? 1 : 2)}
-        detour={d === 2 ? await detourDeLaQuete(quete) : null}
+        detour={d === 2 ? await detourDeLaQuete(quete, mois) : null}
       />
       <FilEnBas etapes={fil.etapes} ici={["episode", "questions", "palier"]} />
     </>

@@ -37,13 +37,19 @@ export type Detour = {
 const texte = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 const choix = (v: unknown) => (v && typeof v === "object" && "name" in v ? String((v as { name: unknown }).name) : texte(v));
 
-/** Le détour de la quête du mois ; à défaut un détour « Fil rouge » ; à défaut rien, sans rien dire. */
-export async function detourDeLaQuete(quete: QueteId): Promise<Detour | null> {
+/**
+ * Le détour de la quête du mois ; à défaut un détour « Fil rouge » ; à défaut rien, sans rien dire.
+ * Les détours « Fil rouge » tournent d'un mois à l'autre, dans l'ordre où ils ont été créés : avec trois détours
+ * en fil rouge, un chemin de trois mois les rencontre tous les trois (c'est le réglage du test).
+ */
+export async function detourDeLaQuete(quete: QueteId, mois: number): Promise<Detour | null> {
   try {
     const { table, ...champs } = DETOURS;
     const lignes = (await lireTable(table, Object.values(champs))).filter((l) => choix(l.fields[DETOURS.statut]) === "Validé" && texte(l.fields[DETOURS.titre]));
-    const de = (nom: string) => lignes.find((l) => choix(l.fields[DETOURS.quete]) === nom);
-    const l = de(QUETE[quete].nom) ?? de("Fil rouge");
+    const de = (nom: string) => lignes.filter((l) => choix(l.fields[DETOURS.quete]) === nom);
+    const cree = (l: object) => String((l as { createdTime?: string }).createdTime ?? "");
+    const filRouge = de("Fil rouge").sort((a, b) => cree(a).localeCompare(cree(b)));
+    const l = de(QUETE[quete].nom)[0] ?? (filRouge.length ? filRouge[((mois % filRouge.length) + filRouge.length) % filRouge.length] : undefined);
     if (!l) return null;
     const f = l.fields;
     const fichier = texte(f[DETOURS.audio]);

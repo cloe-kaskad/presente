@@ -458,3 +458,88 @@
     font-size: 34px;
   }
 }
+
+/* Le détour : un plus dans la halte (brief V0.15). Rose pâle, jamais au-dessus de l'épisode. */
+.detour {
+  margin: 8px var(--gouttiere) 36px;
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--rose-pale);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--bordeaux);
+}
+.detourTete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--rouge);
+}
+.detourPlus {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rouge-profond);
+  border: 1.5px solid var(--rose);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.detourTitre {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.15;
+  color: var(--rouge);
+}
+.detourPhrase {
+  margin: 0;
+  line-height: 1.5;
+}
+.detourLecteur {
+  background: var(--blanc);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.detourLecteur audio {
+  width: 100%;
+}
+.detourEcouter {
+  font-weight: 600;
+}
+.detourNote,
+.detourSource {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+.detourTexte {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.detourTexte p {
+  margin: 0;
+  line-height: 1.6;
+}
+.detourLien {
+  align-self: flex-start;
+  min-height: var(--cible);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--rouge-profond);
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (min-width: 900px) {
+  .detour {
+    max-width: 720px;
+    padding: 32px;
+  }
+}

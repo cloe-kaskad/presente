@@ -12,6 +12,7 @@ import { QUESTIONS_PALIER, type Episode, type QuestionMini } from "@/lib/semaine
 import { avancer, terminer } from "../actions";
 import { JaiEcoute } from "@/components/JaiEcoute";
 import { Lecteur } from "./Lecteur";
+import { Detour, type DetourAffiche } from "./Detour";
 import styles from "./vivre.module.css";
 
 type Initiales = Record<string, { reponse: string; retour: string | null }>;
@@ -31,6 +32,7 @@ export function SemaineMonde({
   palier,
   ecoute,
   audio,
+  detour,
 }: {
   n: number;
   etape: number;
@@ -47,6 +49,8 @@ export function SemaineMonde({
   palier: { texte: string; mots: string[]; prochain: { quete: string; monde: string } | null } | null;
   ecoute: number | null;
   audio: { fichier: string; voix: "synthese" | "cloe" } | null;
+  /** Semaine 2 seulement : le détour de la quête, s'il y en a un. Il ne compte pas dans les étapes. */
+  detour: DetourAffiche | null;
 }) {
   const router = useRouter();
   const [etape, setEtape] = useState(etapeInitiale);
@@ -129,6 +133,9 @@ export function SemaineMonde({
           ) : null}
         </section>
       ) : null}
+
+      {/* Le détour : sous l'épisode et ses questions, jamais au-dessus. */}
+      {detour && etape >= 2 ? <Detour detour={detour} /> : null}
 
       {/* 4. Semaine 4 : le palier */}
       {avecPalier && etape >= 3 && palier ? (

@@ -9,6 +9,7 @@ import { ecouteLe } from "@/lib/semaines/ecoute";
 import { etatExercice, joursDuRythme, jourEnCours, estCodeJour, jourDuCode } from "@/lib/semaines/exercice";
 import { ficheDeLEpisode } from "@/lib/semaines/fiche";
 import { audioDuPaysage } from "@/lib/catalogue/paysages-audio";
+import { detourDeLaQuete } from "@/lib/catalogue/detours";
 import { texteDeSemaine } from "@/lib/semaines/textes";
 import { CITATIONS, jourAParis, numeroDuJour } from "@/lib/rituel/citations";
 import { contexteSemaine, court, etapesDuContexte, queteDeLaSemaine } from "./contexte";
@@ -225,6 +226,7 @@ export default async function Semaine({ params }: { params: Promise<{ n: string 
         palier={palier}
         ecoute={ecouteLe(n, chemin.progression, decetteSemaine, true)}
         audio={audioDuPaysage(monde, d === 2 ? 1 : 2)}
+        detour={d === 2 ? await detourDeLaQuete(quete) : null}
       />
       <FilEnBas etapes={fil.etapes} ici={["episode", "questions", "palier"]} />
     </>

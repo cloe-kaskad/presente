@@ -18,6 +18,7 @@ Un chemin, qu'on fait à pied. Sur ce chemin : des quêtes, des guides, des halt
 | **une copine de voyage** | L'autre femme avec qui elle échange une question par semaine | « ta copine de voyage » à la première mention, puis son prénom. Jamais « ta copine » seul, jamais « buddy » |
 | **Tirer le fil** | La lecture courte des semaines 1 et 3 | Tel quel. Jamais « dossier » |
 | **une pause guidée** | La respiration ou la visualisation enregistrée par Cloé | « pause guidée », « À la voix de Cloé ». Ne pas écrire « guidage » ni « ton guide » pour un audio : le mot « guide » est réservé aux personnes |
+| **un détour** | Un contenu en plus dans une semaine de halte (semaine 2) : un épisode qui explique le fond d'une idée, et un court texte à lire ou pas | « Un détour, si tu veux ». Toujours présenté comme facultatif : il ne compte pas dans les étapes. Ne jamais dire « bonus » |
 | **le palier** | La fin d'un mois | Tel quel |
 | **le carnet, le journal, la carte** | Inchangés | « Mon carnet », « Mon journal », « Ma carte » |
 

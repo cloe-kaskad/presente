@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le détour, ordinateur</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Anton';src:url(assets/Anton.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'DMSans';src:url(assets/DMSans.woff2) format('woff2');font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:'DMSans';src:url(assets/DMSans-Italic.woff2) format('woff2');font-weight:100 1000;font-style:italic;font-display:swap}
+body{margin:0}
+a{color:#c42c14}a:hover{color:#510004}
+input::placeholder,textarea::placeholder{color:#d98f86}
+
+@keyframes monte{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes monteB{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes trace{from{stroke-dashoffset:1}}
+@keyframes traceB{from{stroke-dashoffset:1}}
+@keyframes point{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:scale(1)}}
+@keyframes pointB{from{transform:scale(0)}60%{transform:scale(1.35)}to{transform:scale(1)}}
+@keyframes pouls{0%,100%{box-shadow:0 0 0 0 rgba(196,44,20,.45)}60%{box-shadow:0 0 0 9px rgba(196,44,20,0)}}
+@keyframes halo{0%,100%{filter:drop-shadow(0 0 0 rgba(255,255,255,.9))}50%{filter:drop-shadow(0 0 7px rgba(255,255,255,.95))}}
+.an-monte{animation:monte .7s cubic-bezier(.2,.7,.2,1) both}
+.an-trace{animation:trace 1.6s cubic-bezier(.4,0,.2,1) both}
+.an-anneau{animation:trace 1.2s .5s cubic-bezier(.4,0,.2,1) both}
+.an-pt{transform-box:fill-box;transform-origin:center;animation:point .5s cubic-bezier(.2,.7,.2,1) both}
+.an-ici{animation:point .5s cubic-bezier(.2,.7,.2,1) both,halo 2.6s 2.4s ease-in-out infinite}
+.an-pouls{animation:pouls 2s ease-out infinite}
+.an-carte{transition:transform .2s ease,box-shadow .2s ease}
+.an-carte:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(81,0,4,.14)}
+.pg:hover .an-monte{animation-name:monteB}
+.pg:hover .an-trace,.pg:hover .an-anneau{animation-name:traceB}
+.pg:hover .an-pt{animation-name:pointB}
+.pg:hover .an-ici{animation-name:pointB,halo}
+@media (prefers-reduced-motion:reduce){.an-monte,.an-trace,.an-anneau,.an-pt,.an-ici,.an-pouls{animation:none}}
+@keyframes attend{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes attendB{0%,100%{opacity:.45}50%{opacity:1}}
+.an-attend{animation:attend 1.8s ease-in-out infinite}
+@keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.an-flotte{animation:flotte 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.an-attend,.an-flotte{animation:none}}
+</style>
+</helmet>
+<div class="pg" style="width:1440px;height:1010px;box-sizing:border-box;background:#ffffff;color:#c42c14;font-family:'DMSans',system-ui,sans-serif;display:flex;flex-direction:column;"><header style="position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 96px;background:#ffffff;border-bottom:1.5px solid #f7beca"><div style="display:flex;flex-direction:column;gap:6px"><span style="font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;font-size:28px;line-height:1.1;color:#e6361d">Présente&nbsp;!</span><div style="display:flex;align-items:center;gap:5px"><span style="font-size:10px;font-weight:500;line-height:1;color:#e6361d">le parcours de</span><img src="assets/logo-lc-rouge.png" alt="Liberté, Chérie !" style="height:15px;width:auto;display:block;"></div></div><nav style="display:flex;align-items:center;gap:32px"><a href="D-Chemin.html" style="font-size:15px;font-weight:600;color:#c42c14;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;">Mon chemin</a><a href="D-Journal.html" style="font-size:15px;font-weight:600;color:#c42c14;text-decoration:none;">Mon journal</a><a href="Carnet.html" style="font-size:15px;font-weight:600;color:#c42c14;text-decoration:none;">Mon carnet</a><a href="D-Carte.html" style="font-size:15px;font-weight:600;color:#c42c14;text-decoration:none;">Ma carte</a></nav></header><main style="flex:1;padding:48px 96px 80px;display:flex;flex-direction:column;gap:24px"><nav aria-label="Où tu en es" style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center"><span style="white-space:nowrap;font-size:14px;font-weight:500;color:#510004;opacity:.8">La Voix<span aria-hidden="true" style="opacity:.6;margin-left:8px">›</span></span><span style="white-space:nowrap;font-size:14px;font-weight:500;color:#510004;opacity:.8">Semaine 2<span aria-hidden="true" style="opacity:.6;margin-left:8px">›</span></span><span style="white-space:nowrap;font-size:14px;font-weight:600;color:#510004;">Halte</span></nav><div style="display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start"><div style="display:flex;flex-direction:column;gap:16px"><section style="background:#e6361d url(assets/grain.jpg) center/cover no-repeat;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px"><span style="font-size:13px;font-weight:600;color:#ffffff">Une halte pour regarder le paysage</span><h1 style="margin:0;font-size:40px;line-height:1.06;font-weight:400;letter-spacing:-.035em;color:#ffffff;">Le paysage : Philosophie pratique.</h1><span style="font-size:17px;line-height:1.5;color:#ffffff">Qu’est-ce qu’une vie choisie ? · Créé par Présente ! · 25 minutes</span><span style="font-size:14px;font-weight:600;color:#ffffff;display:flex;align-items:center;gap:8px"><i style="width:22px;height:22px;border-radius:50%;background:#ffffff;display:inline-flex;align-items:center;justify-content:center"><svg width="11" height="11" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="#e6361d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Écouté mardi</span></section><span style="font-size:12px;line-height:1.4;color:#510004;opacity:.65;border-bottom:1px dashed #f7beca;padding-bottom:8px">Note de maquette. Le détour arrive sous l’épisode du paysage, en semaine 2 de chaque mois. Il ne compte pas dans les étapes : on peut le sauter sans rien perdre.</span></div><section style="background:#fdf0f4;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:20px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:13px;font-weight:600;color:#e6361d">Un détour, si tu veux</span><span style="font-size:12px;font-weight:600;color:#c42c14;border:1.5px solid #f7beca;border-radius:999px;padding:3px 10px">en plus</span></div><h2 style="margin:0;font-size:34px;line-height:1.06;font-weight:400;letter-spacing:-.035em;color:#e6361d;">L’attention, une façon d’aimer.</h2><p style="margin:0;font-size:17px;line-height:1.5;color:#510004">Pourquoi être vraiment écoutée change ce qu’on ose dire.</p><div style="background:#ffffff;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px"><div style="display:flex;gap:14px;align-items:center"><span style="width:52px;height:52px;border-radius:50%;background:#e6361d;display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="20" viewBox="0 0 18 20" aria-hidden="true"><path d="M2 1.5v17l15-8.5z" fill="#fff"/></svg></span><span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:17px;font-weight:600;line-height:1.3;color:#510004">Écouter l’épisode</span><span style="font-size:13px;color:#510004;opacity:.75">12 minutes</span></span></div><div style="height:5px;border-radius:5px;background:#fdf0f4"><i style="display:block;height:5px;width:0;border-radius:5px;background:#e6361d"></i></div><span style="font-size:12px;line-height:1.45;color:#510004;opacity:.75">Épisode généré avec une voix de synthèse, à partir de textes choisis par Présente !.</span></div><div style="display:flex;flex-direction:column;gap:12px"><p style="margin:0;font-size:18px;line-height:1.6;color:#510004">On croit que l’attention est un effort : froncer les sourcils, se concentrer, tenir. Simone Weil dit l’inverse. Faire attention, c’est suspendre sa pensée, la laisser disponible, et attendre que la chose se montre.</p><p style="margin:0;font-size:18px;line-height:1.6;color:#510004">Elle va plus loin. Regarder vraiment quelqu’un, sans chercher ce qu’on va répondre, est pour elle la forme la plus rare de la générosité. Presque personne n’en est capable, écrit-elle, parce que cela demande de s’effacer un instant.</p><p style="margin:0;font-size:18px;line-height:1.6;color:#510004">Ce qu’on donne à sa voix, c’est peut-être d’abord cela : avoir été écoutée une fois de cette façon-là.</p><span style="font-size:13px;line-height:1.4;color:#510004;opacity:.75">D’après Simone Weil, <em>Attente de Dieu</em> (1950).</span></div><a href="#" style="font-size:14px;font-weight:600;color:#c42c14;align-self:flex-start">Replier le texte ▴</a><a href="#" style="font-size:14px;font-weight:600;color:#510004;align-self:flex-start">Garder une phrase dans mon carnet</a></section></div></main></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1010}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

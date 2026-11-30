@@ -250,11 +250,11 @@ export const EPISODES: Record<MondeId, [Episode, Episode]> = {
           texte: "Prends trois choses qui te pèsent en ce moment. Range chacune dans sa colonne.",
           champs: [
             { type: "texte", label: "Première chose", ligne: true },
-            { type: "choix", label: "Elle dépend", options: ["de moi", "de personne", "de nous, à plusieurs"] },
+            { type: "choix", label: "Elle dépend", options: ["de moi", "d'une autre personne", "de nous, à plusieurs (la société)", "de personne"] },
             { type: "texte", label: "Deuxième chose", ligne: true },
-            { type: "choix", label: "Elle dépend", options: ["de moi", "de personne", "de nous, à plusieurs"] },
+            { type: "choix", label: "Elle dépend", options: ["de moi", "d'une autre personne", "de nous, à plusieurs (la société)", "de personne"] },
             { type: "texte", label: "Troisième chose", ligne: true },
-            { type: "choix", label: "Elle dépend", options: ["de moi", "de personne", "de nous, à plusieurs"] },
+            { type: "choix", label: "Elle dépend", options: ["de moi", "d'une autre personne", "de nous, à plusieurs (la société)", "de personne"] },
           ],
         },
         {
@@ -267,7 +267,7 @@ export const EPISODES: Record<MondeId, [Episode, Episode]> = {
         },
         {
           code: "adapter",
-          texte: "Ce qui te pèse le plus en ce moment : dans quelle colonne l'avais-tu rangé, et dans quelle colonne est-il vraiment ?",
+          texte: "Ce qui te pèse le plus : avant l'épisode, tu pensais que ça dépendait de qui ? Et maintenant ?",
           champs: [{ type: "texte", label: "Ta réponse" }],
           adapter: true,
         },

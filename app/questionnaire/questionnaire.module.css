@@ -312,3 +312,13 @@
   font-size: 13px;
   font-weight: 400;
 }
+
+/* Le rappel des sept quêtes, au-dessus de « laquelle t'appelle le plus » */
+.rappelQuetes {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

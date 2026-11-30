@@ -42,6 +42,7 @@ export function FilDuChemin({
   segments,
   suite,
   allege,
+  bonus = null,
 }: {
   mois: number;
   queteNom: string;
@@ -52,6 +53,8 @@ export function FilDuChemin({
   /** « La semaine 4 s'ouvre lundi 30 novembre. », ou null. */
   suite: { avant: string; date: string } | null;
   allege: string | null;
+  /** Le détour de la halte, en bonus : jamais numéroté, jamais compté comme une étape (retour du 29 novembre). */
+  bonus?: { titre: string; href: string } | null;
 }) {
   const ici = indexMaintenant(etapes);
   const titreSemaine = `Cette semaine : ${titre}${/[.!?…»]$/.test(titre) ? "" : "."}`;
@@ -102,6 +105,12 @@ export function FilDuChemin({
           );
         })}
       </ol>
+      {bonus ? (
+        <Link href={bonus.href} className={styles.bonus}>
+          <span className={styles.bonusMot}>En plus, si tu veux</span>
+          <span className={styles.bonusNom}>Un détour : {bonus.titre}</span>
+        </Link>
+      ) : null}
 
       <div className={styles.mois}>
         <div className={styles.segments} aria-label="Le mois en quatre semaines" role="list">

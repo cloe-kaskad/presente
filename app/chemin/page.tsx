@@ -30,6 +30,7 @@ import { candidatsEcho } from "@/lib/rituel/echo-donnees";
 import { chargerCatalogue } from "@/lib/catalogue/airtable";
 import { tirerLeFil } from "@/lib/catalogue/fil";
 import { guideDeLaSemaine } from "@/lib/catalogue/guides";
+import { detourDeLaQuete } from "@/lib/catalogue/detours";
 import { chargerCarnet } from "@/lib/semaines/carnet";
 import { exercicesDuChemin } from "@/lib/semaines/exercice";
 import { arriveeApres, semaineFaite } from "@/lib/semaines/calendrier";
@@ -123,6 +124,8 @@ export default async function MonEspace() {
   const pratiqueDeLaSemaine = cette.dansLeMois === 1 ? choix.s1.pratique : cette.dansLeMois === 3 ? choix.s3.pratique : null;
   const entreesDeLaSemaine = carnet.filter((e) => e.semaine === n);
   const filDeLaSemaine = cette.dansLeMois === 1 || cette.dansLeMois === 3 ? await tirerLeFil(quete, cette.dansLeMois, capacites[cette.dansLeMois === 1 ? 0 : 1]) : null;
+  // Semaine 2 : le détour de la quête, en bonus sous les étapes (jamais une étape).
+  const detour = cette.dansLeMois === 2 ? await detourDeLaQuete(quete, mois).catch(() => null) : null;
   const etapesSemaine = etapesDeLaSemaine({
     n,
     progression: chemin.progression,
@@ -303,6 +306,7 @@ export default async function MonEspace() {
 
       {/* Le fil d'Ariane de la semaine (brief V0.13, point 2) : à la place de la carte rouge et des cartes de semaines */}
       <FilDuChemin
+        bonus={detour ? { titre: detour.titre, href: `/semaine/${n}#detour` } : null}
         mois={mois + 1}
         queteNom={QUETE[quete].nom}
         dansLeMois={cette.dansLeMois}

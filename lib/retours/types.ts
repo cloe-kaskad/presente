@@ -53,6 +53,8 @@ export type RetourLu = {
   texte: string;
   traite: boolean;
   note: string | null;
+  /** Le lien temporaire de l'image jointe, s'il y en a une. */
+  image?: string | null;
 };
 
 const LIBELLE = Object.fromEntries(TYPES_RETOUR.map((t) => [t.id, t.label])) as Record<string, string>;
@@ -72,6 +74,7 @@ export function pourClaude(retours: RetourLu[], quand: (iso: string) => string):
         `\n${i + 1}. ${r.page_url}${r.page_titre ? ` (${r.page_titre})` : ""}, ${ou}${quoi}\n` +
         `   ${r.prenom ?? "Une testeuse"}, ${quand(r.created_at)}${ctx ? ` (${ctx})` : ""}\n` +
         `   « ${r.texte.replace(/\s+/g, " ").trim()} »` +
+        (r.image ? "\n   📎 Une image est jointe : envoie-la à Claude en capture." : "") +
         (r.note ? `\n   Note de l'équipe : ${r.note}` : "")
       );
     }),

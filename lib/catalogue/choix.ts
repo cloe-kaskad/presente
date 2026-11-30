@@ -154,6 +154,35 @@ function meilleur<T extends { id: string }>(items: T[], note: (x: T) => number, 
 
 export type ChoixContenu = { contenu: Contenu | null; capacite: string | null };
 
+/**
+ * Retours des testeuses (29 novembre) : un contenu de la semaine s'écoute ou se lit en une fois.
+ * Jamais un roman, jamais un livre entier sans chapitre désigné (ils restent dans « À lire ensuite »),
+ * jamais une émission entière (un lien vers la page d'un podcast, pas vers un épisode).
+ */
+export function convientPourUneSemaine(c: Pick<Contenu, "type" | "lien" | "entreeCourte">): boolean {
+  const type = c.type.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  if (type.includes("roman")) return false;
+  if ((type.includes("livre") || type.includes("essai")) && !c.entreeCourte?.trim()) return false;
+  return !estUneEmissionEntiere(c.lien);
+}
+
+/** Un lien vers une émission entière : Spotify « show », Apple Podcasts sans épisode, Deezer « show », page d'accueil Ausha. */
+export function estUneEmissionEntiere(lien: string | null | undefined): boolean {
+  if (!lien) return false;
+  try {
+    const u = new URL(lien);
+    const hote = u.hostname.replace(/^www\./, "");
+    const morceaux = u.pathname.split("/").filter(Boolean);
+    if (hote === "open.spotify.com") return morceaux[0] === "show";
+    if (hote === "podcasts.apple.com") return !u.searchParams.has("i");
+    if (hote === "deezer.com") return morceaux.includes("show") && !morceaux.includes("episode");
+    if (hote === "podcast.ausha.co") return morceaux.length < 2;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export function choisirContenu(catalogue: Catalogue, d: DemandeSemaine, p: ProfilChoix): ChoixContenu {
   const aEviter = racinesAEviter(p.sujetsAEviter);
   const situations = situationsDecrites(p.sesMots);
@@ -167,6 +196,7 @@ export function choisirContenu(catalogue: Catalogue, d: DemandeSemaine, p: Profi
   const sains = catalogue.contenus.filter(
     (c) =>
       !pris.has(c.id) &&
+      convientPourUneSemaine(c) &&
       !avis.auteursEcartes.some((a) => memeAuteur(a, c.auteur)) &&
       !toucheSujet(aEviter, c.aEviterSi, c.titre, c.description, c.pourquoi) &&
       !supposeAutreChose(c.supposeQue, situations),

@@ -301,3 +301,30 @@
     max-width: 860px;
   }
 }
+
+/* Le détour, en bonus sous les étapes : pas de numéro, pas de trait, rien d'inachevé. */
+.bonus {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -4px 0 18px 48px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--rose);
+  border-radius: 16px;
+  color: var(--bordeaux);
+  text-decoration: none;
+  min-height: var(--cible);
+}
+.bonus:hover .bonusNom {
+  text-decoration: underline;
+}
+.bonusMot {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rouge);
+}
+.bonusNom {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}

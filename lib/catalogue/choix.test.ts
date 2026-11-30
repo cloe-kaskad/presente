@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { choisirContenu, choisirPratique, type DemandeSemaine, type ProfilChoix } from "./choix";
+import { choisirContenu, convientPourUneSemaine, estUneEmissionEntiere, choisirPratique, type DemandeSemaine, type ProfilChoix } from "./choix";
 import { racinesAEviter, situationsDecrites, supposeAutreChose, toucheSujet } from "./filtres";
 import type { Catalogue, Contenu, Pratique } from "./types";
 
@@ -297,5 +297,22 @@ describe("l'exercice guidé de la semaine 1 (V0.12, phase de test)", () => {
   it("sans la règle, ou en semaine 3, rien ne change", () => {
     expect(choisirPratique(catalogue, s1, profil).pratique?.id).toBe("ordinaire");
     expect(choisirPratique(catalogue, { ...s3, guide: true }, profil).pratique?.id).toBe("agir");
+  });
+});
+
+describe("un contenu de la semaine se fait en une fois (retours du 29 novembre)", () => {
+  it("jamais un roman, ni un livre entier sans chapitre désigné", () => {
+    expect(convientPourUneSemaine({ type: "Roman", lien: null, entreeCourte: null })).toBe(false);
+    expect(convientPourUneSemaine({ type: "Livre", lien: null, entreeCourte: null })).toBe(false);
+    expect(convientPourUneSemaine({ type: "Livre", lien: null, entreeCourte: "Le chapitre 2" })).toBe(true);
+    expect(convientPourUneSemaine({ type: "BD", lien: null, entreeCourte: null })).toBe(true);
+    expect(convientPourUneSemaine({ type: "Podcast", lien: "https://podcast.ausha.co/sans-filtre/83-dire-non", entreeCourte: null })).toBe(true);
+  });
+  it("jamais une émission entière", () => {
+    expect(estUneEmissionEntiere("https://open.spotify.com/show/7oQCutibfqWRpShc6wremK")).toBe(true);
+    expect(estUneEmissionEntiere("https://open.spotify.com/episode/3DkQ3Cj0Xfo8IJ24ORaFpJ")).toBe(false);
+    expect(estUneEmissionEntiere("https://podcasts.apple.com/fr/podcast/x/id123")).toBe(true);
+    expect(estUneEmissionEntiere("https://podcasts.apple.com/fr/podcast/x/id123?i=1000")).toBe(false);
+    expect(estUneEmissionEntiere("https://podcast.ausha.co/ma-juste-valeur")).toBe(true);
   });
 });

@@ -22,5 +22,7 @@ describe("« Un retour ? »", () => {
     expect(t).not.toContain("Texte 2");
     expect(t).toContain("Ça ne marche pas");
     expect(pourClaude([r(2, true)], () => "")).toBe("Aucun retour à traiter.");
+    expect(pourClaude([{ ...r(3, false), image: "https://exemple.invalid/i.png" }], () => "")).toContain("📎 Une image est jointe");
+    expect(pourClaude([r(4, false)], () => "")).not.toContain("📎");
   });
 });

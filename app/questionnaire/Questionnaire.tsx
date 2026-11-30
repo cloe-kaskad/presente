@@ -15,6 +15,7 @@ import {
   QUESTION_PAS_ENCORE,
   QUESTIONS_OUVERTES,
   QUETE,
+  QUETES,
   TEMPS,
   ZOOM,
   codesDe,
@@ -372,6 +373,14 @@ function Ecran({
       <div className={styles.ecran}>
         <div className={styles.colonneTexte}>
           <Titre r={titreRef}>{QUESTION_APPELLE}</Titre>
+          {/* Les sept noms, pour s'en souvenir (retour du 29 novembre : « on ne sait pas de quoi on parle ») */}
+          <ul className={styles.rappelQuetes} aria-label="Les sept quêtes">
+            {QUETES.map((q) => (
+              <li key={q} className={styles.pastille}>
+                {QUETE[q].nom}
+              </li>
+            ))}
+          </ul>
           <p className={styles.texte}>Une quête, une phrase, une image. Tes mots nous aident à choisir.</p>
         </div>
         <div className={styles.colonneChamp}>

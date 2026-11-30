@@ -137,12 +137,12 @@ export type QuestionOuverteId = (typeof QUESTIONS_OUVERTES)[number]["id"];
 // ---------------------------------------------------------------------------
 
 export const CURSEUR_ENVIE = {
-  question: "Mon envie d'y aller maintenant",
+  question: "Envie de travailler ça maintenant ?",
   gauche: "Pas maintenant",
-  droite: "C'est le moment",
+  droite: "Oui, c'est le moment",
 };
 
-export const QUESTION_APPELLE = "Laquelle t'appelle le plus, et pourquoi ?";
+export const QUESTION_APPELLE = "Parmi les sept quêtes, laquelle t'appelle le plus, et pourquoi ?";
 
 // ---------------------------------------------------------------------------
 // Partie 3 : le zoom

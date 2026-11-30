@@ -135,7 +135,8 @@ export function SemaineMonde({
       ) : null}
 
       {/* Le détour : sous l'épisode et ses questions, jamais au-dessus. */}
-      {detour && etape >= 2 ? <Detour detour={detour} /> : null}
+      {/* Toujours visible sous l'épisode : Mon chemin y mène en bonus (retour du 29 novembre). */}
+      {detour ? <Detour detour={detour} /> : null}
 
       {/* 4. Semaine 4 : le palier */}
       {avecPalier && etape >= 3 && palier ? (

@@ -20,6 +20,8 @@ const DETOURS = {
   audio: "fld5s3AgGTl6sUkwA",
   duree: "fldrlBBQrYwuKxTt1",
   voix: "fld3E40kUH9A1GgZf",
+  lien: "flduhmNsdt0zjwUJC",
+  integral: "fld7STDzQwHW8N4Ez",
 } as const;
 
 export type Detour = {
@@ -32,6 +34,10 @@ export type Detour = {
   audio: string | null;
   duree: number | null;
   synthese: boolean;
+  /** Où lire le texte de l'autrice en entier (site officiel gratuit, ou librairie), s'il y en a un. */
+  lien: string | null;
+  /** Le texte entier, seulement s'il est libre de droits (dans notre traduction). */
+  integral: string;
 };
 
 const texte = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -64,6 +70,8 @@ export async function detourDeLaQuete(quete: QueteId, mois: number): Promise<Det
       audio: /^[a-z0-9][a-z0-9._-]*\.(m4a|mp3|ogg|wav|aac)$/i.test(fichier) ? `/audio/detours/${fichier}` : null,
       duree: typeof f[DETOURS.duree] === "number" ? (f[DETOURS.duree] as number) : null,
       synthese: choix(f[DETOURS.voix]) !== "Cloé" && choix(f[DETOURS.voix]) !== "Autre voix humaine",
+      lien: /^https:\/\//.test(texte(f[DETOURS.lien])) ? texte(f[DETOURS.lien]) : null,
+      integral: texte(f[DETOURS.integral]),
     };
   } catch {
     // Le détour est un plus : s'il ne se charge pas, la semaine s'affiche sans lui.

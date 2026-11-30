@@ -244,7 +244,7 @@ export const EPISODES: Record<MondeId, [Episode, Episode]> = {
       },
       formeApres: "le tri",
       apres: [
-        { code: "curseur", texte: "Le même curseur, après l'écoute.", champs: [curseurChoisie] },
+        // Le curseur n'est plus redemandé après l'écoute (retour de Cloé, 29 novembre ; à voir sur les autres haltes).
         {
           code: "tri",
           texte: "Prends trois choses qui te pèsent en ce moment. Range chacune dans sa colonne.",

@@ -22,6 +22,7 @@ const DETOURS = {
   voix: "fld3E40kUH9A1GgZf",
   lien: "flduhmNsdt0zjwUJC",
   integral: "fld7STDzQwHW8N4Ez",
+  pourquoi: "fldhs643g4t5krvRN",
 } as const;
 
 export type Detour = {
@@ -38,6 +39,8 @@ export type Detour = {
   lien: string | null;
   /** Le texte entier, seulement s'il est libre de droits (dans notre traduction). */
   integral: string;
+  /** Pourquoi ce détour compte, et ce qu'on trouvera dans le texte (affiché en premier). */
+  pourquoi: string;
 };
 
 const texte = (v: unknown) => (typeof v === "string" ? v.trim() : "");
@@ -72,6 +75,7 @@ export async function detourDeLaQuete(quete: QueteId, mois: number): Promise<Det
       synthese: choix(f[DETOURS.voix]) !== "Cloé" && choix(f[DETOURS.voix]) !== "Autre voix humaine",
       lien: /^https:\/\//.test(texte(f[DETOURS.lien])) ? texte(f[DETOURS.lien]) : null,
       integral: texte(f[DETOURS.integral]),
+      pourquoi: texte(f[DETOURS.pourquoi]),
     };
   } catch {
     // Le détour est un plus : s'il ne se charge pas, la semaine s'affiche sans lui.

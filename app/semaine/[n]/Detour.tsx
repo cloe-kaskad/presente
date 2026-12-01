@@ -14,19 +14,24 @@ export type DetourAffiche = {
   synthese: boolean;
   lien: string | null;
   integral: string;
+  pourquoi: string;
 };
 
 /** « de Virginia Woolf », « d'Annie Ernaux ». */
 const deLAutrice = (nom: string) => (/^[aeiouyàâéèêëîïôûh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
-/** Un lien de librairie mène au livre, pas au texte. */
-const estUneLibrairie = (url: string) => /placedeslibraires|leslibraires|librairie/i.test(url);
+const paragraphes = (t: string) => t.split(/\n\s*\n/).filter(Boolean);
 
-/** Le détour : un plus dans la halte. L'épisode d'abord, le texte replié. Rien d'obligatoire, aucune étape. */
+/**
+ * Le détour : un plus dans la halte, rien d'obligatoire, aucune étape.
+ * Retour de Cloé (1er décembre) : d'abord pourquoi ce détour et ce qu'on trouvera dans le texte ; puis le texte
+ * de l'autrice en entier, une seule proposition ; puis, pour aller plus loin, l'épisode qui l'explique.
+ */
 export function Detour({ detour }: { detour: DetourAffiche }) {
-  const [ouvert, setOuvert] = useState(!detour.audio);
   const [entier, setEntier] = useState(false);
-  const minutes = Math.max(1, Math.round(detour.integral.split(/\s+/).length / 200));
-  const paragraphes = detour.texte.split(/\n\s*\n/).filter(Boolean);
+  const minutes = detour.integral ? Math.max(1, Math.round(detour.integral.split(/\s+/).length / 200)) : null;
+  const deElle = deLAutrice(detour.autrice || "l'autrice");
+  // Ni texte entier ni lien : on garde notre texte court, pour ne pas laisser le détour vide.
+  const sansTexteEntier = !detour.integral && !detour.lien;
   return (
     <section className={styles.detour} aria-labelledby="detour">
       <div className={styles.detourTete}>
@@ -38,52 +43,29 @@ export function Detour({ detour }: { detour: DetourAffiche }) {
       <h2 id="detour" className={styles.detourTitre}>
         {detour.titre}
       </h2>
-      {detour.phrase ? <p className={styles.detourPhrase}>{detour.phrase}</p> : null}
-      {detour.audio ? (
-        <div className={styles.detourLecteur}>
-          <span className={styles.detourEcouter}>Écouter l&apos;épisode{detour.duree ? ` · ${detour.duree} minutes` : ""}</span>
-          <audio controls preload="none" src={detour.audio} />
-          {detour.synthese ? (
-            <span className={styles.detourNote}>Épisode généré avec une voix de synthèse, à partir de textes choisis par Présente !.</span>
-          ) : null}
+
+      {/* 1. Pourquoi ce détour, et ce qu'on trouvera dans le texte */}
+      {detour.pourquoi ? (
+        <div className={styles.detourPourquoi}>
+          {paragraphes(detour.pourquoi).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
         </div>
+      ) : detour.phrase ? (
+        <p className={styles.detourPhrase}>{detour.phrase}</p>
       ) : null}
-      {detour.texte ? (
-        <>
-          {ouvert ? (
-            <div className={styles.detourTexte}>
-              {paragraphes.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-              {detour.autrice ? (
-                <span className={styles.detourSource}>
-                  D&apos;après {detour.autrice}
-                  {detour.source ? `, ${detour.source}` : ""}.
-                </span>
-              ) : null}
-            </div>
-          ) : null}
-          {detour.audio ? (
-            <button type="button" className={styles.detourLien} onClick={() => setOuvert(!ouvert)} aria-expanded={ouvert}>
-              {ouvert ? "Replier le texte" : "Lire le texte (2 minutes)"}
-            </button>
-          ) : null}
-        </>
-      ) : null}
-      {/* Le texte de l'autrice elle-même (retour du 29 novembre : « je veux la lire, elle ») */}
+
+      {/* 2. Le texte de l'autrice, en entier : la seule proposition de lecture */}
       {detour.integral ? (
         <>
-          <button type="button" className={styles.detourLien} onClick={() => setEntier(!entier)} aria-expanded={entier}>
-            {entier ? "Replier son texte" : `Lire le texte ${deLAutrice(detour.autrice)} en entier (${minutes} minutes)`}
+          <button type="button" className={`bouton ${styles.detourBouton}`} onClick={() => setEntier(!entier)} aria-expanded={entier}>
+            {entier ? "Replier le texte" : `Lire le texte ${deElle} · ${minutes} minutes`}
           </button>
           {entier ? (
             <div className={`${styles.detourTexte} ${styles.detourIntegral}`}>
-              {detour.integral
-                .split(/\n\s*\n/)
-                .filter(Boolean)
-                .map((p, i) => (
-                  <p key={i}>{p}</p>
-                ))}
+              {paragraphes(detour.integral).map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
               <span className={styles.detourSource}>
                 {detour.autrice}
                 {detour.source ? `, ${detour.source}` : ""}.
@@ -92,9 +74,36 @@ export function Detour({ detour }: { detour: DetourAffiche }) {
           ) : null}
         </>
       ) : detour.lien ? (
-        <a href={detour.lien} target="_blank" rel="noopener noreferrer" className={styles.detourLien}>
-          {estUneLibrairie(detour.lien) ? "Trouver son livre en librairie" : `Lire le texte ${deLAutrice(detour.autrice)} en entier`} ›
+        <a href={detour.lien} target="_blank" rel="noopener noreferrer" className={`bouton ${styles.detourBouton}`}>
+          Lire le texte {deElle} ›
         </a>
+      ) : sansTexteEntier && detour.texte ? (
+        <div className={styles.detourTexte}>
+          {paragraphes(detour.texte).map((p, i) => (
+            <p key={i}>{p}</p>
+          ))}
+          {detour.autrice ? (
+            <span className={styles.detourSource}>
+              D&apos;après {detour.autrice}
+              {detour.source ? `, ${detour.source}` : ""}.
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* 3. Pour aller plus loin : l'épisode qui explique le texte */}
+      {detour.audio ? (
+        <div className={styles.detourLecteur}>
+          <span className={styles.detourEcouter}>Pour aller plus loin</span>
+          <p className={styles.detourExplique}>
+            Un épisode{detour.duree ? ` de ${detour.duree} minutes` : ""} qui explique le texte {deElle}, pour mieux le comprendre et le garder avec
+            toi. À écouter après ta lecture, ou à la place si tu n&apos;as pas le temps de lire.
+          </p>
+          <audio controls preload="none" src={detour.audio} />
+          {detour.synthese ? (
+            <span className={styles.detourNote}>Épisode généré avec une voix de synthèse, à partir de textes choisis par Présente !.</span>
+          ) : null}
+        </div>
       ) : null}
     </section>
   );

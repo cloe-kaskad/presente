@@ -550,3 +550,19 @@
   padding-left: 16px;
   max-width: 62ch;
 }
+
+/* Le détour, dans l'ordre : pourquoi, le texte, puis l'épisode pour aller plus loin */
+.detourPourquoi p {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.detourBouton {
+  align-self: flex-start;
+  text-decoration: none;
+}
+.detourExplique {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}

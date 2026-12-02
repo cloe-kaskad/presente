@@ -1,4 +1,5 @@
 import "server-only";
+import { sourceAutorisee } from "./sources";
 import { apercuDuLien } from "@/lib/catalogue/apercu";
 import { lireTable } from "@/lib/catalogue/airtable";
 import { plusJours } from "./citations";
@@ -71,7 +72,7 @@ export async function articleDuJour(aujourdhui: string): Promise<Article | null>
         source: texte(r.fields[ARTICLE.source]),
         regard: texte(r.fields[ARTICLE.regard]) || null,
       }))
-      .filter((x) => x.titre && x.lien && x.date && x.date <= aujourdhui && x.date >= debut)
+      .filter((x) => x.titre && x.lien && sourceAutorisee(x.lien) && x.date && x.date <= aujourdhui && x.date >= debut)
       .sort((x, y) => (x.date < y.date ? 1 : -1))[0];
     if (!a) return null;
     const apercu = await apercuDuLien(a.lien);

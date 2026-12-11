@@ -1,0 +1,25 @@
+/* Présente ! : palette v2 (Cloé et Stéphanie). Se charge APRÈS tokens.css et remplace ses couleurs.
+   Six couleurs données : bordeaux #49111e, beige #f0efea, rose #f9d1d9, orange #fa6f34, bleu #bfd5ed, blanc #ffffff.
+   Les autres valeurs sont dérivées de ces six (plus profondes, plus claires, filets). */
+:root, [data-theme="light"] {
+  --surface: #f0efea;
+  --surface-raised: #ffffff;
+  --ink: #49111e;
+  --ink-muted: #6b4a52;
+  --line: #ded6d0;
+  --line-strong: #8a6a72;
+  --brand: #49111e;
+  --on-brand: #f0efea;
+  --brand-deep: #360c16;
+  --on-brand-deep: #f0efea;
+  --accent-text: #7a2236;
+  --sky: #bfd5ed;
+  --on-sky: #49111e;
+  --sky-soft: #e1ebf6;
+  --orange: #fa6f34;
+  --on-orange: #49111e;
+  --pink: #f9d1d9;
+  --pink-soft: #fce8ec;
+  --on-pink: #49111e;
+  --focus: #49111e;
+}

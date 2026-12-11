@@ -15,7 +15,8 @@ Statut : **brouillon**. Les écrans qui dépendent de la planche des manques ne 
 1. Les feuilles de style de la charte remplacent celles du site. Toute couleur, taille ou ombre écrite en dur dans les fichiers `*.module.css` disparaît au profit des variables de `tokens.css`.
 2. Les classes `pr-*` de `bundle.css` sont reprises telles quelles. Pas de nouvelle classe qui imite un composant de la charte.
 3. Les images de papeterie (pinces, feuilles) ne sont pas dans le dépôt, car leur licence reste à vérifier. Elles sont à demander à Cloé avant d'en afficher une.
-4. Les photographies ne sont pas fournies : garder un emplacement neutre (`sky-soft` et une légende), comme sur les maquettes.
+4. Les photographies ne sont pas fournies : garder un emplacement neutre (`pink-soft` et une légende), comme sur les maquettes.
+5. **Décision de Cloé : le rose remplace le bleu.** Le second ton de la marque est le rose, en deux tons : `pink` pour les bandes, la réponse choisie et le bloc citation, `pink-soft` pour les fonds doux et les emplacements de photo. Le bleu (`sky`, `sky-soft`) prend la place du rose comme accent : une note par écran au plus. La charte met encore le bleu dans `pr-band--sky`, `pr-choice[aria-pressed="true"]`, `.pr-split__quote` et `.pr-hero` : surcharger ces quatre-là avec les variables roses, comme sur les maquettes (ou demander à Stéphanie de mettre à jour la charte).
 
 ## Écrans dessinés et prêts
 

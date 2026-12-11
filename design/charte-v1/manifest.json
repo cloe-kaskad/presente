@@ -1,0 +1,262 @@
+{
+  "manifestVersion": 3,
+  "name": "Présente ! - Charte visuelle",
+  "namespace": "Presente",
+  "files": [
+    "assets/Papeterie/README.md",
+    "assets/Papier/README.md",
+    "components/Band/README.md",
+    "components/Button/README.md",
+    "components/Clip/README.md",
+    "components/Field/README.md",
+    "components/Hero/README.md",
+    "components/Note/README.md",
+    "components/Question/README.md",
+    "components/Sheet/README.md",
+    "components/Split/README.md",
+    "components/Tag/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Band",
+      "group": "Surfaces",
+      "summary": "La bande est la section pleine largeur qui structure une page : un fond de couleur, un contenu calé dans layout-max."
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Le bouton déclenche une action : une seule action principale par écran, en pr-btn--brand."
+    },
+    {
+      "name": "Clip",
+      "group": "Surfaces",
+      "summary": "La pince tient une note comme sur un bureau : une photographie détourée de pince à dossier posée sur le bord haut de la note."
+    },
+    {
+      "name": "Field",
+      "group": "Questionnement",
+      "summary": "Le champ recueille un texte libre : réponse longue, prénom, e-mail."
+    },
+    {
+      "name": "Hero",
+      "group": "Surfaces",
+      "summary": "L'ouverture de la page : une photographie en plein cadre et, posée dessus, une carte à coins coupés qui porte le titre, une phrase et un champ e-mail."
+    },
+    {
+      "name": "Note",
+      "group": "Surfaces",
+      "summary": "La note est un rectangle posé sur la feuille, légèrement incliné, qui porte un conseil, une consigne ou une citation courte."
+    },
+    {
+      "name": "Question",
+      "group": "Questionnement",
+      "summary": "La question présente une interrogation à la participante, avec des choix de réponse."
+    },
+    {
+      "name": "Sheet",
+      "group": "Surfaces",
+      "summary": "La feuille est une page de papier posée sur la page : une image détourée qui porte ses bords, son ruban ou ses perforations, avec du texte écrit dessus."
+    },
+    {
+      "name": "Split",
+      "group": "Surfaces",
+      "summary": "Une moitié photographie, une moitié citation, bord à bord."
+    },
+    {
+      "name": "Tag",
+      "group": "Surfaces",
+      "summary": "L'étiquette nomme un thème : un mot court dans une pilule en contour, précédé d'un \"+\"."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Papeterie",
+      "tile": "l",
+      "order": [
+        "pince-blanche.png",
+        "pince-chromee.png",
+        "pince-double-noire.png",
+        "pince-rouge.png",
+        "trombone-argent.png",
+        "trombone-sombre.png",
+        "pince-pastel-bleue.webp",
+        "pince-pastel-rose.webp",
+        "pince-metal-large.webp"
+      ],
+      "files": [
+        {
+          "path": "assets/Papeterie/pince-blanche.png",
+          "id": "23e45d83220110efe35ee89d5508fba1"
+        },
+        {
+          "path": "assets/Papeterie/pince-chromee.png",
+          "id": "f9a1547d20f4cf498f86bf6f934243dd"
+        },
+        {
+          "path": "assets/Papeterie/pince-double-noire.png",
+          "id": "09a3167dffffd5b6047b66c07ea9f2bb"
+        },
+        {
+          "path": "assets/Papeterie/pince-rouge.png",
+          "id": "bddc817c6d0ca1259b71e093492545be"
+        },
+        {
+          "path": "assets/Papeterie/trombone-argent.png",
+          "id": "dacb133c093b3164988d5e8d9baf4f1b"
+        },
+        {
+          "path": "assets/Papeterie/trombone-sombre.png",
+          "id": "bb4834be80065200f7c1582145eda1f8"
+        },
+        {
+          "path": "assets/Papeterie/pince-pastel-bleue.webp",
+          "id": "88438695abb510739197f494ce58ec3c"
+        },
+        {
+          "path": "assets/Papeterie/pince-pastel-rose.webp",
+          "id": "fc0004c59ae1f7c836f133105c938174"
+        },
+        {
+          "path": "assets/Papeterie/pince-metal-large.webp",
+          "id": "b697535fb4709e377af2885a94f3cd71"
+        }
+      ]
+    },
+    {
+      "name": "Papier",
+      "tile": "l",
+      "order": [
+        "feuille-quadrillee-ruban.webp",
+        "feuille-quadrillee-dechiree.webp",
+        "feuille-quadrillee-dessinee.webp",
+        "note-lignee-ruban-rose.webp",
+        "texture-papier-creme.jpg",
+        "texture-papier-gris.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Papier/feuille-quadrillee-ruban.webp",
+          "id": "8a2eb5b6d0b07ac92603af67b71ce202"
+        },
+        {
+          "path": "assets/Papier/feuille-quadrillee-dechiree.webp",
+          "id": "4da4bb3ba2d5bd9ee4bfc50287b529dc"
+        },
+        {
+          "path": "assets/Papier/feuille-quadrillee-dessinee.webp",
+          "id": "9a252d456ce302b021ea570bbd96282f"
+        },
+        {
+          "path": "assets/Papier/note-lignee-ruban-rose.webp",
+          "id": "d487b03d9253d176198209686a868391"
+        },
+        {
+          "path": "assets/Papier/texture-papier-creme.jpg",
+          "id": "58bbd0195ec54b74ec1dbeb96dde3dea"
+        },
+        {
+          "path": "assets/Papier/texture-papier-gris.jpg",
+          "id": "5dd9a0e27fd239fbb373f0d5a46c805d"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Papeterie/pince-blanche.png": {
+        "store": "blob",
+        "id": "23e45d83220110efe35ee89d5508fba1",
+        "bytes": 63910,
+        "type": "image/png"
+      },
+      "assets/Papeterie/pince-chromee.png": {
+        "store": "blob",
+        "id": "f9a1547d20f4cf498f86bf6f934243dd",
+        "bytes": 96860,
+        "type": "image/png"
+      },
+      "assets/Papeterie/pince-double-noire.png": {
+        "store": "blob",
+        "id": "09a3167dffffd5b6047b66c07ea9f2bb",
+        "bytes": 94528,
+        "type": "image/png"
+      },
+      "assets/Papeterie/pince-metal-large.webp": {
+        "store": "blob",
+        "id": "b697535fb4709e377af2885a94f3cd71",
+        "bytes": 19540,
+        "type": "image/webp"
+      },
+      "assets/Papeterie/pince-pastel-bleue.webp": {
+        "store": "blob",
+        "id": "88438695abb510739197f494ce58ec3c",
+        "bytes": 34812,
+        "type": "image/webp"
+      },
+      "assets/Papeterie/pince-pastel-rose.webp": {
+        "store": "blob",
+        "id": "fc0004c59ae1f7c836f133105c938174",
+        "bytes": 34852,
+        "type": "image/webp"
+      },
+      "assets/Papeterie/pince-rouge.png": {
+        "store": "blob",
+        "id": "bddc817c6d0ca1259b71e093492545be",
+        "bytes": 71504,
+        "type": "image/png"
+      },
+      "assets/Papeterie/trombone-argent.png": {
+        "store": "blob",
+        "id": "dacb133c093b3164988d5e8d9baf4f1b",
+        "bytes": 136695,
+        "type": "image/png"
+      },
+      "assets/Papeterie/trombone-sombre.png": {
+        "store": "blob",
+        "id": "bb4834be80065200f7c1582145eda1f8",
+        "bytes": 132103,
+        "type": "image/png"
+      },
+      "assets/Papier/feuille-quadrillee-dechiree.webp": {
+        "store": "blob",
+        "id": "4da4bb3ba2d5bd9ee4bfc50287b529dc",
+        "bytes": 201556,
+        "type": "image/webp"
+      },
+      "assets/Papier/feuille-quadrillee-dessinee.webp": {
+        "store": "blob",
+        "id": "9a252d456ce302b021ea570bbd96282f",
+        "bytes": 53892,
+        "type": "image/webp"
+      },
+      "assets/Papier/feuille-quadrillee-ruban.webp": {
+        "store": "blob",
+        "id": "8a2eb5b6d0b07ac92603af67b71ce202",
+        "bytes": 176198,
+        "type": "image/webp"
+      },
+      "assets/Papier/note-lignee-ruban-rose.webp": {
+        "store": "blob",
+        "id": "d487b03d9253d176198209686a868391",
+        "bytes": 159392,
+        "type": "image/webp"
+      },
+      "assets/Papier/texture-papier-creme.jpg": {
+        "store": "blob",
+        "id": "58bbd0195ec54b74ec1dbeb96dde3dea",
+        "bytes": 284496,
+        "type": "image/jpeg"
+      },
+      "assets/Papier/texture-papier-gris.jpg": {
+        "store": "blob",
+        "id": "5dd9a0e27fd239fbb373f0d5a46c805d",
+        "bytes": 668102,
+        "type": "image/jpeg"
+      }
+    },
+    "blobBytesUsed": 2228440
+  }
+}

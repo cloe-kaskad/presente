@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil, avant l'inscription</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/b3a06944460b4551a0c015c1c3e0bf91">
+<link rel="stylesheet" href="/_blob/ae10f9897ac7c0efaefa466a898771fa">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@500;600&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-text)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div style="width: 390px; height: 3260px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans)">
+  <header style="display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6) var(--space-4)">
+    <span class="h1">Présente !</span>
+    <div style="display: flex; gap: var(--space-2)">
+      <a class="pr-btn pr-btn--line" href="#">Me connecter</a>
+      <a class="pr-btn pr-btn--brand" href="#">Commencer</a>
+    </div>
+  </header>
+  <section class="pr-hero" style="min-height: 620px; padding: var(--space-12) var(--space-4)">
+    <div data-picture-slot class="pr-hero__img" style="position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: var(--space-8); box-sizing: border-box; background: var(--sky-soft); color: var(--on-sky); font: var(--text-caption)">Photographie d'ouverture</div>
+    <div class="pr-hero__card pr-cut">
+      <h1 class="h2">Trois mois, trois <em>quêtes</em>, un chemin</h1>
+      <p>Présente ! est le parcours de Liberté, Chérie ! : chaque semaine, un contenu et une pratique.</p>
+      <div class="pr-field">
+        <label for="mail">Ton adresse e-mail</label>
+        <input class="pr-input" id="mail" type="email">
+        <small>Pour recevoir la date de la prochaine promotion.</small>
+      </div>
+      <a class="pr-btn pr-btn--line" href="#" style="margin-top: var(--space-4)">Envoyer</a>
+    </div>
+  </section>
+  <section class="pr-band pr-band--deep" style="padding: var(--space-12) var(--space-4)">
+    <div class="pr-band__in" style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: var(--space-6); text-align: center">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; align-self: stretch">
+          <span class="pr-tag">+ Argent</span>
+          <span class="pr-tag" style="margin-top: var(--space-4)">+ Voix</span>
+        </div>
+        <h2 class="h1">Quatre quêtes pour <em>commencer</em></h2>
+        <div style="display: flex; justify-content: space-around; align-items: flex-start; align-self: stretch">
+          <span class="pr-tag" style="margin-top: var(--space-3)">+ Émotions</span>
+          <span class="pr-tag">+ Liens</span>
+        </div>
+        <p class="body-lg" style="margin: 0">Tu réponds à un questionnaire. Il trace ton chemin : trois quêtes, une par mois.</p>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <div style="padding: var(--space-6) 0; border-top: 1px solid var(--on-brand-deep)">
+          <h3 class="h3" style="margin: 0 0 var(--space-2)">Chaque semaine</h3>
+          <p class="body" style="margin: 0">Un contenu à écouter ou à lire, et une pratique de trente minutes. Une heure en tout.</p>
+        </div>
+        <div style="padding: var(--space-6) 0; border-top: 1px solid var(--on-brand-deep)">
+          <h3 class="h3" style="margin: 0 0 var(--space-2)">Chaque mois</h3>
+          <p class="body" style="margin: 0">Un bilan, et une copine de voyage qui avance sur la même quête que toi.</p>
+        </div>
+        <div style="padding: var(--space-6) 0; border-top: 1px solid var(--on-brand-deep)">
+          <h3 class="h3" style="margin: 0 0 var(--space-2)">Au bout de trois mois</h3>
+          <p class="body" style="margin: 0">Trois pierres posées, et le questionnaire refait pour voir ce qui a bougé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="pr-split" style="grid-template-columns: minmax(0, 1fr)">
+    <div class="pr-split__photo" style="min-height: 300px">
+      <div data-picture-slot style="position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--sky-soft); color: var(--on-sky); font: var(--text-caption)">Photographie</div>
+    </div>
+    <div class="pr-split__quote" style="padding: var(--space-12) var(--space-6)">
+      <blockquote>Plus d'un 25-39 ans sur trois se sent <em>seul</em>.</blockquote>
+      <cite>Fondation de France, 2025</cite>
+    </div>
+  </section>
+  <section class="pr-band pr-band--paper" style="padding: var(--space-12) var(--space-4)">
+    <div class="pr-band__in" style="display: flex; flex-direction: column; gap: var(--space-8)">
+      <h2 class="h1">Deux façons de <em>marcher</em></h2>
+      <div style="display: flex; flex-direction: column">
+        <div style="padding: var(--space-6) 0; border-top: 1px solid var(--line)">
+          <h3 class="h3" style="margin: 0 0 var(--space-2)">Le chemin en ligne, 75 €</h3>
+          <p class="body" style="margin: 0">Trois mois, soit 25 € par mois.</p>
+        </div>
+        <div style="padding: var(--space-6) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+          <h3 class="h3" style="margin: 0 0 var(--space-2)">Le chemin hybride, 117 €</h3>
+          <p class="body" style="margin: 0">Le même chemin, avec le carnet, le porte-clé et une place à un cercle à Paris.</p>
+        </div>
+      </div>
+      <div class="pr-note pr-note--pink pr-note--right">
+        <h3>La promotion fondatrice</h3>
+        <p>Elle ouvre en prévente au festival Liberté, Chérie !, le 14 février 2027.</p>
+      </div>
+    </div>
+  </section>
+  <footer class="pr-band pr-band--brand" style="padding: var(--space-12) var(--space-4); flex-grow: 1">
+    <div class="pr-band__in" style="display: flex; flex-direction: column; gap: var(--space-4)">
+      <span class="h2">Présente !</span>
+      <p class="small" style="margin: 0">Le parcours de Liberté, Chérie !</p>
+      <a class="pr-btn pr-btn--line" href="#" style="align-self: flex-start">Voir les dates</a>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":3260}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

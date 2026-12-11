@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Questionnaire, une question</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="/_blob/b3a06944460b4551a0c015c1c3e0bf91">
+<link rel="stylesheet" href="/_blob/ae10f9897ac7c0efaefa466a898771fa">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@500;600&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-text)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--surface); color: var(--ink); font-family: var(--font-sans)">
+  <header class="pr-band pr-band--deep" style="padding: var(--space-6) var(--space-4)">
+    <div class="pr-band__in" style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-4)">
+      <span class="h2">Présente !</span>
+      <a class="pr-btn pr-btn--line" href="#">Quitter</a>
+    </div>
+  </header>
+  <main class="pr-band pr-band--paper" style="padding: var(--space-12) var(--space-4); flex-grow: 1; display: flex; flex-direction: column; gap: var(--space-8)">
+    <div class="pr-question">
+      <span class="pr-label">Question 4 sur 12</span>
+      <p class="pr-question__text">Quand on te demande ce que tu veux, tu réponds quoi ?</p>
+      <div class="pr-choices">
+        <button type="button" class="pr-choice" aria-pressed="false">Je le sais tout de suite</button>
+        <button type="button" class="pr-choice" aria-pressed="true">Je demande d'abord aux autres</button>
+        <button type="button" class="pr-choice" aria-pressed="false">Je réponds ce qui arrange</button>
+        <button type="button" class="pr-choice" aria-pressed="false">Je ne sais plus très bien</button>
+      </div>
+    </div>
+    <p class="small" style="margin: 0; color: var(--ink-muted)">Il n'y a pas de bonne réponse. Prends celle qui te ressemble aujourd'hui.</p>
+    <div style="display: flex; justify-content: space-between; gap: var(--space-2); margin-top: auto">
+      <a class="pr-btn pr-btn--line" href="#">Revenir</a>
+      <a class="pr-btn pr-btn--brand" href="#">Continuer</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

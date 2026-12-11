@@ -1,0 +1,33 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+html,body{margin:0;background:var(--surface)}
+.cover{position:relative;width:960px;height:300px;overflow:hidden;background:var(--surface)}
+svg{position:absolute;inset:0}
+.b{rx:var(--radius-sm)}
+.sky{fill:var(--sky)} .brand{fill:var(--brand)} .pink{fill:var(--pink)} .orange{fill:var(--orange)} .fern{fill:var(--fern)}
+.rule{stroke:var(--ink);stroke-width:1;opacity:.28}
+.txt{position:absolute;left:32px;bottom:32px;max-width:440px}
+h1{margin:0;font:400 68px/.98 var(--font-serif);letter-spacing:-0.02em;color:var(--ink)}
+p{margin:var(--space-3) 0 0;font:400 14px/22px var(--font-sans);color:var(--ink-muted)}
+</style></head>
+<body>
+<div class="cover">
+<svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+<!-- Blocs : sky 272x192, brand 216x248, pink 192x124, orange 96x68, fern 120x68 (pas de 8 / space-8), tous en radius-sm, sky et brand débordent en haut, brand et ink à droite, pink et red en bas.
+     Disposition : pile de feuilles décalées, un grand bloc ciel et un bordeaux en tête, le rose en dessous à gauche, l'orange et le vert fern en pied.
+     Motif : quelques filets de cahier (3 lignes horizontales, ligne de base) car la charte est éditoriale, posée sur papier, et dit "pas d'ornement".
+     Échelles : space-8 pour les modules, radius-sm pour les angles, name à 68px pour tenir dans 440px. -->
+<rect class="b sky" x="480" y="-8" width="272" height="192"/>
+<rect class="b brand" x="752" y="-8" width="216" height="248"/>
+<rect class="b pink" x="560" y="184" width="192" height="124"/>
+<rect class="b orange" x="752" y="240" width="96" height="68"/>
+<rect class="b fern" x="848" y="240" width="120" height="68"/>
+<line class="rule" x1="480" y1="64" x2="960" y2="64"/>
+<line class="rule" x1="480" y1="128" x2="960" y2="128"/>
+<line class="rule" x1="480" y1="212" x2="960" y2="212"/>
+</svg>
+<div class="txt"><h1>Présente !</h1><p>L'école de Liberté, Chérie !</p></div>
+</div>
+</body></html>

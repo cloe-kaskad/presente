@@ -1,0 +1,178 @@
+/* Présente ! - Charte visuelle — generated from tokens.json */
+:root, [data-theme="light"] {
+  --surface: #f2efea; /* Fond de page, la feuille, en beige clair. Le texte courant s'y lit en ink (15:1 en clair, 17:1 en sombre). */
+  --surface-raised: #ffffff; /* Blanc : notes, champs de saisie, cartes posées sur surface. Texte en ink. */
+  --ink: #3d011d; /* Texte principal et filets forts sur surface et surface-raised. Jamais sur brand, orange, fern, pink ou sky : utiliser leur on-*. */
+  --ink-muted: #6b4a57; /* Texte secondaire (aides, légendes, métadonnées) sur surface et surface-raised uniquement. */
+  --line: #ddd5cc; /* Filets décoratifs d'1px et quadrillage du papier. Ne porte aucune information : pour une bordure de champ, utiliser line-strong. */
+  --line-strong: #8a6a77; /* Bordures de champs et de choix de réponse (4:1 au moins sur surface et surface-raised). */
+  --brand: #3d011d; /* Scarlet, bordeaux profond, la couleur dominante : grandes bandes, bouton principal. Texte dessus : on-brand. */
+  --on-brand: #f2efea; /* Texte sur brand (15:1 en clair, 7,5:1 en sombre). */
+  --brand-deep: #2a0014; /* Scarlet plus profond (dérivé de la palette) pour les ouvertures de page, le pied de page et le survol du bouton. Texte dessus : on-brand-deep. */
+  --on-brand-deep: #f2efea; /* Texte sur brand-deep (16:1). */
+  --accent-text: #6a1534; /* Liens et mots mis en avant dans le texte, sur surface et surface-raised. */
+  --sky: #9ea3bf; /* Cornflower, gris-bleu, deuxième ton de la marque : bandes pleine largeur, notes, fond de réponse sélectionnée. Texte dessus : on-sky. */
+  --on-sky: #3d011d; /* Texte sur sky et sky-soft (7:1 sur sky). */
+  --sky-soft: #dadce8; /* Cornflower éclairci (dérivé de la palette), pour un second bloc bleu à côté de sky : bande douce, note. Texte dessus : on-sky. */
+  --orange: #d05b25; /* Poinsettia, orange d'accent : un seul bloc ou bouton par écran. Texte dessus : on-orange. Sur surface il tient 3,5:1 : le réserver aux fonds et aux textes de 24px et plus. */
+  --on-orange: #240010; /* Texte sur orange (4,8:1). */
+  --pink: #f6bde8; /* Macaroon, rose d'accent : notes, étiquettes, mot souligné. Texte dessus : on-pink. */
+  --pink-soft: #fadff3; /* Macaroon éclairci (dérivé de la palette) pour une note ou une bande douce. Texte dessus : on-pink. */
+  --on-pink: #3d011d; /* Texte sur pink et pink-soft (11:1). */
+  --fern: #6e540a; /* Fern, vert olive : une bande ou une note par page, pour rompre avec le bordeaux et le bleu. Texte dessus : on-fern. */
+  --on-fern: #f2efea; /* Texte sur fern (6:1). */
+  --focus: #3d011d; /* Anneau de focus clavier, 3px plein, au moins 3:1 sur surface, sky et pink. */
+  --shadow-note: 0 1px 1px rgba(42, 10, 22, 0.12), 0 14px 28px -14px rgba(42, 10, 22, 0.45); /* Notes posées sur la feuille. Seule ombre du système. */
+}
+[data-theme="dark"] {
+  --surface: #1c000d;
+  --surface-raised: #3d011d;
+  --ink: #f2efea;
+  --ink-muted: #c9b3bd;
+  --line: #5a2a40;
+  --line-strong: #a07c8c;
+  --brand: #8c2347;
+  --on-brand: #f2efea;
+  --brand-deep: #2a0014;
+  --on-brand-deep: #f2efea;
+  --accent-text: #f6bde8;
+  --sky: #9ea3bf;
+  --on-sky: #3d011d;
+  --sky-soft: #dadce8;
+  --orange: #d05b25;
+  --on-orange: #240010;
+  --pink: #f6bde8;
+  --pink-soft: #fadff3;
+  --on-pink: #3d011d;
+  --fern: #6e540a;
+  --on-fern: #f2efea;
+  --focus: #f6bde8;
+}
+:root {
+  --space-1: 4px; /* Écart minimal entre un label et son champ. */
+  --space-2: 8px; /* Écart entre éléments liés (puces, boutons côte à côte). */
+  --space-3: 12px; /* Padding vertical des champs. */
+  --space-4: 16px; /* Padding des boutons et choix de réponse, gouttière mobile. */
+  --space-6: 24px; /* Gouttière de grille, padding des notes. */
+  --space-8: 32px; /* Espace entre blocs d'une même section. */
+  --space-12: 48px; /* Padding vertical d'une bande sur mobile. */
+  --space-16: 64px; /* Espace entre un titre de section et son contenu. */
+  --space-24: 96px; /* Padding vertical d'une bande sur ordinateur. */
+  --layout-max: 1200px; /* Largeur maximale du contenu, centré dans une bande pleine largeur. */
+  --measure: 640px; /* Largeur maximale d'un paragraphe. */
+  --radius-none: 0; /* Bandes pleine largeur, blocs de grille, séparations. */
+  --radius-sm: 4px; /* Notes, champs multi-lignes. */
+  --radius-md: 12px; /* Photographies. */
+  --radius-lg: 20px; /* Choix de réponse (QCM). */
+  --radius-pill: 999px; /* Boutons, étiquettes, champ e-mail. */
+  --radius-cut: 24px; /* Coins coupés à 45° : carte d'ouverture et bloc citation. */
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-ui: "Inter", system-ui, sans-serif;
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --text-display-xl: 400 96px/100px var(--font-serif); /* Titre d'ouverture, un par page, en Libre Baskerville avec un ou deux mots en italique (em). Passe à 48px sous 640px. */
+  --text-display: 400 64px/68px var(--font-serif); /* Grands titres de section, un ou deux mots en italique (em). Passe à 40px sous 640px. */
+  --text-h1: 400 44px/50px var(--font-serif); /* Titre de page intérieure, un mot en italique (em). */
+  --text-h2: 400 32px/40px var(--font-serif); /* Titre de bloc et de carte. */
+  --text-h3: 600 22px/28px var(--font-sans); /* Titre de note ou de carte. */
+  --text-body-lg: 400 19px/30px var(--font-sans); /* Chapô et introduction de bloc. */
+  --text-body: 400 16px/26px var(--font-sans); /* Texte courant, 62 caractères de large au plus. */
+  --text-small: 400 14px/22px var(--font-sans); /* Aides, mentions, pied de page. */
+  --text-label: 600 12px/16px var(--font-ui); /* Étiquettes et légendes, toujours en majuscules (text-transform: uppercase). */
+  --text-button: 600 15px/20px var(--font-ui); /* Texte des boutons et des choix de réponse. */
+  --text-caption: 500 13px/18px var(--font-ui); /* Métadonnées, compteurs, champs. */
+  --text-accent: italic 400 26px/36px var(--font-serif); /* Les questions posées à la participante, les citations. Italique uniquement. */
+  --text-accent-sm: italic 400 17px/27px var(--font-serif); /* Un mot ou une courte phrase glissés dans un titre ou une note. */
+}
+.display-xl {
+  font-family: var(--font-serif);
+  font-size: 96px;
+  line-height: 100px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  line-height: 68px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.h1 {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  line-height: 50px;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.h2 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-lg {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.button {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.accent {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.accent-sm {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 27px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}

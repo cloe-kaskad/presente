@@ -8,13 +8,13 @@ Décisions de Cloé, 12 décembre 2026. Elles valent pour le test des copines (u
 - La mise en relation se fait dès la première semaine, pour qu'elles s'accompagnent pendant les quatre semaines.
 - Anonymat complet : aucun prénom, aucune information qui permette de reconnaître l'autre, jusqu'à la fin du mois. Le prénom est révélé à la fin seulement. Raison : les copines se connaissent, un prénom suffit à identifier.
 - Conséquences pour le code : plus d'écran de proposition ni de délai d'attente pour le test ; aucun affichage du prénom, de l'e-mail, de l'âge ou du code postal de l'autre ; un écran de révélation en fin de mois.
-- À préciser : que faire si les participantes sont en nombre impair.
+- Les participantes sont toujours en nombre pair : 6 ou 8 invitées par Cloé et autant par Stéphanie, soit 12 ou 16 en tout.
 
 ## Détour
 
 - Un seul détour par quête.
 - Cloé choisit le texte.
-- À préciser : l'audio (celui d'Audre Lorde est en voix de synthèse).
+- Audio : plus de voix de synthèse. Cloé et Stéphanie reprennent le propos en conversation et l'enregistrent elles-mêmes (séance prévue avec celle du paysage, les 6 ou 7 janvier).
 
 ## Tirer le fil
 

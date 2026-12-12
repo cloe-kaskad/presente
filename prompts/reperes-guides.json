@@ -1,0 +1,50 @@
+{
+  "VO": {
+    "capacites": [
+      "VO1 Savoir dire non",
+      "VO2 Sortir de la suradaptation permanente",
+      "VO3 Poser ses limites sans se justifier",
+      "VO4 Oser demander",
+      "VO5 Prendre la parole en public, en réunion",
+      "VO6 Dire un désaccord, tenir un conflit",
+      "VO7 Dire ce que je pense vraiment"
+    ],
+    "carcans": [
+      "VO La parole confisquée (interrompues, idées reprises)",
+      "VO « Sois sage »",
+      "VO La voix grave vaut autorité",
+      "VO Le cyberharcèlement",
+      "VO Le pouvoir et la politique pensés au masculin",
+      "VO Le silence comme protection",
+      "VO Des modèles féminins encore rares",
+      "VO Les façons de parler disqualifiées (accent, langue)",
+      "VO La parole des femmes handicapées peu prise en compte",
+      "VO Qui est invitée comme experte, qui parle au nom de qui"
+    ],
+    "freins": [
+      "VO « Je ne suis pas experte »",
+      "VO Les précautions oratoires (« désolée mais »)",
+      "VO La peur de déranger, d'être trop, d'être vue",
+      "VO Ne pas savoir ce qu'on pense vraiment",
+      "VO La peur de parler en public",
+      "VO Ne pas croire que sa parole change quelque chose",
+      "VO Se sentir illégitime"
+    ],
+    "questions": [
+      "VO Parole confisquée : quand t'a-t-on coupé la parole ?",
+      "VO « Sois sage » : que te disait-on quand tu protestais ?",
+      "VO Voix : que t'a-t-on reproché sur ta façon de parler ?",
+      "VO Publier : qu'est-ce que tu n'oses pas publier ?",
+      "VO Pouvoir : t'es-tu imaginée élue ou porte-parole ?",
+      "VO Silence : quelle injustice as-tu vue sans rien dire ?",
+      "VO Expertise : sur quoi en sais-tu plus que la moyenne ?",
+      "VO Précautions : compte tes « désolée » et tes « juste »",
+      "VO Déranger : quelle phrase ravales-tu le plus souvent ?",
+      "VO Avis : sur quoi ne t'es-tu jamais fait ton propre avis ?",
+      "VO Public : où te sens-tu libre de parler, et où non ?",
+      "VO Impact : pour quelle cause prendrais-tu la parole ?",
+      "VO Lettre : écrire une lettre à quelqu'un",
+      "VO Façon de parler : où as-tu été moins écoutée ?"
+    ]
+  }
+}

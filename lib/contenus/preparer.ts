@@ -161,7 +161,7 @@ export const coutEstime = (secondes: number, prixMinute: number) => Math.round((
 function normaliser(t: string): string {
   return mots(t).join(" ");
 }
-function mots(t: string): string[] {
+export function mots(t: string): string[] {
   return t
     .normalize("NFC")
     .toLowerCase()

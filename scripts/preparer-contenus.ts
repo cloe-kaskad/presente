@@ -179,9 +179,25 @@ async function ranger(id: string, source: "page" | "openai", t: string, secondes
       "Content-Type": "application/json",
       Prefer: "resolution=merge-duplicates,return=minimal",
     },
-    body: JSON.stringify({ contenu_id: id, source, texte: t, duree_secondes: secondes }),
+    // La durée est un nombre entier dans la table (sinon Supabase refuse la ligne : erreur 22P02).
+    body: JSON.stringify({ contenu_id: id, source, texte: t.replaceAll("\u0000", ""), duree_secondes: secondes === null ? null : Math.round(secondes) }),
   });
   if (!r.ok) throw new Error(`Supabase a répondu ${r.status} : la table transcriptions existe-t-elle ? ${(await r.text()).slice(0, 160)}`);
+}
+
+/** Le texte déjà rangé pour ce contenu, pour ne jamais payer deux fois la même transcription. */
+async function dejaRange(id: string): Promise<{ texte: string; source: "page" | "openai"; secondes: number | null } | null> {
+  try {
+    const brute = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+    const url = new URL(brute.startsWith("http") ? brute : `https://${brute}`).origin;
+    const k = cle("SUPABASE_SERVICE_ROLE_KEY");
+    const r = await fetch(`${url}/rest/v1/transcriptions?contenu_id=eq.${id}&select=texte,source,duree_secondes`, { headers: { apikey: k, ...(k.startsWith("eyJ") ? { Authorization: `Bearer ${k}` } : {}) } });
+    if (!r.ok) return null;
+    const l = ((await r.json()) as { texte: string; source: "page" | "openai"; duree_secondes: number | null }[])[0];
+    return l?.texte ? { texte: l.texte, source: l.source, secondes: l.duree_secondes } : null;
+  } catch {
+    return null;
+  }
 }
 
 const PROMPT = readFileSync(new URL("../prompts/questions-contenu.md", import.meta.url), "utf8");
@@ -211,11 +227,13 @@ async function ecrire(f: Fiche, transcription: string, langue: string): Promise<
       }),
     });
     if (!r.ok) return { erreur: `Claude a répondu ${r.status} : ${(await r.text()).slice(0, 160)}` };
-    const j = (await r.json()) as { content: { type: string; text?: string }[] };
-    const lu = lireReponse(j.content.map((c) => c.text ?? "").join(""));
+    const j = (await r.json()) as { content: { type: string; text?: string }[]; stop_reason?: string };
+    const recu = j.content.map((c) => c.text ?? "").join("");
+    const lu = lireReponse(recu);
     if (!lu.ok) {
       if (lu.raison.startsWith("transcription insuffisante")) return { erreur: lu.raison };
-      derniere = lu.raison;
+      // Pour comprendre un refus sans rien montrer du contenu : la forme de la réponse seulement.
+      derniere = `${lu.raison} (arrêt : ${j.stop_reason ?? "?"}, blocs : ${j.content.map((c) => c.type).join("+") || "aucun"}, ${recu.length} caractères, commence par « ${recu.trim().slice(0, 1)} »)`;
       continue;
     }
     const v = verifierEcrit(lu.ecrit, transcription);
@@ -231,10 +249,11 @@ async function preparer(f: Fiche) {
   const lien = texte(f.fields[F.lien]);
   const html = lien ? await page(lien) : null;
 
-  let transcription = html ? transcriptionDeLaPage(html) : null;
-  let source: "page" | "openai" = "page";
-  let secondes: number | null = null;
-  let resultat = "texte trouvé sur la page";
+  const range = ESSAI ? null : await dejaRange(f.id);
+  let transcription = range ? range.texte : html ? transcriptionDeLaPage(html) : null;
+  let source: "page" | "openai" = range ? range.source : "page";
+  let secondes: number | null = range ? range.secondes : null;
+  let resultat = range ? "texte déjà rangé dans Supabase" : "texte trouvé sur la page";
   if (!transcription) {
     const audio = await trouverAudio(f, html);
     if (!audio) return compteRendu.push({ titre, resultat: "échec : audio introuvable (remplis « P! Lien audio » dans Airtable)" });

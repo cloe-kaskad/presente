@@ -1,0 +1,54 @@
+name: Écouter les guides
+
+# Transcrit les épisodes présélectionnés d'une quête (Airtable, « P! Contenus Guide »),
+# range le texte complet dans Supabase et écrit une fiche d'écoute par épisode dans Airtable.
+# Se lance quand demandes/ecoute.json change, ou à la main : onglet « Actions », « Écouter les guides », « Run workflow ».
+on:
+  push:
+    branches: [main]
+    paths: ["demandes/ecoute.json"]
+  workflow_dispatch:
+    inputs:
+      quete:
+        description: "La quête (La Voix, L'Argent, Les Émotions, Les Liens…)"
+        type: string
+        default: "La Voix"
+      question:
+        description: "Une question à poser aux transcriptions rangées (laisser vide pour transcrire)"
+        type: string
+        default: ""
+      essai:
+        description: "Essai sans rien transcrire ni payer"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ecouter-guides
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ecouter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Écouter
+        run: node --no-warnings scripts/ecouter-guides.ts
+        env:
+          # À la main : les champs du formulaire. Par un envoi : tout est lu dans demandes/ecoute.json.
+          QUETE: ${{ github.event_name == 'workflow_dispatch' && inputs.quete || '' }}
+          QUESTION: ${{ github.event_name == 'workflow_dispatch' && inputs.question || '' }}
+          ESSAI: ${{ github.event_name == 'workflow_dispatch' && (inputs.essai && '1' || '0') || '' }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AIRTABLE_TOKEN_ECRITURE: ${{ secrets.AIRTABLE_TOKEN_ECRITURE }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

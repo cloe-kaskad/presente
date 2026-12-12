@@ -348,7 +348,7 @@ async function ecrireFiche(f: Fiche, transcription: string, reperes: Reperes) {
   let derniere = "";
   for (let essai = 1; essai <= 2; essai++) {
     const r = await claude({
-      max_tokens: 3000,
+      max_tokens: 9000, // la réflexion du modèle compte dans ce plafond
       system: PROMPT,
       tools: [OUTIL],
       // Ce modèle n'accepte pas qu'on lui impose un outil : il le choisit, et le prompt le lui demande.

@@ -332,6 +332,18 @@ const OUTIL = {
   },
 };
 
+/** Si Claude a répondu en texte au lieu d'appeler l'outil : l'objet JSON qu'il contient, s'il y en a un. */
+function jsonDuTexte(t: string): unknown {
+  const debut = t.indexOf("{");
+  const fin = t.lastIndexOf("}");
+  if (debut < 0 || fin <= debut) return undefined;
+  try {
+    return JSON.parse(t.slice(debut, fin + 1));
+  } catch {
+    return undefined;
+  }
+}
+
 async function ecrireFiche(f: Fiche, transcription: string, reperes: Reperes) {
   let derniere = "";
   for (let essai = 1; essai <= 2; essai++) {
@@ -339,7 +351,8 @@ async function ecrireFiche(f: Fiche, transcription: string, reperes: Reperes) {
       max_tokens: 3000,
       system: PROMPT,
       tools: [OUTIL],
-      tool_choice: { type: "tool", name: "fiche" },
+      // Ce modèle n'accepte pas qu'on lui impose un outil : il le choisit, et le prompt le lui demande.
+      tool_choice: { type: "auto" },
       messages: [
         {
           role: "user",
@@ -355,7 +368,7 @@ async function ecrireFiche(f: Fiche, transcription: string, reperes: Reperes) {
       ],
     });
     if ("erreur" in r) return r;
-    const lu = lireFiche(r.blocs.find((b) => b.type === "tool_use")?.input, reperes);
+    const lu = lireFiche(r.blocs.find((b) => b.type === "tool_use")?.input ?? jsonDuTexte(r.blocs.map((b) => b.text ?? "").join("")), reperes);
     if (!lu.ok) {
       if (lu.raison.startsWith("transcription insuffisante")) return { erreur: lu.raison };
       // Pour comprendre un refus sans rien montrer du contenu : la forme de la réponse seulement.

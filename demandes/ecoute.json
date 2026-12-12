@@ -1,5 +1,6 @@
 {
   "quete": "La Voix",
-  "essai": true,
-  "question": ""
+  "essai": false,
+  "question": "",
+  "plafond": 8
 }

@@ -183,11 +183,19 @@ async function audiosPossibles(f: Fiche, html: string | null): Promise<string[]>
   return liens;
 }
 
-/** Télécharge le premier lien qui répond. Si le serveur refuse (403), un second essai en nommant la page de l'épisode. */
+/**
+ * Télécharge le premier lien qui répond. Si le serveur refuse (403), un second essai en nommant la page de l'épisode,
+ * puis un troisième avec l'identité qui sert déjà à lire les pages (certains hébergeurs, comme Ausha, laissent lire
+ * la page de l'épisode mais refusent l'audio à un programme qu'ils ne reconnaissent pas). On dit toujours qui on est.
+ */
 async function telecharger(liens: string[], pageEpisode: string, dossier: string): Promise<{ chemin: string } | { erreur: string }> {
   let derniere = "aucun lien audio";
   for (const audio of liens) {
-    for (const entetes of [{ "User-Agent": LECTEUR }, { "User-Agent": LECTEUR, Referer: pageEpisode, Accept: "audio/*,*/*" }] as Record<string, string>[]) {
+    for (const entetes of [
+      { "User-Agent": LECTEUR },
+      { "User-Agent": LECTEUR, Referer: pageEpisode, Accept: "audio/*,*/*" },
+      { "User-Agent": NAVIGATEUR, Referer: pageEpisode, Accept: "audio/*,*/*" },
+    ] as Record<string, string>[]) {
       try {
         const r = await fetch(audio, { headers: entetes, redirect: "follow", signal: AbortSignal.timeout(300_000) });
         if (!r.ok) {

@@ -3,9 +3,52 @@
   "essai": false,
   "question": "",
   "plafond": 2,
-  "seulement": [
-    "recq2jq95Unhk7O6L",
-    "receI6K4LmUSXhib3"
-  ],
-  "passage": 8
+  "max": 200,
+  "passage": 9,
+  "lectures": [
+    {
+      "quete": "La Voix",
+      "sauf": [
+        "recGsHDk33gjmDWtY"
+      ],
+      "questions": [
+        {
+          "texte": "[Chapitre 1, question 1] Y a-t-il une femme qui raconte une scène d'enfance ou d'école où on lui a demandé de se taire, d'être sage ou de laisser la place, ou où on l'a félicitée d'être discrète ? Donne qui parle, son âge dans la scène, les mots qu'on lui a dits et où cela se trouve dans l'épisode.",
+          "sauf": [
+            "recYnX45yXOHHGdHh"
+          ]
+        },
+        "[Chapitre 1, question 3] Quel est le récit le plus précis d'une phrase qui était prête et qui n'a pas été dite (réunion, repas, face à une remarque) ? Donne qui parle, le lieu, ce qu'elle voulait dire, ce qui s'est passé ensuite et où cela se trouve dans l'épisode."
+      ]
+    },
+    {
+      "quete": "La Voix",
+      "seulement": [
+        "recq2jq95Unhk7O6L"
+      ],
+      "questions": [
+        "[Chapitre 1, question 2] Retrouve le passage sur ce qu'on apprend aux filles (baisser la tête, le petit cri, se méfier dehors) et pas aux garçons. Qui le dit, avec quels mots, et où dans l'épisode ?",
+        "[Chapitre 2, question 1] Retrouve le moment du stage où le groupe constate qu'il ajoute « s'il vous plaît » à chaque limite. Quel est l'exercice, que dit la formatrice Robin Anders, comment réagit une participante, et où dans l'épisode ?",
+        "[Chapitre 2, question 2] Retrouve le témoignage de la participante qui parle de « redevenir petite » et de la sortie de table face à son père. Son prénom s'il est donné, ce qu'elle a refusé, ce que ça lui a coûté, ce qui s'est passé après, et où dans l'épisode."
+      ]
+    },
+    {
+      "quete": "La Voix",
+      "seulement": [
+        "recCFGtjSDa2E9EB3"
+      ],
+      "questions": [
+        "[Chapitre 2, question 3] Retrouve le récit du master sur le genre refusé par le conseil scientifique. En quelle année, que lui a-t-on répondu les deux premières fois, qu'a-t-elle changé entre les séances, sa phrase la plus courte sur ce moment, et où dans l'épisode."
+      ]
+    },
+    {
+      "quete": "Les Émotions",
+      "seulement": [
+        "receI6K4LmUSXhib3"
+      ],
+      "questions": [
+        "[Question à part, pour La Voix] Retrouve ce que dit Nina sur la limite qu'elle doit faire tenir elle-même : ses mots, et où dans l'épisode. Dis aussi dans quel contexte elle parle (famille, couple, violences), pour savoir si on peut la citer sans sortir son récit de son contexte."
+      ]
+    }
+  ]
 }

@@ -292,12 +292,15 @@ const motsUtiles = (t: string) => new Set(t.toLowerCase().normalize("NFD").repla
 /** Les fichiers déposés dans le tiroir privé (pas les dossiers, pas les fichiers cachés). */
 async function fichiersDuTiroir(): Promise<string[]> {
   const s = supabase();
-  const lister = async (entetes: Record<string, string>) => {
-    const r = await fetch(`${s.url}/storage/v1/object/list/${TIROIR}`, { method: "POST", headers: entetes, body: JSON.stringify({ prefix: "", limit: 200, offset: 0 }) });
+  // Un nom de fichier qui contient « / » (par exemple « Combats 2/4 ») est rangé par Supabase dans un dossier : on regarde aussi dedans.
+  const lister = async (entetes: Record<string, string>, prefixe = "", niveau = 0): Promise<string[]> => {
+    const r = await fetch(`${s.url}/storage/v1/object/list/${TIROIR}`, { method: "POST", headers: entetes, body: JSON.stringify({ prefix: prefixe, limit: 200, offset: 0 }) });
     if (!r.ok) throw new Error(r.status === 404 || r.status === 400 ? `le tiroir « ${TIROIR} » n'existe pas dans Supabase (Storage)` : `Supabase a répondu ${r.status} à la lecture du tiroir`);
     const tout = (await r.json()) as { name: string; id: string | null }[];
-    console.log(`Tiroir : ${tout.length} élément(s) vus, dont ${tout.filter((o) => !o.id).length} dossier(s).`);
-    return tout.filter((o) => o.id && !o.name.startsWith(".")).map((o) => o.name);
+    if (!niveau) console.log(`Tiroir : ${tout.length} élément(s) vus, dont ${tout.filter((o) => !o.id).length} dossier(s).`);
+    const noms = tout.filter((o) => o.id && !o.name.startsWith(".")).map((o) => prefixe + o.name);
+    if (niveau < 3) for (const d of tout.filter((o) => !o.id)) noms.push(...(await lister(entetes, `${prefixe}${d.name}/`, niveau + 1)));
+    return noms;
   };
   let noms = await lister(s.entetes);
   // Un tiroir privé paraît vide à qui n'est pas reconnu : second essai en présentant la clé comme autorisation.
@@ -539,7 +542,8 @@ async function ecouter(f: Fiche, reperes: Reperes) {
   let secondes: number | null = null;
   let etat = "";
 
-  const range = ESSAI && !process.env.SUPABASE_SERVICE_ROLE_KEY ? null : await dejaRange(f.id);
+  // Un fichier déposé exprès pour cette ligne passe avant le texte déjà rangé (qui peut être celui d'un mauvais fichier).
+  const range = f.id in DEPOTS || (ESSAI && !process.env.SUPABASE_SERVICE_ROLE_KEY) ? null : await dejaRange(f.id);
   if (range) {
     transcription = range.texte;
     secondes = range.secondes;

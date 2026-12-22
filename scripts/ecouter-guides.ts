@@ -14,6 +14,10 @@
  * quels épisodes relire (toute une quête, « seulement » ou « sauf » certaines lignes) et pose toutes ses questions
  * dans le même appel, pour ne payer qu'une fois la relecture de chaque épisode. Une ligne par question dans Airtable.
  *
+ * Avec des DÉPÔTS (demandes/ecoute.json, « depots ») : quand un hébergeur refuse de donner l'audio à nos machines
+ * (Ausha), Cloé télécharge le fichier chez elle et le dépose dans le tiroir privé « audios » de Supabase (Storage).
+ * Le programme le prend là, le transcrit, puis l'efface du tiroir : on ne garde aucune copie de l'audio.
+ *
  * Lancé par GitHub (.github/workflows/ecouter-guides.yml), jamais par le site.
  * Clés attendues (Secrets du dépôt) : OPENAI_API_KEY, ANTHROPIC_API_KEY, AIRTABLE_TOKEN_ECRITURE,
  * SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY. Aucune n'est jamais affichée.
@@ -53,7 +57,7 @@ const ECRITS = new Set([F.ficheIdees, F.ficheTravaille, F.ficheHorsCases, F.fich
 // La demande : les variables d'environnement (lancement à la main), sinon le fichier demandes/ecoute.json (lancement par un envoi).
 type QuestionDemandee = string | { texte?: string; sauf?: string | string[] };
 type LectureDemandee = { quete?: string; seulement?: string | string[]; sauf?: string | string[]; questions?: QuestionDemandee[] };
-type Demande = { quete?: string; question?: string; essai?: boolean; refaire?: boolean; max?: number; plafond?: number; seulement?: string | string[]; lectures?: LectureDemandee[] };
+type Demande = { quete?: string; question?: string; essai?: boolean; refaire?: boolean; max?: number; plafond?: number; seulement?: string | string[]; lectures?: LectureDemandee[]; depots?: Record<string, string> };
 const fichier: Demande = existsSync(new URL("../demandes/ecoute.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("../demandes/ecoute.json", import.meta.url), "utf8")) : {};
 const env = (nom: string) => (process.env[nom] ?? "").trim();
 const QUETE = env("QUETE") || fichier.quete || "La Voix";
@@ -63,6 +67,10 @@ const REFAIRE = env("REFAIRE") ? env("REFAIRE") === "1" : Boolean(fichier.refair
 const MAX_CONTENUS = Number(env("MAX_CONTENUS") || fichier.max || 30);
 // « seulement » : les identifiants Airtable (rec…) des seules lignes à traiter, pour ne payer que ce qu'on a demandé.
 const SEULEMENT = (env("SEULEMENT") ? env("SEULEMENT").split(",") : [fichier.seulement ?? []].flat()).map((s) => String(s).trim()).filter(Boolean);
+// « depots » : pour une ligne (rec…), le nom du fichier déposé dans le tiroir privé « audios » de Supabase.
+// Un nom vide veut dire : le seul fichier du tiroir, ou celui dont le nom ressemble le plus au titre.
+const DEPOTS: Record<string, string> = fichier.depots && typeof fichier.depots === "object" ? fichier.depots : {};
+const TIROIR = "audios";
 const PLAFOND = Number(env("PLAFOND_DOLLARS") || fichier.plafond || 8);
 const PRIX_MINUTE = Number(env("PRIX_MINUTE") || 0.006);
 const MODELES_TRANSCRIPTION = (env("TRANSCRIPTION_MODELE") || "gpt-transcribe,gpt-4o-transcribe,whisper-1").split(",").map((m) => m.trim());
@@ -226,10 +234,10 @@ async function modeleTranscription(): Promise<string> {
 }
 
 /** Réduit (mono, 32 kb/s), coupe en morceaux de dix minutes, transcrit. */
-async function transcrire(liens: string[], pageEpisode: string): Promise<{ texte: string; secondes: number } | { erreur: string }> {
+async function transcrire(liens: string[], pageEpisode: string, depot?: string): Promise<{ texte: string; secondes: number } | { erreur: string }> {
   const dossier = mkdtempSync(join(tmpdir(), "presente-"));
   try {
-    const t = await telecharger(liens, pageEpisode, dossier);
+    const t = depot ? await prendreDepot(depot, dossier) : await telecharger(liens, pageEpisode, dossier);
     if ("erreur" in t) return t;
     let secondes = 0;
     try {
@@ -276,6 +284,54 @@ function supabase(): { url: string; entetes: Record<string, string> } {
   if (!url) throw new Error("La clé SUPABASE_URL manque dans les Secrets du dépôt GitHub.");
   const k = cle("SUPABASE_SERVICE_ROLE_KEY");
   return { url, entetes: { apikey: k, ...(k.startsWith("eyJ") ? { Authorization: `Bearer ${k}` } : {}), "Content-Type": "application/json" } };
+}
+
+const cheminTiroir = (nom: string) => nom.split("/").map(encodeURIComponent).join("/");
+const motsUtiles = (t: string) => new Set(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter((m) => m.length > 3));
+
+/** Les fichiers déposés dans le tiroir privé (pas les dossiers, pas les fichiers cachés). */
+async function fichiersDuTiroir(): Promise<string[]> {
+  const s = supabase();
+  const r = await fetch(`${s.url}/storage/v1/object/list/${TIROIR}`, { method: "POST", headers: s.entetes, body: JSON.stringify({ prefix: "", limit: 200, offset: 0 }) });
+  if (!r.ok) throw new Error(r.status === 404 || r.status === 400 ? `le tiroir « ${TIROIR} » n'existe pas dans Supabase (Storage)` : `Supabase a répondu ${r.status} à la lecture du tiroir`);
+  return ((await r.json()) as { name: string; id: string | null }[]).filter((o) => o.id && !o.name.startsWith(".")).map((o) => o.name);
+}
+
+/** Le fichier déposé pour cet épisode : le nom demandé, sinon le seul du tiroir, sinon celui dont le nom ressemble le plus au titre. */
+async function choisirDepot(demande: string, titre: string, emission: string): Promise<{ nom: string } | { erreur: string }> {
+  let noms: string[];
+  try {
+    noms = await fichiersDuTiroir();
+  } catch (e) {
+    return { erreur: court(e, 120) };
+  }
+  if (!noms.length) return { erreur: `aucun fichier dans le tiroir « ${TIROIR} »` };
+  if (demande) return noms.includes(demande) ? { nom: demande } : { erreur: "le fichier demandé n'est pas dans le tiroir" };
+  if (noms.length === 1) return { nom: noms[0] };
+  const voulus = motsUtiles(`${titre} ${emission}`);
+  const notes = noms.map((nom) => ({ nom, note: [...motsUtiles(nom)].filter((m) => voulus.has(m)).length })).sort((a, b) => b.note - a.note);
+  if (notes[0].note > 0 && notes[0].note > notes[1].note) return { nom: notes[0].nom };
+  return { erreur: `${noms.length} fichiers dans le tiroir, impossible de savoir lequel est cet épisode` };
+}
+
+async function prendreDepot(nom: string, dossier: string): Promise<{ chemin: string } | { erreur: string }> {
+  const s = supabase();
+  for (const voie of ["object/authenticated", "object"]) {
+    const r = await fetch(`${s.url}/storage/v1/${voie}/${TIROIR}/${cheminTiroir(nom)}`, { headers: s.entetes, signal: AbortSignal.timeout(300_000) }).catch(() => null);
+    if (r?.ok) {
+      const chemin = join(dossier, "source");
+      writeFileSync(chemin, Buffer.from(await r.arrayBuffer()));
+      return { chemin };
+    }
+  }
+  return { erreur: "le fichier déposé n'a pas pu être lu dans le tiroir" };
+}
+
+/** Après la transcription : on ne garde pas de copie de l'audio. */
+async function effacerDepot(nom: string): Promise<boolean> {
+  const s = supabase();
+  const r = await fetch(`${s.url}/storage/v1/object/${TIROIR}/${cheminTiroir(nom)}`, { method: "DELETE", headers: s.entetes }).catch(() => null);
+  return Boolean(r?.ok);
 }
 
 async function ranger(id: string, source: "page" | "openai", t: string, secondes: number | null) {
@@ -421,6 +477,24 @@ async function ecouter(f: Fiche, reperes: Reperes) {
     transcription = range.texte;
     secondes = range.secondes;
     etat = "texte déjà rangé dans Supabase";
+  } else if (f.id in DEPOTS) {
+    // Le fichier a été déposé à la main dans le tiroir privé : on ne demande rien à l'hébergeur.
+    const d = await choisirDepot(String(DEPOTS[f.id] ?? "").trim(), titre, texte(f.fields[F.emission]));
+    if ("erreur" in d) {
+      if (!ESSAI) await ecrireAirtable(f.id, { [F.ficheTranscription]: `Échec : ${d.erreur}`.slice(0, 200) });
+      return noter(`échec : ${d.erreur}`);
+    }
+    if (ESSAI) return noter("essai : fichier déposé trouvé dans le tiroir, rien transcrit");
+    const t = await transcrire([], lien, d.nom);
+    if ("erreur" in t) {
+      await ecrireAirtable(f.id, { [F.ficheTranscription]: `Échec : ${t.erreur}`.slice(0, 200) });
+      return noter(`échec : ${t.erreur}`);
+    }
+    transcription = t.texte;
+    secondes = t.secondes;
+    await ranger(f.id, source, transcription, secondes);
+    const efface = await effacerDepot(d.nom);
+    etat = `transcrit depuis le fichier déposé (${enMinutes(t.secondes)}, environ ${coutEstime(t.secondes, PRIX_MINUTE)} $), ${efface ? "fichier effacé du tiroir" : "ATTENTION : fichier non effacé du tiroir"}`;
   } else {
     const html = lienApple(lien) || estSpotify(lien) ? null : await page(lien);
     const surLaPage = html ? transcriptionDeLaPage(html) : null;

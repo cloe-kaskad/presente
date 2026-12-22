@@ -1,7 +1,8 @@
 name: Préparer les contenus
 
 # Écrit les questions des nouveaux podcasts d'Airtable (brief V0.13, point 3).
-# Se lance chaque nuit, et à la main : onglet « Actions », « Préparer les contenus », « Run workflow ».
+# Ne se lance plus tout seul (tâche de nuit coupée le 22 décembre 2026 : elle servait l'ancienne version du site).
+# À la main seulement : onglet « Actions », « Préparer les contenus », « Run workflow ».
 on:
   workflow_dispatch:
     inputs:
@@ -9,8 +10,6 @@ on:
         description: "Essai sans rien écrire ni payer"
         type: boolean
         default: false
-  schedule:
-    - cron: "17 2 * * *"
 
 concurrency:
   group: preparer-contenus

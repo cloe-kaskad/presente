@@ -292,10 +292,24 @@ const motsUtiles = (t: string) => new Set(t.toLowerCase().normalize("NFD").repla
 /** Les fichiers déposés dans le tiroir privé (pas les dossiers, pas les fichiers cachés). */
 async function fichiersDuTiroir(): Promise<string[]> {
   const s = supabase();
-  const r = await fetch(`${s.url}/storage/v1/object/list/${TIROIR}`, { method: "POST", headers: s.entetes, body: JSON.stringify({ prefix: "", limit: 200, offset: 0 }) });
-  if (!r.ok) throw new Error(r.status === 404 || r.status === 400 ? `le tiroir « ${TIROIR} » n'existe pas dans Supabase (Storage)` : `Supabase a répondu ${r.status} à la lecture du tiroir`);
-  return ((await r.json()) as { name: string; id: string | null }[]).filter((o) => o.id && !o.name.startsWith(".")).map((o) => o.name);
+  const lister = async (entetes: Record<string, string>) => {
+    const r = await fetch(`${s.url}/storage/v1/object/list/${TIROIR}`, { method: "POST", headers: entetes, body: JSON.stringify({ prefix: "", limit: 200, offset: 0 }) });
+    if (!r.ok) throw new Error(r.status === 404 || r.status === 400 ? `le tiroir « ${TIROIR} » n'existe pas dans Supabase (Storage)` : `Supabase a répondu ${r.status} à la lecture du tiroir`);
+    const tout = (await r.json()) as { name: string; id: string | null }[];
+    console.log(`Tiroir : ${tout.length} élément(s) vus, dont ${tout.filter((o) => !o.id).length} dossier(s).`);
+    return tout.filter((o) => o.id && !o.name.startsWith(".")).map((o) => o.name);
+  };
+  let noms = await lister(s.entetes);
+  // Un tiroir privé paraît vide à qui n'est pas reconnu : second essai en présentant la clé comme autorisation.
+  if (!noms.length && !s.entetes.Authorization) {
+    s.entetes.Authorization = `Bearer ${cle("SUPABASE_SERVICE_ROLE_KEY")}`;
+    AUTORISATION_TIROIR = s.entetes.Authorization;
+    noms = await lister(s.entetes).catch(() => []);
+  }
+  return noms;
 }
+let AUTORISATION_TIROIR = "";
+const entetesTiroir = () => ({ ...supabase().entetes, ...(AUTORISATION_TIROIR ? { Authorization: AUTORISATION_TIROIR } : {}) });
 
 /** Le fichier déposé pour cet épisode : le nom demandé, sinon le seul du tiroir, sinon celui dont le nom ressemble le plus au titre. */
 async function choisirDepot(demande: string, titre: string, emission: string): Promise<{ nom: string } | { erreur: string }> {
@@ -317,7 +331,7 @@ async function choisirDepot(demande: string, titre: string, emission: string): P
 async function prendreDepot(nom: string, dossier: string): Promise<{ chemin: string } | { erreur: string }> {
   const s = supabase();
   for (const voie of ["object/authenticated", "object"]) {
-    const r = await fetch(`${s.url}/storage/v1/${voie}/${TIROIR}/${cheminTiroir(nom)}`, { headers: s.entetes, signal: AbortSignal.timeout(300_000) }).catch(() => null);
+    const r = await fetch(`${s.url}/storage/v1/${voie}/${TIROIR}/${cheminTiroir(nom)}`, { headers: entetesTiroir(), signal: AbortSignal.timeout(300_000) }).catch(() => null);
     if (r?.ok) {
       const chemin = join(dossier, "source");
       writeFileSync(chemin, Buffer.from(await r.arrayBuffer()));
@@ -330,7 +344,7 @@ async function prendreDepot(nom: string, dossier: string): Promise<{ chemin: str
 /** Après la transcription : on ne garde pas de copie de l'audio. */
 async function effacerDepot(nom: string): Promise<boolean> {
   const s = supabase();
-  const r = await fetch(`${s.url}/storage/v1/object/${TIROIR}/${cheminTiroir(nom)}`, { method: "DELETE", headers: s.entetes }).catch(() => null);
+  const r = await fetch(`${s.url}/storage/v1/object/${TIROIR}/${cheminTiroir(nom)}`, { method: "DELETE", headers: entetesTiroir() }).catch(() => null);
   return Boolean(r?.ok);
 }
 

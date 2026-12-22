@@ -3,9 +3,7 @@
   "essai": false,
   "question": "",
   "plafond": 2,
-  "seulement": [
-    "recbmUb9e7PGhghvS",
-    "recMsb7rKKp2jzo8A"
-  ],
-  "passage": 11
+  "seulement": ["recbmUb9e7PGhghvS"],
+  "depots": { "recbmUb9e7PGhghvS": "" },
+  "passage": 12
 }

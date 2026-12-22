@@ -348,6 +348,54 @@ async function effacerDepot(nom: string): Promise<boolean> {
   return Boolean(r?.ok);
 }
 
+/** Le texte d'un fichier de sous-titres WebVTT, sans les indications de bruits et de musique (en magenta chez ARTE). */
+function texteDesSousTitres(vtt: string): string {
+  const lignes: string[] = [];
+  for (const bloc of vtt.split(/\r?\n\r?\n/)) {
+    const l = bloc.split(/\r?\n/);
+    const i = l.findIndex((x) => x.includes("-->"));
+    if (i < 0) continue;
+    for (const brut of l.slice(i + 1)) {
+      if (/<c\.[^>]*magenta/.test(brut)) continue;
+      const t = brut.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").trim();
+      if (!t) continue;
+      // Un tiret en début de ligne : une autre personne prend la parole.
+      if (t.startsWith("-") && lignes.length) lignes.push("\n" + t.replace(/^-\s*/, ""));
+      else lignes.push(t.replace(/^-\s*/, ""));
+    }
+  }
+  return lignes.join(" ").replace(/ ?\n ?/g, "\n").trim();
+}
+
+/**
+ * Un film d'arte.tv : ARTE publie des sous-titres français pour sourds et malentendants, qui transcrivent tout ce qui est dit.
+ * On les lit au lieu de transcrire l'audio : rien à payer. Rend null si le film n'en a pas ou n'est pas lisible d'ici.
+ */
+async function sousTitresArte(lien: string): Promise<{ texte: string; secondes: number | null } | null> {
+  const m = lien.match(/arte\.tv\/([a-z]{2})\/videos\/([0-9A-Z]+-[0-9A-Z]+-[A-Z])/);
+  if (!m) return null;
+  try {
+    const config = await page(`https://api.arte.tv/api/player/v2/config/${m[1]}/${m[2]}`);
+    if (!config) return null;
+    const a = (JSON.parse(config) as { data?: { attributes?: { metadata?: { duration?: { seconds?: number } }; streams?: { url?: string }[] } } }).data?.attributes;
+    const manifeste = a?.streams?.find((x) => x.url)?.url;
+    if (!manifeste) return null;
+    const pistes = ((await page(manifeste)) ?? "").split(/\r?\n/).filter((x) => x.includes("TYPE=SUBTITLES") && /LANGUAGE="fr"/.test(x));
+    // De préférence la piste qui transcrit tout (malentendants) ; la piste « forcée » ne traduit que les passages en langue étrangère.
+    const piste = pistes.find((x) => /transcribes-spoken-dialog|vf-mal/i.test(x)) ?? pistes.find((x) => !/FORCED=YES/.test(x));
+    const uri = piste?.match(/URI="([^"]+)"/)?.[1];
+    if (!uri) return null;
+    const liste = new URL(uri, manifeste).toString();
+    const fichiers = ((await page(liste)) ?? "").split(/\r?\n/).map((x) => x.trim()).filter((x) => x && !x.startsWith("#"));
+    const morceaux: string[] = [];
+    for (const f of fichiers.slice(0, 400)) morceaux.push(texteDesSousTitres((await page(new URL(f, liste).toString())) ?? ""));
+    const texte = morceaux.filter(Boolean).join("\n");
+    return texte.split(/\s+/).length >= 300 ? { texte, secondes: a?.metadata?.duration?.seconds ?? null } : null;
+  } catch {
+    return null;
+  }
+}
+
 async function ranger(id: string, source: "page" | "openai", t: string, secondes: number | null) {
   const s = supabase();
   const r = await fetch(`${s.url}/rest/v1/transcriptions?on_conflict=contenu_id`, {
@@ -510,9 +558,15 @@ async function ecouter(f: Fiche, reperes: Reperes) {
     const efface = await effacerDepot(d.nom);
     etat = `transcrit depuis le fichier déposé (${enMinutes(t.secondes)}, environ ${coutEstime(t.secondes, PRIX_MINUTE)} $), ${efface ? "fichier effacé du tiroir" : "ATTENTION : fichier non effacé du tiroir"}`;
   } else {
-    const html = lienApple(lien) || estSpotify(lien) ? null : await page(lien);
+    const arte = /arte\.tv\/[a-z]{2}\/videos\//.test(lien) ? await sousTitresArte(lien) : null;
+    const html = arte || lienApple(lien) || estSpotify(lien) ? null : await page(lien);
     const surLaPage = html ? transcriptionDeLaPage(html) : null;
-    if (surLaPage) {
+    if (arte) {
+      transcription = arte.texte;
+      secondes = arte.secondes;
+      source = "page";
+      etat = "texte pris dans les sous-titres français d'ARTE (rien à payer)";
+    } else if (surLaPage) {
       transcription = surLaPage;
       source = "page";
       etat = "texte trouvé sur la page de l'épisode";

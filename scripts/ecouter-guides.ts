@@ -48,7 +48,7 @@ const Q = { question: "fldNQ6nPqdLvAP0ie", quete: "fldtFAUcpk41c5bLn", reponse: 
 const ECRITS = new Set([F.ficheIdees, F.ficheTravaille, F.ficheHorsCases, F.ficheDifficulte, F.ficheTranscription, F.duree]);
 
 // La demande : les variables d'environnement (lancement à la main), sinon le fichier demandes/ecoute.json (lancement par un envoi).
-type Demande = { quete?: string; question?: string; essai?: boolean; refaire?: boolean; max?: number; plafond?: number };
+type Demande = { quete?: string; question?: string; essai?: boolean; refaire?: boolean; max?: number; plafond?: number; seulement?: string | string[] };
 const fichier: Demande = existsSync(new URL("../demandes/ecoute.json", import.meta.url)) ? JSON.parse(readFileSync(new URL("../demandes/ecoute.json", import.meta.url), "utf8")) : {};
 const env = (nom: string) => (process.env[nom] ?? "").trim();
 const QUETE = env("QUETE") || fichier.quete || "La Voix";
@@ -56,6 +56,8 @@ const QUESTION = env("QUESTION") || (fichier.question ?? "").trim();
 const ESSAI = env("ESSAI") ? env("ESSAI") === "1" : Boolean(fichier.essai);
 const REFAIRE = env("REFAIRE") ? env("REFAIRE") === "1" : Boolean(fichier.refaire);
 const MAX_CONTENUS = Number(env("MAX_CONTENUS") || fichier.max || 30);
+// « seulement » : les identifiants Airtable (rec…) des seules lignes à traiter, pour ne payer que ce qu'on a demandé.
+const SEULEMENT = (env("SEULEMENT") ? env("SEULEMENT").split(",") : [fichier.seulement ?? []].flat()).map((s) => String(s).trim()).filter(Boolean);
 const PLAFOND = Number(env("PLAFOND_DOLLARS") || fichier.plafond || 8);
 const PRIX_MINUTE = Number(env("PRIX_MINUTE") || 0.006);
 const MODELES_TRANSCRIPTION = (env("TRANSCRIPTION_MODELE") || "gpt-transcribe,gpt-4o-transcribe,whisper-1").split(",").map((m) => m.trim());
@@ -519,7 +521,9 @@ async function main() {
   if (!ESSAI && !process.env.SUPABASE_URL && !process.env.NEXT_PUBLIC_SUPABASE_URL) manquantes.push("SUPABASE_URL");
   if (manquantes.length) throw new Error(`Il manque ${manquantes.join(", ")} dans les Secrets du dépôt GitHub.`);
 
-  const toutes = await episodesDeLaQuete();
+  const deLaQuete = await episodesDeLaQuete();
+  const toutes = SEULEMENT.length ? deLaQuete.filter((f) => SEULEMENT.includes(f.id)) : deLaQuete;
+  if (SEULEMENT.length && toutes.length < SEULEMENT.length) console.log(`Attention : ${SEULEMENT.length - toutes.length} ligne(s) demandée(s) introuvable(s) dans ${QUETE} (identifiant, quête, statut « Refusé » ou lien vide).`);
   const lot = toutes.slice(0, MAX_CONTENUS);
   let entete = "";
   if (QUESTION) {

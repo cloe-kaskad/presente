@@ -547,16 +547,37 @@ async function ecouter(f: Fiche, reperes: Reperes) {
       return noter(`échec : ${d.erreur}`);
     }
     if (ESSAI) return noter("essai : fichier déposé trouvé dans le tiroir, rien transcrit");
-    const t = await transcrire([], lien, d.nom);
-    if ("erreur" in t) {
-      await ecrireAirtable(f.id, { [F.ficheTranscription]: `Échec : ${t.erreur}`.slice(0, 200) });
-      return noter(`échec : ${t.erreur}`);
+    if (/\.(vtt|srt|txt)$/i.test(d.nom)) {
+      // Un fichier de sous-titres ou de texte : on le lit tel quel, rien à transcrire ni à payer.
+      const dossier = mkdtempSync(join(tmpdir(), "presente-"));
+      try {
+        const pris = await prendreDepot(d.nom, dossier);
+        const brut = "chemin" in pris ? readFileSync(pris.chemin, "utf8") : "";
+        const lu = /-->/.test(brut) ? texteDesSousTitres(brut.replace(/\r/g, "")) : brut.trim();
+        if (lu.split(/\s+/).length < 300) {
+          await ecrireAirtable(f.id, { [F.ficheTranscription]: "Échec : le fichier de texte déposé est vide ou trop court" });
+          return noter("échec : le fichier de texte déposé est vide ou trop court");
+        }
+        transcription = lu;
+        source = "page";
+      } finally {
+        rmSync(dossier, { recursive: true, force: true });
+      }
+      await ranger(f.id, source, transcription, secondes);
+      const efface = await effacerDepot(d.nom);
+      etat = `texte lu dans le fichier de sous-titres déposé (rien à payer), ${efface ? "fichier effacé du tiroir" : "ATTENTION : fichier non effacé du tiroir"}`;
+    } else {
+      const t = await transcrire([], lien, d.nom);
+      if ("erreur" in t) {
+        await ecrireAirtable(f.id, { [F.ficheTranscription]: `Échec : ${t.erreur}`.slice(0, 200) });
+        return noter(`échec : ${t.erreur}`);
+      }
+      transcription = t.texte;
+      secondes = t.secondes;
+      await ranger(f.id, source, transcription, secondes);
+      const efface = await effacerDepot(d.nom);
+      etat = `transcrit depuis le fichier déposé (${enMinutes(t.secondes)}, environ ${coutEstime(t.secondes, PRIX_MINUTE)} $), ${efface ? "fichier effacé du tiroir" : "ATTENTION : fichier non effacé du tiroir"}`;
     }
-    transcription = t.texte;
-    secondes = t.secondes;
-    await ranger(f.id, source, transcription, secondes);
-    const efface = await effacerDepot(d.nom);
-    etat = `transcrit depuis le fichier déposé (${enMinutes(t.secondes)}, environ ${coutEstime(t.secondes, PRIX_MINUTE)} $), ${efface ? "fichier effacé du tiroir" : "ATTENTION : fichier non effacé du tiroir"}`;
   } else {
     const arte = /arte\.tv\/[a-z]{2}\/videos\//.test(lien) ? await sousTitresArte(lien) : null;
     const html = arte || lienApple(lien) || estSpotify(lien) ? null : await page(lien);

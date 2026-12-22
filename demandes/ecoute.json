@@ -3,7 +3,38 @@
   "essai": false,
   "question": "",
   "plafond": 2,
-  "seulement": ["recbmUb9e7PGhghvS"],
-  "depots": { "recbmUb9e7PGhghvS": "" },
-  "passage": 19
+  "max": 200,
+  "passage": 20,
+  "lectures": [
+    {
+      "quete": "La Voix",
+      "seulement": ["recbmUb9e7PGhghvS"],
+      "questions": [
+        "[Chapitre 1, question 1, série 2] Retrouve la scène d'enfance où Titiou Lecoq demande pourquoi il n'y a pas de femmes dans les livres d'histoire. Quel âge ou quelle classe, à qui elle pose la question, ce qu'on lui répond, ses mots (douze au plus), et où dans l'épisode.",
+        "[Chapitre 1, question 2, série 2] Que raconte-t-elle précisément sur Catherine Bernard et Voltaire ? Quelles œuvres, quelles dates, ce que Voltaire a repris, ce qu'il a dit d'elle après sa mort, et où dans l'épisode.",
+        "[Chapitre 1, question 3, série 2] Que dit-elle d'Édith Cresson ? Ce qu'elle a vu ou entendu enfant, les exemples de misogynie qu'elle cite, ce qu'elle en a conclu, et où dans l'épisode."
+      ]
+    },
+    {
+      "quete": "La Voix",
+      "seulement": ["recq2jq95Unhk7O6L"],
+      "questions": [
+        "[Chapitre 2, question 1, série 2] Quel est le « récit de la cantine », juste avant le passage sur le « s'il vous plaît » ? Qui parle, ce qui s'est passé, quelle limite a été posée ou non, et où dans l'épisode."
+      ]
+    },
+    {
+      "quete": "La Voix",
+      "seulement": ["rec50z1bOk5TxiU0c"],
+      "questions": [
+        "[Chapitre 2, question 2, série 2] Retrouve le passage où Victoire Tuaillon dit qu'on lui a reproché d'être trop « rentre-dedans » ou « phallique ». Qui le lui a dit, dans quelle situation, ce qu'elle en a fait, ses mots (douze au plus), et où dans l'épisode."
+      ]
+    },
+    {
+      "quete": "La Voix",
+      "sauf": ["recGsHDk33gjmDWtY"],
+      "questions": [
+        "[Chapitre 2, question 3, série 2] Quel est le récit le plus précis d'un non dit à voix haute et de ce qu'il a coûté (travail, amitié, famille, argent) ? Laisse de côté la femme qui quitte la table de son père dans « Les femmes contre-attaquent ». Donne qui parle, à qui elle a dit non, ce qu'elle a perdu, ce qui s'est passé ensuite, et où dans l'épisode."
+      ]
+    }
+  ]
 }

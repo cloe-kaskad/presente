@@ -320,6 +320,11 @@ async function choisirDepot(demande: string, titre: string, emission: string): P
     return { erreur: court(e, 120) };
   }
   if (!noms.length) return { erreur: `aucun fichier dans le tiroir « ${TIROIR} »` };
+  // « *.vtt » : le seul fichier du tiroir qui a cette extension.
+  if (demande.startsWith("*.")) {
+    const pareils = noms.filter((n) => n.toLowerCase().endsWith(demande.slice(1).toLowerCase()));
+    return pareils.length === 1 ? { nom: pareils[0] } : { erreur: `${pareils.length} fichier(s) « ${demande.slice(1)} » dans le tiroir, il en faut un seul` };
+  }
   if (demande) return noms.includes(demande) ? { nom: demande } : { erreur: "le fichier demandé n'est pas dans le tiroir" };
   if (noms.length === 1) return { nom: noms[0] };
   const voulus = motsUtiles(`${titre} ${emission}`);

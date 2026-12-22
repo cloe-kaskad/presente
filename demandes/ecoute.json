@@ -4,6 +4,6 @@
   "question": "",
   "plafond": 2,
   "seulement": ["recQ7i6Nbs6wRSky7"],
-  "depots": { "recQ7i6Nbs6wRSky7": "" },
-  "passage": 16
+  "depots": { "recQ7i6Nbs6wRSky7": "*.vtt" },
+  "passage": 17
 }
